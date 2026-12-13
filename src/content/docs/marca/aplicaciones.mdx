@@ -1,0 +1,298 @@
+---
+title: Aplicaciones
+description: Cómo se ve la marca aplicada. Tarjetas de presentación, LinkedIn, cabecera de correo, posts para redes, portadas, fondos virtuales y stickers.
+sidebar:
+  order: 3
+---
+
+import Demo from '../../../components/Demo.astro';
+import { Aside, LinkCard } from '@astrojs/starlight/components';
+
+Estos ejemplos muestran el sistema funcionando en piezas reales. Todas usan lo mismo: **tinta, neutros y un toque de ámbar**, Montserrat para títulos, Inter para texto y el logo en su versión correcta según el fondo. Las proporciones son las del formato final, así que puedes usarlas como referencia directa al armar la pieza en Figma, Canva o Google Slides.
+
+<Aside type="tip">
+Si vas a armar una pieza nueva que no está aquí, parte por la regla **60 · 30 · 10**: 60% neutros, 30% tinta, 10% ámbar y naranjo. Ver [Color](/fundamentos/color/).
+</Aside>
+
+## Tarjeta de presentación
+
+Formato **90 × 50 mm**, horizontal, impresa por ambas caras.
+
+<Demo plain showCode={false} caption="Frente y reverso a escala. Persona de ejemplo." code={`
+<div class="mk-bc">
+  <div class="mk-bc__w"><div class="mk-bc__card mk-bc__front">
+    <img src="/brand/logos/svg/konundrm-logo-color-negativo.svg" alt="Konundrm Solvers" />
+    <span class="mk-bc__url">konundrm.cl</span>
+  </div></div>
+  <div class="mk-bc__w"><div class="mk-bc__card mk-bc__back">
+    <img class="mk-bc__iso" src="/brand/logos/svg/konundrm-isotipo-color.svg" alt="" />
+    <div class="mk-bc__who">
+      <b>Nombre Apellido</b>
+      <span>Cargo</span>
+    </div>
+    <i class="mk-bc__rule"></i>
+    <ul class="mk-bc__data">
+      <li>+56 9 1234 5678</li>
+      <li>nombre@konundrm.cl</li>
+      <li>konundrm.cl</li>
+    </ul>
+  </div></div>
+</div>
+<style>
+  .mk-bc { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; width: 100%; }
+  .mk-bc__w { width: min(320px, 100%); container-type: inline-size; }
+  .mk-bc__card { position: relative; width: 100%; aspect-ratio: 90 / 50; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 2px rgb(11 15 25 / 0.08), 0 10px 28px rgb(11 15 25 / 0.14); }
+  .mk-bc__front { background: #0B0F19; display: grid; place-items: center; }
+  .mk-bc__front img { width: 58%; }
+  .mk-bc__url { position: absolute; bottom: 7cqw; left: 0; right: 0; text-align: center; font: 500 2.6cqw/1 'Inter Variable', 'Inter', Arial, sans-serif; letter-spacing: 0.08em; color: #94A3B8; }
+  .mk-bc__back { background: #fff; padding: 9cqw 9cqw 8cqw 11cqw; display: flex; flex-direction: column; font-family: 'Inter Variable', 'Inter', Arial, sans-serif; }
+  .mk-bc__back::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2.2cqw; background: #F6AA3A; }
+  .mk-bc__iso { position: absolute; top: 8cqw; right: 8cqw; width: 11cqw; }
+  .mk-bc__who { display: grid; gap: 1.4cqw; }
+  .mk-bc__who b { font: 800 4.6cqw/1.1 'Montserrat', Arial, sans-serif; color: #0B0F19; letter-spacing: -0.01em; }
+  .mk-bc__who span { font-size: 3.1cqw; color: #475569; }
+  .mk-bc__rule { display: block; width: 9cqw; height: 0.7cqw; background: #F6AA3A; margin: 5cqw 0 4.5cqw; }
+  .mk-bc__data { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6cqw; font-size: 3cqw; color: #1E293B; }
+</style>
+`} />
+
+| Elemento | Especificación |
+| --- | --- |
+| Formato | 90 × 50 mm + 3 mm de sangría por lado. Margen de seguridad interior: 5 mm. |
+| Papel | Couché opaco o papel de algodón de 350 g o más. Sin barniz brillante. |
+| Frente | Fondo tinta `#0B0F19` al 100%. Logo color negativo de 52 mm de ancho, centrado. |
+| Reverso | Fondo blanco. Franja ámbar de 2 mm en el borde izquierdo. Isotipo de 10 mm arriba a la derecha. |
+| Nombre | Montserrat ExtraBold 10 pt, tinta. |
+| Cargo y datos | Inter Regular 7–7,5 pt. Cargo en `neutral-600`, datos en `neutral-800`. |
+| Color de imprenta | Ámbar en CMYK 0 31 76 4 (o Pantone 136 C como tinta especial). Pide siempre una prueba de color. |
+
+## LinkedIn
+
+Portada de página de empresa (**1584 × 396 px**) y avatar (**400 × 400 px**). El avatar tapa la esquina inferior izquierda de la portada: deja esa zona libre.
+
+<Demo plain showCode={false} code={`
+<div class="mk-li">
+  <div class="mk-li__banner">
+    <img class="mk-li__gear" src="/brand/logos/svg/konundrm-isotipo-negativo.svg" alt="" />
+    <div class="mk-li__copy">
+      <p class="mk-li__h">Software a medida que <span>resuelve</span>.</p>
+      <p class="mk-li__s">Plataformas web · Integraciones · Soluciones B2B</p>
+    </div>
+    <span class="mk-li__safe">Zona del avatar</span>
+  </div>
+  <div class="mk-li__profile">
+    <span class="mk-li__avatar"><img src="/brand/logos/svg/konundrm-isotipo-negativo.svg" alt="Konundrm" /></span>
+    <div class="mk-li__meta">
+      <b>Konundrm</b>
+      <span>Software a medida para empresas que necesitan resolver algo concreto.</span>
+      <small>Desarrollo de software · Santiago, Chile</small>
+    </div>
+  </div>
+</div>
+<style>
+  .mk-li { width: 100%; max-width: 640px; background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; font-family: 'Inter Variable', 'Inter', Arial, sans-serif; }
+  .mk-li__banner { position: relative; aspect-ratio: 1584 / 396; background: radial-gradient(120% 140% at 85% 50%, #1E293B 0%, #0B0F19 60%); overflow: hidden; container-type: inline-size; }
+  .mk-li__gear { position: absolute; right: -4cqw; top: 50%; width: 30cqw; transform: translateY(-50%) rotate(8deg); }
+  .mk-li__copy { position: absolute; left: 27cqw; right: 30cqw; top: 50%; transform: translateY(-50%); }
+  .mk-li__h { margin: 0; font: 800 3.9cqw/1.1 'Montserrat', Arial, sans-serif; color: #fff; letter-spacing: -0.02em; }
+  .mk-li__h span { color: #F6AA3A; }
+  .mk-li__s { margin: 1.6cqw 0 0; font-size: 1.45cqw; color: #94A3B8; letter-spacing: 0.02em; }
+  .mk-li__safe { position: absolute; left: 2cqw; bottom: 2cqw; width: 20cqw; height: 55%; border: 1px dashed rgb(255 255 255 / 0.35); border-radius: 6px; display: grid; place-items: center; font-size: 1.3cqw; color: rgb(255 255 255 / 0.55); }
+  .mk-li__profile { display: flex; gap: 16px; padding: 0 20px 18px; align-items: flex-end; }
+  .mk-li__avatar { flex: none; display: grid; place-items: center; width: 96px; height: 96px; margin-top: -44px; border-radius: 12px; background: #0B0F19; border: 4px solid #fff; box-shadow: 0 2px 8px rgb(11 15 25 / 0.15); }
+  .mk-li__avatar img { width: 62%; }
+  .mk-li__meta { display: grid; gap: 3px; padding-top: 10px; }
+  .mk-li__meta b { font-size: 18px; color: #0B0F19; }
+  .mk-li__meta span { font-size: 13.5px; color: #1E293B; }
+  .mk-li__meta small { font-size: 12px; color: #64748B; }
+</style>
+`} />
+
+- **Portada:** fondo tinta, mensaje corto (máximo 8 palabras) y el engranaje como gesto gráfico. El texto va al centro, lejos del avatar y de los bordes, porque LinkedIn recorta distinto en móvil.
+- **Avatar de empresa:** isotipo negativo sobre tinta, centrado, ocupando ~60% del cuadrado. Exporta en 400 × 400 px o más.
+- **Perfiles personales del equipo:** pueden usar la misma portada; la foto de perfil es personal, sin logos encima.
+
+## Cabecera de correo masivo
+
+Para newsletters y anuncios a clientes (Mailchimp, Brevo, HubSpot). Ancho estándar de **600 px**. Para la firma personal, ver [Correo y firma](/documentos/correo-y-firma/).
+
+<Demo plain showCode={false} code={`
+<div class="mk-em">
+  <div class="mk-em__mail">
+    <div class="mk-em__top">
+      <img src="/brand/logos/svg/konundrm-logo-sin-bajada-color.svg" alt="Konundrm" />
+      <span>Novedades · Diciembre 2026</span>
+    </div>
+    <div class="mk-em__bar"></div>
+    <div class="mk-em__hero">
+      <p class="mk-em__over">Caso de cliente</p>
+      <p class="mk-em__h">De la planilla a una vitrina B2B en 8 semanas</p>
+      <p class="mk-em__p">Así ayudamos a un cliente industrial a que sus distribuidores coticen en línea, con stock real y sin llamar a un vendedor.</p>
+      <span class="mk-em__btn">Leer el caso</span>
+    </div>
+  </div>
+</div>
+<style>
+  .mk-em { width: 100%; display: grid; place-items: center; padding: 24px 12px; background: #F1F5F9; border-radius: 8px; font-family: 'Inter Variable', 'Inter', Arial, sans-serif; }
+  .mk-em__mail { width: 100%; max-width: 520px; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgb(11 15 25 / 0.08); }
+  .mk-em__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 28px; }
+  .mk-em__top img { height: 22px; }
+  .mk-em__top span { font-size: 12px; color: #64748B; }
+  .mk-em__bar { height: 4px; background: #F6AA3A; }
+  .mk-em__hero { padding: 28px 28px 32px; }
+  .mk-em__over { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #C2410C; }
+  .mk-em__h { margin: 0 0 10px; font: 800 24px/1.2 'Montserrat', Arial, sans-serif; color: #0B0F19; letter-spacing: -0.01em; }
+  .mk-em__p { margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: #475569; }
+  .mk-em__btn { display: inline-block; padding: 12px 20px; border-radius: 8px; background: #C2410C; color: #fff; font-size: 14px; font-weight: 600; }
+</style>
+`} />
+
+- Logo **sin bajada** a 140 px de ancho, como PNG alojado en `design.konundrm.cl` (los clientes de correo no muestran SVG).
+- Una franja ámbar de 4 px separa la cabecera del contenido. El botón es naranjo acción (`#C2410C`), nunca ámbar con texto blanco.
+- Usa Arial como respaldo: la mayoría de los clientes de correo no carga Montserrat ni Inter.
+
+## Posts para redes
+
+Formato cuadrado **1080 × 1080 px** (LinkedIn e Instagram). Tres plantillas base: dato, consejo y testimonio.
+
+<Demo plain showCode={false} code={`
+<div class="mk-po">
+  <div class="mk-po__w"><div class="mk-po__post mk-po__dark">
+    <p class="mk-po__over">Caso de cliente</p>
+    <p class="mk-po__big">8<small>semanas</small></p>
+    <p class="mk-po__txt">de la primera reunión a producción.</p>
+    <img class="mk-po__logo" src="/brand/logos/svg/konundrm-logo-sin-bajada-negativo.svg" alt="Konundrm" />
+  </div></div>
+  <div class="mk-po__w"><div class="mk-po__post mk-po__light">
+    <div class="mk-po__card">
+      <p class="mk-po__over mk-po__over--action">Antes de cotizar</p>
+      <p class="mk-po__title">3 preguntas para tu próxima integración con ERP</p>
+      <ol>
+        <li>¿Quién es dueño de cada dato?</li>
+        <li>¿Qué pasa si el ERP no responde?</li>
+        <li>¿Cada cuánto debe sincronizar?</li>
+      </ol>
+    </div>
+    <img class="mk-po__iso" src="/brand/logos/svg/konundrm-isotipo-color.svg" alt="Konundrm" />
+  </div></div>
+  <div class="mk-po__w"><div class="mk-po__post mk-po__amber">
+    <p class="mk-po__q">“Por primera vez nuestros distribuidores cotizan solos, a cualquier hora.”</p>
+    <p class="mk-po__who"><b>Gerenta comercial</b><br />Cliente industrial</p>
+    <img class="mk-po__logo" src="/brand/logos/svg/konundrm-logo-negro.svg" alt="Konundrm Solvers" />
+  </div></div>
+</div>
+<style>
+  .mk-po { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; width: 100%; }
+  .mk-po__w { container-type: inline-size; min-width: 0; }
+  .mk-po__post { position: relative; width: 100%; aspect-ratio: 1; border-radius: 8px; overflow: hidden; padding: 8cqw; font-family: 'Inter Variable', 'Inter', Arial, sans-serif; box-shadow: 0 1px 3px rgb(11 15 25 / 0.1); display: flex; flex-direction: column; }
+  .mk-po__logo { position: absolute; left: 8cqw; bottom: 8cqw; width: 34cqw; }
+  .mk-po__over { margin: 0 0 3cqw; font-size: 4.2cqw; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #F6AA3A; }
+  .mk-po__over--action { color: #C2410C; }
+  .mk-po__dark { background: #0B0F19; }
+  .mk-po__big { margin: 2cqw 0 0; font: 800 28cqw/0.9 'Montserrat', Arial, sans-serif; color: #F6AA3A; letter-spacing: -0.04em; }
+  .mk-po__big small { display: block; font-size: 8cqw; letter-spacing: -0.01em; color: #fff; margin-top: 2cqw; }
+  .mk-po__txt { margin: 3cqw 0 0; font-size: 5.2cqw; line-height: 1.35; color: #CBD5E1; max-width: 85%; }
+  .mk-po__light { background: #F1F5F9; justify-content: center; }
+  .mk-po__card { background: #fff; border-radius: 4cqw; padding: 7cqw; box-shadow: 0 1cqw 4cqw rgb(11 15 25 / 0.08); }
+  .mk-po__title { margin: 0 0 4cqw; font: 800 6.6cqw/1.15 'Montserrat', Arial, sans-serif; color: #0B0F19; letter-spacing: -0.01em; }
+  .mk-po__card ol { margin: 0; padding-left: 6cqw; display: grid; gap: 2cqw; font-size: 4.4cqw; line-height: 1.35; color: #334155; }
+  .mk-po__iso { position: absolute; right: 6cqw; bottom: 5cqw; width: 11cqw; }
+  .mk-po__amber { background: #F6AA3A; }
+  .mk-po__q { margin: 2cqw 0 0; font: 800 7.6cqw/1.2 'Montserrat', Arial, sans-serif; color: #0B0F19; letter-spacing: -0.01em; }
+  .mk-po__who { margin: 5cqw 0 0; font-size: 4.6cqw; line-height: 1.4; color: #0B0F19; }
+</style>
+`} />
+
+| Regla | Detalle |
+| --- | --- |
+| Margen interior | 80 px por lado (≈ 7,5%). Nada importante fuera de ese margen. |
+| Texto | Máximo ~20 palabras en la imagen. El resto va en el texto del post. |
+| Título | Montserrat ExtraBold, 64 px o más. Cuerpo Inter, 40 px o más. |
+| Logo | Siempre presente pero discreto: logo sin bajada (~360 px de ancho) o isotipo (~120 px) en una esquina inferior. |
+| Fondo | Tinta, `neutral-100` o ámbar. Una pieza = un fondo; no mezcles. |
+| Sobre ámbar | Texto y logo en tinta (logo **negro**). Nunca texto blanco. |
+
+## Portada de presentación
+
+La portada de los decks y propuestas sigue el estilo de la presentación interna "Propuesta creativa": **fondo tinta, título naranjo en Montserrat** y el engranaje como acento.
+
+<Demo plain showCode={false} code={`
+<div class="mk-cv">
+  <div class="mk-cv__w"><div class="mk-cv__slide">
+    <img class="mk-cv__gear" src="/brand/logos/svg/konundrm-isotipo-negativo.svg" alt="" />
+    <p class="mk-cv__over">Propuesta comercial · Diciembre 2026</p>
+    <p class="mk-cv__h">Vitrina B2B para Cliente Ejemplo</p>
+    <p class="mk-cv__sub">Cotización en línea, stock real e integración con ERP</p>
+    <img class="mk-cv__logo" src="/brand/logos/svg/konundrm-logo-color-negativo.svg" alt="Konundrm Solvers" />
+  </div></div>
+</div>
+<style>
+  .mk-cv { width: 100%; display: grid; place-items: center; }
+  .mk-cv__w { width: 100%; max-width: 560px; container-type: inline-size; }
+  .mk-cv__slide { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0B0F19; border-radius: 8px; overflow: hidden; padding: 7cqw 7cqw; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 10px 28px rgb(11 15 25 / 0.2); font-family: 'Inter Variable', 'Inter', Arial, sans-serif; }
+  .mk-cv__gear { position: absolute; right: -9cqw; bottom: -12cqw; width: 38cqw; opacity: 0.95; }
+  .mk-cv__over { margin: 0 0 2cqw; font-size: 1.7cqw; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #F6AA3A; }
+  .mk-cv__h { margin: 0; max-width: 62%; font: 800 5.2cqw/1.1 'Montserrat', Arial, sans-serif; color: #EA580C; letter-spacing: -0.02em; }
+  .mk-cv__sub { margin: 2.2cqw 0 0; max-width: 55%; font-size: 2.1cqw; line-height: 1.4; color: #CBD5E1; }
+  .mk-cv__logo { position: absolute; left: 7cqw; bottom: 6cqw; width: 19cqw; }
+</style>
+`} />
+
+<LinkCard title="Sistema de slides completo" description="Portada, divisor, contenido, KPI, cita y cierre, con reglas de tamaño y redacción." href="/documentos/presentaciones/" />
+
+## Fondo virtual para videollamadas
+
+Para Meet, Zoom y Teams. Formato **1920 × 1080 px**. El centro queda libre para la persona; el logo va arriba a la derecha.
+
+<Demo plain showCode={false} code={`
+<div class="mk-vb">
+  <div class="mk-vb__frame">
+    <img class="mk-vb__wm" src="/brand/logos/svg/konundrm-isotipo-blanco.svg" alt="" />
+    <img class="mk-vb__logo" src="/brand/logos/svg/konundrm-logo-color-negativo.svg" alt="Konundrm Solvers" />
+    <span class="mk-vb__person" aria-hidden="true"><i></i><b></b></span>
+    <span class="mk-vb__name">Nombre Apellido · Konundrm</span>
+  </div>
+</div>
+<style>
+  .mk-vb { width: 100%; display: grid; place-items: center; }
+  .mk-vb__frame { position: relative; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; container-type: inline-size; background: radial-gradient(70% 90% at 50% 45%, #1E293B 0%, #0B0F19 75%); }
+  .mk-vb__wm { position: absolute; left: -10cqw; bottom: -16cqw; width: 42cqw; opacity: 0.05; }
+  .mk-vb__logo { position: absolute; right: 5cqw; top: 5cqw; width: 18cqw; }
+  .mk-vb__person { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 34cqw; height: 72%; }
+  .mk-vb__person i { position: absolute; left: 50%; top: 0; width: 15cqw; height: 15cqw; transform: translateX(-50%); border-radius: 50%; background: #475569; }
+  .mk-vb__person b { position: absolute; left: 0; right: 0; bottom: 0; height: 52%; border-radius: 16cqw 16cqw 0 0; background: #475569; }
+  .mk-vb__name { position: absolute; left: 2cqw; bottom: 2cqw; padding: 0.8cqw 1.4cqw; border-radius: 0.8cqw; background: rgb(0 0 0 / 0.55); color: #fff; font: 500 1.7cqw/1 'Inter Variable', 'Inter', Arial, sans-serif; }
+</style>
+`} />
+
+<Aside>
+Tu propia vista de la cámara se ve **espejada**, así que el logo te aparecerá al revés. Las demás personas lo ven bien. No inviertas el archivo.
+</Aside>
+
+## Stickers y merch
+
+<Demo plain showCode={false} code={`
+<div class="mk-st">
+  <div class="mk-st__lid">
+    <span class="mk-st__s mk-st__circle"><img src="/brand/logos/svg/konundrm-isotipo-color.svg" alt="" /></span>
+    <span class="mk-st__s mk-st__rect"><img src="/brand/logos/svg/konundrm-logo-color-negativo.svg" alt="" /></span>
+    <span class="mk-st__s mk-st__amber"><img src="/brand/logos/svg/konundrm-logo-negro.svg" alt="" /></span>
+  </div>
+</div>
+<style>
+  .mk-st { width: 100%; display: grid; place-items: center; }
+  .mk-st__lid { position: relative; width: 100%; max-width: 480px; aspect-ratio: 16 / 10; border-radius: 18px; background: linear-gradient(145deg, #CBD5E1, #94A3B8); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4); container-type: inline-size; }
+  .mk-st__s { position: absolute; display: grid; place-items: center; background: #fff; box-shadow: 0 0 0 1.6cqw #fff, 0 2cqw 4cqw rgb(11 15 25 / 0.25); }
+  .mk-st__circle { left: 12cqw; top: 14cqw; width: 22cqw; height: 22cqw; border-radius: 50%; transform: rotate(-10deg); }
+  .mk-st__circle img { width: 86%; }
+  .mk-st__rect { right: 10cqw; top: 12cqw; width: 42cqw; height: 15cqw; border-radius: 3cqw; background: #0B0F19; transform: rotate(6deg); }
+  .mk-st__rect img { width: 78%; }
+  .mk-st__amber { left: 36cqw; top: 38cqw; width: 36cqw; height: 15cqw; border-radius: 8cqw; background: #F6AA3A; transform: rotate(-4deg); }
+  .mk-st__amber img { width: 74%; }
+</style>
+`} />
+
+- **Stickers:** troquelado con borde blanco de 2–3 mm. El isotipo circular es el formato base (50 mm de diámetro).
+- **Poleras y polerones:** tinta o gris oscuro con logo color negativo en el pecho (8–10 cm de ancho) o isotipo bordado. En bordado, usa la versión a una tinta: los detalles finos del contorno no se bordan bien.
+- **Tazas, libretas y otros:** logo color sobre blanco o color negativo sobre tinta. Siempre respeta el [área de resguardo](/marca/logo/#área-de-resguardo).
+- Antes de mandar a producir, pide **una muestra física** y revisa el ámbar: en tela y plástico tiende a amarillear o a irse a naranjo.

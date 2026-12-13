@@ -1,0 +1,329 @@
+---
+title: Logo
+description: Anatomía, versiones, área de resguardo, tamaños mínimos, fondos, usos incorrectos, co-branding y descargas del logo de Konundrm.
+sidebar:
+  order: 1
+---
+
+import LogoTile from '../../../components/LogoTile.astro';
+import Download from '../../../components/Download.astro';
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside, LinkCard } from '@astrojs/starlight/components';
+
+El logo es la pieza más reconocible de Konundrm. Funciona porque es **simple y constante**: un nombre en negrita y un engranaje ámbar que hace de "o". Todo lo que sigue sirve para que se vea igual de bien en una propuesta, una landing o una polera.
+
+<Aside type="tip" title="¿Solo necesitas el archivo?">
+Baja el kit completo desde [Descargas](#descargas): SVG para pantalla e imprenta, PNG en tres tamaños y el isotipo listo para favicon.
+</Aside>
+
+## Anatomía
+
+<Demo plain showCode={false} code={`
+<svg class="mk-anat" viewBox="-10 -270 1100 430" role="img" aria-label="Anatomía del logo: logotipo, engranaje y bajada">
+  <style>
+    .mk-anat { width: 100%; max-width: 640px; height: auto; font-family: 'Montserrat', sans-serif; }
+    .mk-anat .ln { stroke: #94A3B8; stroke-width: 2; stroke-dasharray: 6 6; fill: none; }
+    .mk-anat .dot { fill: #0B0F19; }
+    .mk-anat .num { fill: #fff; font-size: 28px; font-weight: 800; text-anchor: middle; }
+    .mk-anat .lbl { fill: #334155; font-size: 32px; font-weight: 700; }
+  </style>
+  <image href="/brand/logos/svg/konundrm-logo-color.svg" x="15.43" y="-143.46" width="1041.72" height="208.73" />
+  <path class="ln" d="M176 -150 V-205" />
+  <circle class="dot" cx="176" cy="-230" r="24" /><text class="num" x="176" y="-220">2</text>
+  <text class="lbl" x="212" y="-219">Engranaje</text>
+  <path class="ln" d="M560 -122 V-205" />
+  <circle class="dot" cx="560" cy="-230" r="24" /><text class="num" x="560" y="-220">1</text>
+  <text class="lbl" x="596" y="-219">Logotipo</text>
+  <path class="ln" d="M946 72 V105" />
+  <circle class="dot" cx="946" cy="130" r="24" /><text class="num" x="946" y="140">3</text>
+  <text class="lbl" x="910" y="141" text-anchor="end">Bajada</text>
+</svg>
+`} />
+
+1. **Logotipo.** "Konundrm" en Open Sans ExtraBold, convertido a curvas. Esta fuente **solo se usa en el logo**; en todo lo demás usamos Montserrat e Inter (ver [Tipografía](/fundamentos/tipografia/)).
+2. **Engranaje.** Reemplaza a la "o". Tiene 12 dientes y es siempre ámbar (`#F6AA3A`) en la versión a color. Es el símbolo de lo que hacemos: piezas que encajan y hacen funcionar algo.
+3. **Bajada "Solvers".** Va bajo el logotipo, alineada a la derecha. Completa la frase de marca: *Konundrm Solvers*.
+
+El **isotipo** es el engranaje solo, con una "K" blanca contorneada en tinta al centro. Se usa donde el logo completo no cabe: avatar, favicon, ícono de app, stickers.
+
+## Versiones
+
+<div class="kn-logos not-content">
+  <LogoTile file="konundrm-logo-color" title="Logo color" use="Versión principal. Fondos blancos y claros." />
+  <LogoTile file="konundrm-logo-color-negativo" title="Logo color negativo" bg="#0B0F19" use="Fondos oscuros: tinta, neutral-900, fotos oscurecidas." />
+  <LogoTile file="konundrm-logo-negro" title="Logo negro" use="Impresión a una tinta, fax, timbres, fondos ámbar." />
+  <LogoTile file="konundrm-logo-blanco" title="Logo blanco" bg="#0B0F19" use="Una tinta sobre fondos oscuros o de color (naranjo acción)." />
+  <LogoTile file="konundrm-logo-sin-bajada-color" title="Sin bajada · color" use="Tamaños chicos, encabezados de documentos, firma de correo." />
+  <LogoTile file="konundrm-logo-sin-bajada-negativo" title="Sin bajada · negativo" bg="#0B0F19" use="Navbar oscura, pie de página, footers de slides." />
+  <LogoTile file="konundrm-isotipo-color" title="Isotipo color" use="Favicon, ícono de app, avatar sobre fondo claro." />
+  <LogoTile file="konundrm-isotipo-negativo" title="Isotipo negativo" bg="#0B0F19" use="Avatar de redes, ícono sobre fondo oscuro." />
+  <LogoTile file="konundrm-isotipo-negro" title="Isotipo negro" use="Grabado, sello, una tinta sobre claro." />
+  <LogoTile file="konundrm-isotipo-blanco" title="Isotipo blanco" bg="#0B0F19" use="Una tinta sobre oscuro: marcas de agua, merch." />
+</div>
+
+### Cuál usar
+
+| Situación | Versión |
+| --- | --- |
+| Documentos, propuestas, web con fondo claro | **Logo color** |
+| Portadas oscuras, slides, navbar oscura, eventos | **Logo color negativo** |
+| Encabezado de documento, firma de correo, espacios bajos (menos de ~160 px de ancho) | **Sin bajada** |
+| Impresión a una tinta, grabado láser, bordado de un color | **Negro** o **blanco** |
+| Sobre fondo ámbar | **Negro** |
+| Sobre naranjo acción u otro color saturado | **Blanco** |
+| Avatar, favicon, ícono de app, sticker | **Isotipo** |
+
+<Aside>
+Si dudas, usa el **logo color** sobre blanco o el **color negativo** sobre tinta. Cubren el 90% de los casos.
+</Aside>
+
+## Área de resguardo
+
+Alrededor del logo deja un espacio libre igual a la **altura de la "n"** (la altura x del logotipo, que llamamos **x**) por cada lado. Dentro de esa zona no puede haber texto, bordes de página ni otros logos.
+
+<Demo plain showCode={false} caption="x = altura de la «n» (en naranjo). La zona ámbar es el área de resguardo mínima." code={`
+<svg class="mk-clear" viewBox="-170 -320 1410 560" role="img" aria-label="Área de resguardo del logo: x por cada lado">
+  <style>
+    .mk-clear { width: 100%; max-width: 660px; height: auto; font-family: 'Montserrat', sans-serif; }
+    .mk-clear .zone { fill: #FFF8EB; stroke: #C87012; stroke-width: 2.5; stroke-dasharray: 10 8; }
+    .mk-clear .box { fill: #fff; stroke: #CBD5E1; stroke-width: 2; }
+    .mk-clear .xh { fill: rgb(234 88 12 / 0.16); stroke: #EA580C; stroke-width: 3; }
+    .mk-clear .dim { stroke: #A05412; stroke-width: 2.5; fill: none; }
+    .mk-clear .t { fill: #A05412; font-size: 40px; font-weight: 800; font-style: italic; text-anchor: middle; }
+    .mk-clear .tx { fill: #EA580C; font-size: 40px; font-weight: 800; font-style: italic; text-anchor: middle; }
+  </style>
+  <rect class="zone" x="-95.21" y="-254.1" width="1263" height="430.01" rx="4" />
+  <rect class="box" x="15.43" y="-143.46" width="1041.72" height="208.73" />
+  <image href="/brand/logos/svg/konundrm-logo-color.svg" x="15.43" y="-143.46" width="1041.72" height="208.73" />
+  <rect class="xh" x="258.71" y="-110.64" width="108" height="110.64" />
+  <text class="tx" x="312.7" y="-122">x</text>
+  <path class="dim" d="M-95.21 -40 H15.43 M-95.21 -55 V-25 M15.43 -55 V-25" />
+  <text class="t" x="-40" y="-58">x</text>
+  <path class="dim" d="M1057.15 -40 H1167.79 M1057.15 -55 V-25 M1167.79 -55 V-25" />
+  <text class="t" x="1112.5" y="-58">x</text>
+  <path class="dim" d="M640 -254.1 V-143.46 M625 -254.1 H655 M625 -143.46 H655" />
+  <text class="t" x="680" y="-185">x</text>
+  <path class="dim" d="M640 65.27 V175.91 M625 65.27 H655 M625 175.91 H655" />
+  <text class="t" x="680" y="135">x</text>
+</svg>
+`} />
+
+- La medida es **proporcional**: si el logo crece, el resguardo crece con él. A 200 px de ancho, x ≈ 21 px; a 50 mm, x ≈ 5 mm.
+- En el **isotipo** el resguardo es **¼ de su diámetro** por lado.
+- Los archivos descargables ya traen un margen mínimo, pero **no reemplazan** el área de resguardo: no pongas el logo pegado al borde de una página o de una tarjeta.
+
+## Tamaño mínimo
+
+<Demo plain code={`
+<div class="mk-min">
+  <figure>
+    <div class="mk-min__row">
+      <img src="/brand/logos/svg/konundrm-logo-color.svg" alt="Konundrm" width="96" />
+    </div>
+    <figcaption><b>Logo</b> 96 px · 25 mm de ancho</figcaption>
+  </figure>
+  <figure>
+    <div class="mk-min__row">
+      <img src="/brand/logos/svg/konundrm-logo-sin-bajada-color.svg" alt="Konundrm" width="96" />
+    </div>
+    <figcaption><b>Sin bajada</b> 96 px · 25 mm</figcaption>
+  </figure>
+  <figure>
+    <div class="mk-min__row">
+      <img src="/brand/logos/svg/konundrm-isotipo-color.svg" alt="Konundrm" width="24" />
+    </div>
+    <figcaption><b>Isotipo</b> 24 px · 8 mm</figcaption>
+  </figure>
+</div>
+<style>
+  .mk-min { display: flex; flex-wrap: wrap; gap: 2.5rem; justify-content: center; align-items: flex-end; }
+  .mk-min figure { margin: 0; display: grid; gap: 0.6rem; justify-items: center; }
+  .mk-min__row { display: grid; place-items: center; min-height: 48px; padding: 8px 12px; border: 1px dashed #CBD5E1; border-radius: 6px; background: #fff; }
+  .mk-min figcaption { font-size: 12px; color: #475569; }
+  .mk-min figcaption b { color: #0B0F19; }
+</style>
+`} />
+
+| Pieza | Pantalla | Impresión |
+| --- | --- | --- |
+| Logo con bajada | 96 px de ancho (recomendado: 160 px o más) | 25 mm (recomendado: 40 mm o más) |
+| Logo sin bajada | 96 px | 25 mm |
+| Isotipo | 24 px | 8 mm |
+
+<Aside type="caution">
+Bajo ~160 px (40 mm) de ancho la bajada "Solvers" deja de leerse. En esos casos usa la **versión sin bajada**, no achiques la bajada por separado.
+</Aside>
+
+## Fondos
+
+El logo necesita contraste. Elige la versión según el fondo, no al revés.
+
+<Demo plain flush showCode={false} code={`
+<div class="mk-bg">
+  <figure><div class="mk-bg__m" style="background:#FFFFFF"><img src="/brand/logos/svg/konundrm-logo-color.svg" alt="Logo color sobre blanco" /></div><figcaption><b>Blanco o neutral-50/100</b>Logo color</figcaption></figure>
+  <figure><div class="mk-bg__m" style="background:#0B0F19"><img src="/brand/logos/svg/konundrm-logo-color-negativo.svg" alt="Logo negativo sobre tinta" /></div><figcaption><b>Tinta #0B0F19</b>Logo color negativo</figcaption></figure>
+  <figure><div class="mk-bg__m" style="background:#F6AA3A"><img src="/brand/logos/svg/konundrm-logo-negro.svg" alt="Logo negro sobre ámbar" /></div><figcaption><b>Ámbar #F6AA3A</b>Logo negro</figcaption></figure>
+  <figure><div class="mk-bg__m" style="background:#C2410C"><img src="/brand/logos/svg/konundrm-logo-blanco.svg" alt="Logo blanco sobre naranjo" /></div><figcaption><b>Naranjo #C2410C</b>Logo blanco</figcaption></figure>
+  <figure class="mk-bg__wide"><div class="mk-bg__m mk-bg__photo"><img src="/brand/logos/svg/konundrm-logo-color-negativo.svg" alt="Logo negativo sobre foto oscurecida" /></div><figcaption><b>Foto + capa de tinta al 55–70%</b>Logo color negativo, sobre la zona más tranquila de la imagen</figcaption></figure>
+</div>
+<style>
+  .mk-bg { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 12px; padding: 16px; width: 100%; }
+  .mk-bg figure { margin: 0; border: 1px solid #E2E8F0; border-radius: 10px; overflow: hidden; background: #fff; }
+  .mk-bg__wide { grid-column: 1 / -1; }
+  .mk-bg__m { aspect-ratio: 2 / 1; display: grid; place-items: center; padding: 0 18%; }
+  .mk-bg__wide .mk-bg__m { aspect-ratio: 3.2 / 1; padding: 0 32%; }
+  .mk-bg__m img { width: 100%; }
+  .mk-bg figcaption { display: grid; gap: 2px; padding: 8px 12px; font-size: 12px; color: #475569; border-top: 3px solid #16A34A; }
+  .mk-bg figcaption b { color: #0B0F19; font-size: 12.5px; }
+  .mk-bg__photo {
+    background:
+      linear-gradient(rgb(11 15 25 / 0.62), rgb(11 15 25 / 0.62)),
+      radial-gradient(60% 90% at 18% 30%, #E8901C 0%, transparent 60%),
+      radial-gradient(50% 70% at 85% 75%, #475569 0%, transparent 70%),
+      linear-gradient(115deg, #7A4113 0%, #334155 45%, #94A3B8 70%, #1E293B 100%);
+  }
+</style>
+`} />
+
+## Usos incorrectos
+
+El logo es un archivo, no un dibujo para reinterpretar. Estos son los errores más comunes:
+
+<Demo plain flush showCode={false} code={`
+<div class="mk-no">
+  <figure><div class="mk-no__m"><img style="transform:scale(1.35,0.7)" src="/brand/logos/svg/konundrm-logo-color.svg" alt="" /></div><figcaption><b>✕</b>No lo estires ni lo comprimas.</figcaption></figure>
+  <figure><div class="mk-no__m"><img style="transform:rotate(-14deg)" src="/brand/logos/svg/konundrm-logo-color.svg" alt="" /></div><figcaption><b>✕</b>No lo rotes ni lo inclines.</figcaption></figure>
+  <figure><div class="mk-no__m"><img style="filter:invert(27%) sepia(80%) saturate(2400%) hue-rotate(200deg) brightness(92%)" src="/brand/logos/svg/konundrm-logo-negro.svg" alt="" /></div><figcaption><b>✕</b>No le cambies los colores.</figcaption></figure>
+  <figure><div class="mk-no__m"><img style="filter:hue-rotate(185deg) saturate(1.4)" src="/brand/logos/svg/konundrm-logo-color.svg" alt="" /></div><figcaption><b>✕</b>No recolorees el engranaje: siempre es ámbar.</figcaption></figure>
+  <figure><div class="mk-no__m"><img style="filter:drop-shadow(4px 6px 4px rgb(11 15 25 / 0.55))" src="/brand/logos/svg/konundrm-logo-color.svg" alt="" /></div><figcaption><b>✕</b>No agregues sombras, brillos ni degradados.</figcaption></figure>
+  <figure><div class="mk-no__m"><img style="filter:drop-shadow(1.5px 0 0 #C2410C) drop-shadow(-1.5px 0 0 #C2410C) drop-shadow(0 1.5px 0 #C2410C) drop-shadow(0 -1.5px 0 #C2410C)" src="/brand/logos/svg/konundrm-logo-blanco.svg" alt="" /></div><figcaption><b>✕</b>No lo contornees ni lo uses en línea.</figcaption></figure>
+  <figure><div class="mk-no__m mk-no__busy"><img src="/brand/logos/svg/konundrm-logo-color.svg" alt="" /></div><figcaption><b>✕</b>No lo pongas sobre fondos recargados.</figcaption></figure>
+  <figure><div class="mk-no__m" style="background:#F6AA3A"><img src="/brand/logos/svg/konundrm-logo-color.svg" alt="" /></div><figcaption><b>✕</b>No uses la versión color sobre ámbar: el engranaje desaparece.</figcaption></figure>
+  <figure><div class="mk-no__m"><span class="mk-no__fake">Konundrm<img src="/brand/logos/svg/konundrm-isotipo-color.svg" alt="" /></span></div><figcaption><b>✕</b>No reordenes los elementos ni lo recrees con otra fuente.</figcaption></figure>
+  <figure><div class="mk-no__m"><span class="mk-no__dup"><img src="/brand/logos/svg/konundrm-isotipo-color.svg" alt="" /><img src="/brand/logos/svg/konundrm-logo-sin-bajada-color.svg" alt="" /></span></div><figcaption><b>✕</b>No pongas el isotipo al lado del logo: el engranaje se duplica.</figcaption></figure>
+  <figure><div class="mk-no__m"><span class="mk-no__badge"><img src="/brand/logos/svg/konundrm-logo-color-negativo.svg" alt="" /></span></div><figcaption><b>✕</b>No lo encierres en óvalos, círculos ni cintas.</figcaption></figure>
+  <figure><div class="mk-no__m"><span class="mk-no__tiny"><img src="/brand/logos/svg/konundrm-logo-color.svg" alt="" /><span>Software a medida para empresas que necesitan resolver algo concreto, sin rodeos.</span></span></div><figcaption><b>✕</b>No lo uses bajo el tamaño mínimo ni pegado a otros textos.</figcaption></figure>
+</div>
+<style>
+  .mk-no { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; padding: 16px; width: 100%; }
+  .mk-no figure { margin: 0; border: 1px solid #E2E8F0; border-radius: 10px; overflow: hidden; background: #fff; }
+  .mk-no__m { position: relative; aspect-ratio: 16 / 10; display: grid; place-items: center; padding: 0 16%; background: #F8FAFC; overflow: hidden; }
+  .mk-no__m > img { width: 100%; }
+  .mk-no figcaption { display: flex; gap: 6px; padding: 8px 10px; font-size: 12.5px; line-height: 1.35; color: #334155; border-top: 3px solid #DC2626; }
+  .mk-no figcaption b { color: #DC2626; }
+  .mk-no__busy { background: repeating-linear-gradient(135deg, #FBC466 0 14px, #60A5FA 14px 28px, #F472B6 28px 42px, #34D399 42px 56px); }
+  .mk-no__fake { display: inline-flex; align-items: center; gap: 4px; font: 800 22px/1 'Montserrat', sans-serif; color: #0B0F19; letter-spacing: -0.02em; }
+  .mk-no__fake img { width: 30px; }
+  .mk-no__dup { display: flex; align-items: center; gap: 8px; width: 100%; }
+  .mk-no__dup img:first-child { width: 22%; }
+  .mk-no__dup img:last-child { width: 78%; }
+  .mk-no__badge { display: grid; place-items: center; width: 100%; aspect-ratio: 2.4 / 1; border-radius: 50%; background: #0B0F19; border: 3px solid #F6AA3A; }
+  .mk-no__badge img { width: 72%; }
+  .mk-no__tiny { display: flex; align-items: center; gap: 4px; width: 120%; font: 400 9px/1.3 Arial, sans-serif; color: #334155; }
+  .mk-no__tiny img { width: 44px; flex: none; }
+</style>
+`} />
+
+También evita: cambiar la bajada por otra palabra, separar el engranaje del logotipo, usar el logo como patrón de fondo y escribirlo dentro de una oración como si fuera una palabra (en texto, escribe "Konundrm").
+
+## Co-branding con clientes
+
+Cuando el logo de Konundrm aparece junto al de un cliente o socio (propuestas, casos de éxito, eventos), ambos logos deben tener **el mismo peso visual**.
+
+<Demo plain showCode={false} code={`
+<div class="mk-co">
+  <div class="mk-co__card">
+    <img class="mk-co__kn" src="/brand/logos/svg/konundrm-logo-sin-bajada-color.svg" alt="Konundrm" />
+    <span class="mk-co__div" aria-hidden="true"></span>
+    <span class="mk-co__client"><span class="mk-co__mark"></span>Logo cliente</span>
+  </div>
+  <div class="mk-co__card">
+    <img class="mk-co__kn" src="/brand/logos/svg/konundrm-logo-sin-bajada-color.svg" alt="Konundrm" />
+    <span class="mk-co__x" aria-hidden="true">×</span>
+    <span class="mk-co__client"><span class="mk-co__mark"></span>Logo cliente</span>
+  </div>
+  <div class="mk-co__card mk-co__card--dark">
+    <img class="mk-co__kn" src="/brand/logos/svg/konundrm-logo-sin-bajada-negativo.svg" alt="Konundrm" />
+    <span class="mk-co__div" aria-hidden="true"></span>
+    <span class="mk-co__client"><span class="mk-co__mark"></span>Logo cliente</span>
+  </div>
+</div>
+<style>
+  .mk-co { display: grid; gap: 14px; width: 100%; max-width: 560px; }
+  .mk-co__card { display: flex; align-items: center; justify-content: center; gap: 28px; padding: 30px 32px; background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; }
+  .mk-co__card--dark { background: #0B0F19; border-color: #0B0F19; }
+  .mk-co__kn { height: 30px; width: auto; }
+  .mk-co__div { width: 1px; height: 44px; background: #CBD5E1; }
+  .mk-co__card--dark .mk-co__div { background: #475569; }
+  .mk-co__x { font: 400 26px/1 'Inter Variable', 'Inter', sans-serif; color: #94A3B8; }
+  .mk-co__client { display: inline-flex; align-items: center; gap: 8px; height: 30px; font: 700 15px/1 'Inter Variable', 'Inter', sans-serif; color: #64748B; letter-spacing: 0.04em; text-transform: uppercase; }
+  .mk-co__card--dark .mk-co__client { color: #94A3B8; }
+  .mk-co__mark { width: 28px; height: 28px; border-radius: 7px; border: 2px dashed currentColor; }
+</style>
+`} />
+
+- **Misma altura óptica.** Ajusta los tamaños hasta que ninguno parezca más grande; no basta con igualar la altura de la caja.
+- **Separador.** Una línea vertical de 1 px en `neutral-300` (o `neutral-600` sobre oscuro), con **x** de aire a cada lado. Usa "×" solo en piezas de comunicación (eventos, anuncios de alianza).
+- **Orden.** En documentos nuestros (propuestas, informes), Konundrm va a la izquierda. En material del cliente, sigue su manual de marca.
+- **Versión.** Usa el logo **sin bajada** para que el conjunto quede compacto. Pide siempre al cliente su logo en SVG y su autorización para usarlo.
+
+## Favicon e ícono de app
+
+<Demo plain showCode={false} code={`
+<div class="mk-fav">
+  <div class="mk-fav__tab">
+    <span class="mk-fav__dots"><i></i><i></i><i></i></span>
+    <span class="mk-fav__pill"><img src="/favicon.svg" alt="" width="16" height="16" />Konundrm · Software a medida</span>
+  </div>
+  <div class="mk-fav__sizes">
+    <figure><img src="/brand/logos/svg/konundrm-isotipo-color.svg" alt="" width="16" /><figcaption>16</figcaption></figure>
+    <figure><img src="/brand/logos/svg/konundrm-isotipo-color.svg" alt="" width="32" /><figcaption>32</figcaption></figure>
+    <figure><img src="/brand/logos/svg/konundrm-isotipo-color.svg" alt="" width="48" /><figcaption>48</figcaption></figure>
+    <figure><span class="mk-fav__app"><img src="/brand/logos/svg/konundrm-isotipo-negativo.svg" alt="" /></span><figcaption>App 180</figcaption></figure>
+    <figure><span class="mk-fav__app mk-fav__app--light"><img src="/brand/logos/svg/konundrm-isotipo-color.svg" alt="" /></span><figcaption>App claro</figcaption></figure>
+  </div>
+</div>
+<style>
+  .mk-fav { display: grid; gap: 22px; justify-items: center; }
+  .mk-fav__tab { display: flex; align-items: center; gap: 14px; width: min(420px, 100%); padding: 8px 12px 0; background: #E2E8F0; border-radius: 10px 10px 0 0; }
+  .mk-fav__dots { display: flex; gap: 6px; } .mk-fav__dots i { width: 10px; height: 10px; border-radius: 50%; background: #CBD5E1; }
+  .mk-fav__pill { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: #fff; border-radius: 8px 8px 0 0; font: 500 12.5px/1 'Inter Variable', 'Inter', sans-serif; color: #1E293B; }
+  .mk-fav__sizes { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; justify-content: center; }
+  .mk-fav__sizes figure { margin: 0; display: grid; gap: 8px; justify-items: center; }
+  .mk-fav__sizes figcaption { font-size: 11px; color: #64748B; }
+  .mk-fav__app { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 18px; background: #0B0F19; box-shadow: 0 6px 16px rgb(11 15 25 / 0.2); }
+  .mk-fav__app--light { background: #fff; border: 1px solid #E2E8F0; }
+  .mk-fav__app img { width: 64%; }
+</style>
+`} />
+
+- **Favicon:** usa `konundrm-isotipo-color.svg` (ya está en `/favicon.svg`). El SVG se ve nítido en cualquier densidad.
+- **Ícono de app / apple-touch-icon:** isotipo negativo sobre un cuadrado de tinta `#0B0F19`, con el engranaje ocupando ~64% del lado. El sistema operativo redondea las esquinas, así que entrega el cuadrado sin redondear (PNG de 180 o 1024 px).
+- **Avatar de redes:** isotipo sobre fondo tinta, centrado, con aire suficiente para el recorte circular. Ver [Aplicaciones](/marca/aplicaciones/#linkedin).
+
+```html
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/brand/logos/png/konundrm-isotipo-color-64.png" sizes="64x64" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#0B0F19" />
+```
+
+## Descargas
+
+El kit incluye las 10 versiones en SVG y PNG (logos en 512, 1024 y 2048 px; isotipos en 64, 180, 512 y 1024 px).
+
+<div class="kn-downloads not-content">
+  <Download href="/downloads/konundrm-logos.zip" title="Kit completo de logos" detail="SVG + PNG · todas las versiones" ext="zip" />
+  <Download href="/brand/logos/svg/konundrm-logo-color.svg" title="Logo color" detail="SVG · versión principal" />
+  <Download href="/brand/logos/svg/konundrm-logo-color-negativo.svg" title="Logo color negativo" detail="SVG · fondos oscuros" />
+  <Download href="/brand/logos/svg/konundrm-logo-sin-bajada-color.svg" title="Logo sin bajada" detail="SVG · documentos y firma" />
+  <Download href="/brand/logos/svg/konundrm-isotipo-color.svg" title="Isotipo color" detail="SVG · favicon y avatar" />
+  <Download href="/brand/logos/png/konundrm-logo-color-1024.png" title="Logo color PNG" detail="1024 px · Office y Google Docs" />
+</div>
+
+<Aside type="tip" title="¿SVG o PNG?">
+Usa **SVG** en web, Figma e imprenta: escala sin perder calidad. Usa **PNG** en Word, PowerPoint, Google Docs y firmas de correo. Para imprenta, si el proveedor pide PDF o EPS, envíale el SVG y que lo convierta: no lo exportes desde una captura de pantalla.
+</Aside>
+
+<LinkCard title="Aplicaciones de marca" description="Tarjetas de presentación, LinkedIn, posts, correos y más, con el logo bien aplicado." href="/marca/aplicaciones/" />

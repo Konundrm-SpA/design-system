@@ -1,0 +1,191 @@
+---
+title: Voz y tono
+description: Cómo escribimos en Konundrm. Personalidad, tono según el contexto, reglas de redacción, formatos chilenos y ejemplos de antes y después.
+sidebar:
+  order: 2
+---
+
+import DoDont from '../../../components/DoDont.astro';
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+La **voz** es quiénes somos cuando escribimos, y no cambia. El **tono** es cómo ajustamos esa voz según a quién le hablamos y en qué momento: no le escribimos igual a un cliente con una caída en producción que a alguien que vio nuestro post en LinkedIn.
+
+## Personalidad
+
+<CardGrid>
+  <Card title="Cercanos" icon="comment">
+    Hablamos como personas, no como un departamento. Tuteamos, usamos nombres propios y evitamos el lenguaje de folleto.
+  </Card>
+  <Card title="Claros" icon="document">
+    Vamos al punto. Una idea por oración, palabras simples y estructura que se pueda escanear. Si algo es técnico, lo explicamos.
+  </Card>
+  <Card title="Resolutivos" icon="rocket">
+    Somos *Solvers*: decimos qué vamos a hacer, cuándo y qué necesitamos. Cada mensaje termina con un próximo paso.
+  </Card>
+  <Card title="Honestos" icon="approve-check">
+    Si algo se atrasa o no se puede, lo decimos temprano y con una alternativa. No prometemos lo que no podemos cumplir.
+  </Card>
+  <Card title="Con ingenio" icon="star">
+    Un toque de humor o una buena metáfora cuando suma, nunca a costa de la claridad. **Sin chistes forzados** y nunca en un incidente.
+  </Card>
+</CardGrid>
+
+| Somos | Pero no |
+| --- | --- |
+| Cercanos | Confianzudos ni informales con quien no conocemos |
+| Claros | Secos ni robóticos |
+| Resolutivos | Apurados ni prepotentes |
+| Honestos | Pesimistas ni excesivamente cautos |
+| Con ingenio | Payasos ni sarcásticos |
+
+## Tono según el contexto
+
+| Contexto | Tono | Trato | Ejemplo |
+| --- | --- | --- | --- |
+| **Propuesta comercial** | Seguro, concreto, orientado al resultado del cliente. | Tú (usted si es licitación) | "Con la vitrina B2B, tus clientes podrán cotizar sin llamar a un vendedor." |
+| **Soporte e incidentes** | Calmado, preciso, empático. Primero el estado, después la explicación. Cero humor. | Tú | "Detectamos la caída a las 15:30. Ya está resuelta; te enviamos el detalle antes de las 18:00." |
+| **Redes y LinkedIn** | Cercano, con opinión, algo de ingenio. Aporta algo útil en cada post. | Tú | "Tres preguntas que hacemos antes de cotizar una integración con ERP." |
+| **Interfaz (UI)** | Breve, neutro, directo. Verbos en infinitivo en botones. | Tú | "Guardar cambios", "No pudimos cargar el archivo. Inténtalo de nuevo." |
+| **Correo interno** | Directo y amable. Contexto mínimo, pedido claro, plazo. | Tú | "¿Puedes revisar la propuesta antes del jueves a las 12:00? Me interesa tu opinión sobre el alcance." |
+| **Contratos y licitaciones** | Formal, exacto, sin adjetivos. | Usted | "El proveedor entregará el código fuente al término de cada sprint." |
+
+<Aside type="note" title="Primera persona">
+Como empresa escribimos en **primera persona plural** ("desarrollamos", "te proponemos"). En presentaciones internas, quien expone escribe en **primera persona singular** ("evalué tres opciones y recomiendo…"). Ver [Presentaciones](/documentos/presentaciones/).
+</Aside>
+
+## Reglas de redacción
+
+### Trato: tú o usted
+
+- **Tuteamos por defecto**, también a clientes. Es cercano sin ser informal.
+- Usamos **usted** en contratos, licitaciones, bases técnicas, documentos legales y cuando el cliente nos trata de usted primero.
+- Nunca mezcles los dos en el mismo documento.
+
+### Mayúsculas: sentence case
+
+Títulos, botones, asuntos de correo y menús llevan **mayúscula solo en la primera palabra** y en los nombres propios.
+
+| Sí | No |
+| --- | --- |
+| Plan de trabajo por sprints | Plan De Trabajo Por Sprints |
+| Informe de avance de diciembre | INFORME DE AVANCE DE DICIEMBRE |
+| Integración con SAP Business One | Integración Con Sap Business One |
+
+Los meses y días van en minúscula: *lunes 14 de diciembre*.
+
+### Formatos chilenos
+
+| Qué | Formato | Ejemplo |
+| --- | --- | --- |
+| Fecha en texto | día de mes de año | 13 de diciembre de 2026 |
+| Fecha corta | DD-MM-AAAA | 13-12-2026 |
+| Fecha en nombres de archivo | AAAA-MM-DD | 2026-12-13 |
+| Hora | 24 horas, con dos puntos | 15:30 · 09:00 |
+| Pesos chilenos | $ + punto de miles, sin decimales | $1.250.000 |
+| Pesos en tablas o con otras monedas | CLP + punto de miles | CLP 1.250.000 |
+| Unidades de fomento | UF + coma decimal | UF 35,5 |
+| Números | Punto de miles, coma decimal | 12.480 usuarios · 98,7% |
+| Porcentajes | Pegado al número | 30% |
+| Rangos | Guion corto sin espacios | 10-15 días hábiles |
+| Teléfonos | +56 9 XXXX XXXX | +56 9 1234 5678 |
+| RUT | Puntos y guion | 76.123.456-7 |
+
+<Aside type="caution">
+Indica siempre si un monto **incluye IVA** o es **neto**: "UF 330 + IVA" o "$1.250.000 IVA incluido". En propuestas, los valores son netos por defecto y se dice explícitamente.
+</Aside>
+
+### Estilo
+
+- **Oraciones cortas.** Si una oración tiene más de 25 palabras, probablemente son dos.
+- **Voz activa.** "Migramos la base de datos", no "La base de datos fue migrada".
+- **Lo importante primero.** La conclusión arriba; el detalle, después.
+- **Concreto mejor que abstracto.** "Reducimos el tiempo de cotización de 2 días a 10 minutos", no "optimizamos procesos".
+- **Listas** cuando hay tres o más elementos paralelos.
+- **Negrita** para lo que el lector no puede perderse; nunca párrafos completos en negrita.
+- **Signos de apertura** siempre: ¿…? y ¡…!. Exclamaciones con moderación.
+
+## Palabras
+
+| Preferimos | Evitamos |
+| --- | --- |
+| Resolver, construir, mejorar | Disruptir, revolucionar, potenciar sinergias |
+| Software a medida | Soluciones integrales de clase mundial |
+| Plazo, fecha de entrega | ASAP, a la brevedad |
+| Te proponemos | Nos permitimos ofrecerle |
+| Reunión, conversación | Meet, call, junta (en documentos formales) |
+| Problema, error, falla | Issue (con clientes), inconveniente |
+| Cliente, usuario | Stakeholder (salvo en contexto técnico) |
+| Simple, rápido, confiable | Robusto, escalable, innovador (sin un dato que lo respalde) |
+| Sprint de dos semanas | Iteración ágil de alto impacto |
+| Gracias | Agradeciendo de antemano su gentil atención |
+
+## Antes y después
+
+### Propuesta comercial
+
+| Antes | Después |
+| --- | --- |
+| Konundrm es una empresa líder en soluciones tecnológicas innovadoras que potencian la transformación digital de su organización. | Desarrollamos software a medida. Para este proyecto te proponemos una vitrina B2B donde tus clientes cotizan y compran sin pasar por un vendedor. |
+| El proyecto se desarrollará utilizando metodologías ágiles de última generación. | Trabajamos en sprints de dos semanas. Al final de cada uno ves funcionando lo que construimos y decides qué sigue. |
+
+### Soporte e incidentes
+
+| Antes | Después |
+| --- | --- |
+| Estimado cliente, le informamos que se presentaron algunos inconvenientes técnicos que están siendo abordados por nuestro equipo a la brevedad. | Hola, Carolina. El portal estuvo caído entre las 15:30 y las 16:10 por una falla en el servidor de base de datos. Ya está operativo. Mañana a las 12:00 te enviamos la causa y qué haremos para que no se repita. |
+| Lamentamos cualquier molestia que esto pudiera haber ocasionado. | Sabemos que esto afectó las ventas de la tarde. Lo sentimos. |
+
+### Interfaz
+
+| Antes | Después |
+| --- | --- |
+| Error 500: Internal Server Error | No pudimos guardar los cambios. Inténtalo de nuevo en unos minutos. |
+| ¿Está seguro de que desea proceder con la eliminación? | ¿Eliminar la cotización N° 1042? Esta acción no se puede deshacer. |
+| Submit | Enviar cotización |
+
+### Redes y LinkedIn
+
+| Antes | Después |
+| --- | --- |
+| 🚀🚀 ¡¡Estamos MUY orgullosos de anunciar nuestro nuevo proyecto disruptivo!! 💥 | Lanzamos la vitrina B2B de un cliente industrial: 1.200 productos, cotización en línea y despacho integrado. Te contamos qué aprendimos en 8 semanas. |
+
+<DoDont doText="Un próximo paso concreto, con fecha y responsable." dontText="Cierres vagos que no comprometen a nadie.">
+  <p slot="do" style="margin:0;max-width:30ch;font-size:15px;line-height:1.5">Te envío la propuesta ajustada el <b>jueves 17 de diciembre</b>. Si te parece, la revisamos el viernes a las 10:00.</p>
+  <p slot="dont" style="margin:0;max-width:30ch;font-size:15px;line-height:1.5">Quedamos atentos a cualquier comentario. Saludos cordiales.</p>
+</DoDont>
+
+## Lenguaje inclusivo
+
+Escribimos para que cualquier persona se sienta considerada, sin sacrificar la claridad.
+
+- **Prefiere sustantivos colectivos o neutros:** "el equipo", "las personas usuarias", "quien administre la cuenta", "el personal".
+- **Habla a la persona directamente:** "Ingresa tu correo" evita el problema de "el usuario debe ingresar su correo".
+- **Desdoblamientos con moderación:** "los y las participantes" una vez está bien; repetido en cada oración cansa. No usamos "@", "x" ni "e" en documentos formales porque los lectores de pantalla no los leen bien.
+- **Evita estereotipos** en ejemplos e imágenes: alterna nombres y roles (la desarrolladora, el diseñador, la gerenta de operaciones).
+- **Describe sin etiquetar:** "personas con discapacidad visual", no "los ciegos" ni "personas con capacidades diferentes".
+
+## Anglicismos
+
+Trabajamos en tecnología y muchos términos se usan en inglés. La regla depende de quién lee.
+
+| Contexto | Criterio |
+| --- | --- |
+| **Documentación técnica y equipo interno** | OK usar *deploy*, *backend*, *frontend*, *API*, *endpoint*, *commit*, *pull request*, *staging*, *bug*. En cursiva la primera vez si el documento es formal. |
+| **Clientes** | Usa el término en español cuando existe y es claro. Si el inglés es inevitable, explícalo la primera vez: "el *backend* (la parte del sistema que procesa los datos y no se ve)". |
+| **Interfaz** | Siempre en español: "Iniciar sesión", no "Login"; "Panel", no "Dashboard". |
+| **Marca** | *Solvers* es parte del nombre y no se traduce. |
+
+| Término | Con clientes, di |
+| --- | --- |
+| Deploy | Publicación, puesta en producción |
+| Bug | Error, falla |
+| Feature | Funcionalidad |
+| Release | Versión, entrega |
+| Feedback | Comentarios, observaciones |
+| Delivery | Entrega |
+| Kick-off | Reunión de inicio |
+| Roadmap | Hoja de ruta, plan |
+
+<Aside type="tip" title="Prueba rápida">
+Antes de enviar algo a un cliente, léelo en voz alta. Si suena a algo que no le dirías en persona, reescríbelo.
+</Aside>
