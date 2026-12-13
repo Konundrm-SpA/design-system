@@ -1,0 +1,50 @@
+---
+title: Introducción
+description: Qué es el Design System de Konundrm, para quién es y cómo usarlo.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside, LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+El **Konundrm Design System** reúne en un solo lugar las decisiones de diseño de la empresa: cómo se ve la marca, qué colores y tipografías usamos, cómo se construyen nuestras interfaces y cómo deben verse los documentos que mandamos a clientes.
+
+La idea es simple: **no volver a decidir lo que ya decidimos.** Si alguien arma una propuesta, una landing o un deck, parte desde aquí y el resultado se ve Konundrm desde el primer borrador.
+
+## Para quién es
+
+| Si eres… | Empieza por |
+| --- | --- |
+| **Desarrollador/a** | [Tokens](/recursos/tokens/) y [Componentes](/componentes/botones/): copia el CSS y los snippets. |
+| **Diseñando una interfaz** | [Fundamentos](/fundamentos/color/) y [Patrones y ejemplos](/patrones/landing/). |
+| **Armando una propuesta o informe** | [Documentos](/documentos/principios/) y el [kit de logos](/marca/logo/#descargas). |
+| **Escribiendo para un cliente o redes** | [Voz y tono](/marca/voz-y-tono/). |
+
+## Cómo usarlo en un proyecto
+
+<Steps>
+
+1. **Carga las fuentes.** Montserrat, Inter y JetBrains Mono son gratuitas. Ver [Tipografía](/fundamentos/tipografia/#instalación).
+
+2. **Importa los tokens y los componentes.**
+
+   ```html
+   <link rel="stylesheet" href="https://design.konundrm.cl/downloads/konundrm-tokens.css" />
+   <link rel="stylesheet" href="https://design.konundrm.cl/downloads/konundrm-ui.css" />
+   ```
+
+   Para producción conviene copiar los archivos al proyecto en vez de enlazarlos. Ver [Tokens](/recursos/tokens/).
+
+3. **Agrega la clase `kn-root`** al `<body>` (o al contenedor de tu app) para activar la tipografía y los estilos base.
+
+4. **Usa las clases `kn-`.** Cada página de [Componentes](/componentes/botones/) tiene el HTML listo para copiar.
+
+</Steps>
+
+<Aside type="tip" title="¿Usas React, Vue o Tailwind?">
+Los componentes son HTML + CSS puro, así que funcionan en cualquier framework: solo cambia `class` por `className` en React. Si usas Tailwind v4, importa [`konundrm-tailwind.css`](/recursos/tokens/#tailwind-css-v4) y tendrás los colores y fuentes como utilidades (`bg-kn-amber-400`, `font-display`).
+</Aside>
+
+## Cómo evoluciona
+
+Este sitio es un proyecto vivo. Cualquier persona de Konundrm puede proponer cambios con el enlace **"Editar página"** al final de cada página, que abre el archivo en GitHub. Los cambios importantes quedan registrados en [Novedades](/empezar/novedades/).

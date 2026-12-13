@@ -1,0 +1,49 @@
+---
+title: Konundrm Design System
+description: Marca, fundamentos, componentes y plantillas para diseñar y construir como Konundrm.
+template: splash
+hero:
+  tagline: Todo lo que necesitas para que lo que hacemos (software, propuestas, presentaciones o un simple correo) se vea y se sienta Konundrm.
+  image:
+    file: ../../assets/hero-gear.svg
+  actions:
+    - text: Empezar
+      link: /empezar/introduccion/
+      icon: right-arrow
+    - text: Descargar logos
+      link: /marca/logo/#descargas
+      icon: download
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Qué encontrarás aquí
+
+<CardGrid>
+  <Card title="Marca" icon="star">
+    Logo e isotipo, área de resguardo, usos correctos e incorrectos, voz y tono, y aplicaciones de marca.
+    [Ver marca →](/marca/logo/)
+  </Card>
+  <Card title="Fundamentos" icon="seti:config">
+    Color, tipografía, espaciado, grilla, forma, elevación, iconografía, movimiento y accesibilidad.
+    [Ver fundamentos →](/fundamentos/color/)
+  </Card>
+  <Card title="Componentes" icon="puzzle">
+    Botones, formularios, tarjetas, alertas, tablas, navegación, modales y más, con ejemplos vivos y CSS listo para copiar.
+    [Ver componentes →](/componentes/botones/)
+  </Card>
+  <Card title="Documentos" icon="document">
+    Cómo se ven nuestras propuestas, informes, presentaciones y correos, con estructura, estilos y ejemplos.
+    [Ver documentos →](/documentos/principios/)
+  </Card>
+</CardGrid>
+
+## Accesos rápidos
+
+<CardGrid>
+  <LinkCard title="Kit de logos (.zip)" description="SVG y PNG en todas las variantes." href="/downloads/konundrm-logos.zip" />
+  <LinkCard title="Tokens CSS / JSON / Tailwind" description="Colores, tipografía, espaciado y sombras listos para tu proyecto." href="/recursos/tokens/" />
+  <LinkCard title="Paleta de colores" description="Haz clic en un color para copiar su HEX." href="/fundamentos/color/" />
+  <LinkCard title="Firma de correo" description="Firma HTML lista para Gmail." href="/documentos/correo-y-firma/" />
+</CardGrid>
