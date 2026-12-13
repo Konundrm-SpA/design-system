@@ -1,0 +1,98 @@
+---
+title: Espaciado y grilla
+description: Escala de espaciado de 4 px, grilla de 12 columnas, breakpoints y layout.
+sidebar:
+  order: 3
+---
+
+import { space } from '../../../tokens/tokens.mjs';
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+
+Todo el espaciado es un múltiplo de **4 px**. Con una escala limitada los espacios son consistentes sin necesidad de medir, y las decisiones se vuelven obvias: si dudas entre 14 y 18, la respuesta es 16.
+
+## Escala
+
+<table>
+  <thead><tr><th>Token</th><th>rem</th><th>px</th><th>Muestra</th><th>Uso típico</th></tr></thead>
+  <tbody>
+    {Object.entries(space).filter(([k]) => k !== '0').map(([k, v]) => (
+      <tr>
+        <td><code>{`--kn-space-${k}`}</code></td>
+        <td>{v}</td>
+        <td>{parseFloat(v) * 16}</td>
+        <td><span style={`display:inline-block;height:14px;width:${v};background:#F6AA3A;border-radius:2px;vertical-align:middle`} /></td>
+        <td>{({1:'Ícono ↔ texto', 2:'Elementos de un grupo', 3:'Padding de inputs', 4:'Padding de tarjetas chicas, gap por defecto', 5:'Padding de tarjetas', 6:'Entre bloques relacionados', 8:'Entre secciones de un formulario', 10:'—', 12:'Entre secciones de una página', 16:'Secciones de landing', 20:'—', 24:'Hero de landing'})[k]}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Regla de proximidad
+
+Los elementos relacionados van **más cerca entre sí** que de los no relacionados. Es la forma más barata de comunicar estructura, sin líneas ni cajas.
+
+<DoDont doText="El label pegado a su campo (4 px) y los campos separados entre sí (16 px)." dontText="Mismo espacio en todo: no se sabe a qué campo pertenece cada label.">
+  <div slot="do" style="display:grid;gap:16px;width:240px">
+    <div class="kn-field"><label class="kn-label">Nombre</label><input class="kn-input" placeholder="Francisca" /></div>
+    <div class="kn-field"><label class="kn-label">Empresa</label><input class="kn-input" placeholder="Aceros Pacífico" /></div>
+  </div>
+  <div slot="dont" style="display:grid;gap:12px;width:240px">
+    <label class="kn-label">Nombre</label><input class="kn-input" placeholder="Francisca" />
+    <label class="kn-label">Empresa</label><input class="kn-input" placeholder="Aceros Pacífico" />
+  </div>
+</DoDont>
+
+## Breakpoints
+
+| Nombre | Desde | Dispositivo típico | Columnas | Margen lateral |
+| --- | --- | --- | --- | --- |
+| *(base)* | 0 | Móvil | 4 | 16 px |
+| `sm` | 640px | Móvil grande | 4 | 24 px |
+| `md` | 768px | Tablet | 8 | 24 px |
+| `lg` | 1024px | Laptop | 12 | 32 px |
+| `xl` | 1280px | Escritorio | 12 | 32 px |
+| `2xl` | 1536px | Pantalla grande | 12 | 32 px |
+
+Diseña **mobile-first**: los estilos base son para móvil y las media queries agregan cosas hacia arriba (`@media (min-width: 768px)`).
+
+## Grilla
+
+Una grilla de **12 columnas** con *gutter* de 24 px y ancho máximo de contenido de **1200 px** (`.kn-container`). El 12 se divide en 2, 3, 4 y 6, así que cubre casi cualquier layout.
+
+<Demo center={false} showCode={false} code={`
+<div style="display:grid;grid-template-columns:repeat(12,1fr);gap:12px">
+  <div style="grid-column:span 12;background:#FEEDCC;border:1px dashed #E8901C;border-radius:6px;padding:10px;font-size:12px;text-align:center">12</div>
+  <div style="grid-column:span 6;background:#FEEDCC;border:1px dashed #E8901C;border-radius:6px;padding:10px;font-size:12px;text-align:center">6</div>
+  <div style="grid-column:span 6;background:#FEEDCC;border:1px dashed #E8901C;border-radius:6px;padding:10px;font-size:12px;text-align:center">6</div>
+  <div style="grid-column:span 4;background:#FEEDCC;border:1px dashed #E8901C;border-radius:6px;padding:10px;font-size:12px;text-align:center">4</div>
+  <div style="grid-column:span 4;background:#FEEDCC;border:1px dashed #E8901C;border-radius:6px;padding:10px;font-size:12px;text-align:center">4</div>
+  <div style="grid-column:span 4;background:#FEEDCC;border:1px dashed #E8901C;border-radius:6px;padding:10px;font-size:12px;text-align:center">4</div>
+  <div style="grid-column:span 3;background:#FEEDCC;border:1px dashed #E8901C;border-radius:6px;padding:10px;font-size:12px;text-align:center">3</div>
+  <div style="grid-column:span 9;background:#FEEDCC;border:1px dashed #E8901C;border-radius:6px;padding:10px;font-size:12px;text-align:center">9 · sidebar + contenido</div>
+  <div style="grid-column:span 8;background:#FEEDCC;border:1px dashed #E8901C;border-radius:6px;padding:10px;font-size:12px;text-align:center">8 · artículo</div>
+  <div style="grid-column:span 4;background:#FEEDCC;border:1px dashed #E8901C;border-radius:6px;padding:10px;font-size:12px;text-align:center">4 · aside</div>
+</div>
+`} />
+
+### Grilla automática
+
+Para listas de tarjetas, no calcules columnas: usa `.kn-grid`, que llena el ancho con tarjetas de al menos 240 px y se adapta sola a cualquier pantalla.
+
+```css
+.kn-grid {
+  display: grid;
+  gap: var(--kn-space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+```
+
+## Primitivas de layout
+
+| Clase | Qué hace |
+| --- | --- |
+| `.kn-container` | Centra el contenido con ancho máximo de 1200 px y márgenes laterales. |
+| `.kn-stack` | Apila hijos verticalmente con un gap de 16 px. |
+| `.kn-cluster` | Pone hijos en fila, con salto de línea, gap de 12 px y centrados verticalmente (ideal para botones y badges). |
+| `.kn-grid` | Grilla automática de tarjetas. |
+| `.kn-divider` | Separador horizontal con aire arriba y abajo. |

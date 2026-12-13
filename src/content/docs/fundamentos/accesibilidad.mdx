@@ -1,0 +1,62 @@
+---
+title: Accesibilidad
+description: Estándar mínimo WCAG 2.2 AA y checklist práctica antes de entregar.
+sidebar:
+  order: 7
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Diseñamos para que **cualquier persona** pueda usar lo que construimos: con teclado, con lector de pantalla, con baja visión, en un celular con sol directo o con una conexión lenta. No es un extra: muchas veces es un requisito del cliente, y siempre es mejor producto.
+
+Nuestro estándar mínimo es **[WCAG 2.2 nivel AA](https://www.w3.org/TR/WCAG22/)**.
+
+<Aside type="tip">Los componentes de este Design System ya cumplen la mayoría de estos puntos. Si los usas como están documentados, tienes gran parte del trabajo hecho.</Aside>
+
+## Checklist antes de entregar
+
+### Color y contraste
+- [ ] El texto normal tiene un contraste de al menos **4,5:1**, y el texto grande (24 px, o 18,7 px en negrita) de al menos **3:1**.
+- [ ] Los bordes de inputs, los íconos con significado y los anillos de foco tienen al menos **3:1** contra el fondo.
+- [ ] La información **nunca depende solo del color**: un error se marca en rojo y además con un ícono y un texto.
+- [ ] No hay texto ámbar sobre fondo blanco (ver [Color](/fundamentos/color/)).
+
+### Teclado
+- [ ] Todo lo interactivo se alcanza con <kbd>Tab</kbd> en un orden lógico.
+- [ ] El foco **siempre es visible** (nunca `outline: none` sin reemplazo).
+- [ ] Los modales atrapan el foco, se cierran con <kbd>Esc</kbd> y devuelven el foco al botón que los abrió (`<dialog>` lo hace solo).
+- [ ] Hay un enlace "Saltar al contenido" en sitios con navegación larga.
+
+### Estructura y semántica
+- [ ] Hay un solo `<h1>` por página y los títulos no se saltan niveles (`h2` → `h3`, no `h2` → `h4`).
+- [ ] Botones son `<button>`, links son `<a href>`, listas son `<ul>`/`<ol>` y tablas de datos son `<table>`.
+- [ ] El atributo `lang="es"` está en el `<html>`.
+- [ ] Las regiones están marcadas: `<header>`, `<nav>`, `<main>` y `<footer>`.
+
+### Formularios
+- [ ] Cada campo tiene un `<label>` visible asociado (el placeholder **no** es un label).
+- [ ] Los errores se explican con texto, están conectados con `aria-describedby` y el campo tiene `aria-invalid="true"`.
+- [ ] Los campos obligatorios se indican de forma visible, no solo con color.
+- [ ] Se usa `autocomplete` en nombre, correo, teléfono y dirección.
+
+### Imágenes y multimedia
+- [ ] Las imágenes con información tienen un `alt` descriptivo; las decorativas, `alt=""`.
+- [ ] Los íconos decorativos llevan `aria-hidden="true"`; los botones que solo tienen ícono, `aria-label`.
+- [ ] Los videos tienen subtítulos.
+
+### Responsive y movimiento
+- [ ] Funciona con zoom al 200% sin perder contenido.
+- [ ] Las áreas táctiles miden al menos **24×24 px** (WCAG 2.2) y, de preferencia, 44×44 px en móvil.
+- [ ] Se respeta `prefers-reduced-motion`.
+
+## Herramientas
+
+| Herramienta | Para qué |
+| --- | --- |
+| **Lighthouse** (Chrome DevTools) | Auditoría rápida automática. Apunta a 95 puntos o más en Accesibilidad. |
+| **axe DevTools** (extensión) | Auditoría más completa, con explicación de cada problema. |
+| **WebAIM Contrast Checker** | Verificar una combinación de colores puntual. |
+| **NVDA** (Windows) / **VoiceOver** (Mac) | Probar con un lector de pantalla real. |
+| **Solo teclado** | Desconecta el mouse y recorre el flujo principal. Es la prueba más reveladora. |
+
+<Aside type="caution">Las herramientas automáticas detectan cerca de un tercio de los problemas. La prueba con teclado y lector de pantalla no se puede reemplazar.</Aside>

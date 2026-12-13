@@ -1,0 +1,150 @@
+---
+title: Tipografía
+description: Familias tipográficas, escala, pesos, reglas de uso e instalación.
+sidebar:
+  order: 2
+---
+
+import TypeScale from '../../../components/TypeScale.astro';
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import Download from '../../../components/Download.astro';
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Usamos tres familias, todas gratuitas y de código abierto (licencia OFL), así que cualquier persona del equipo puede instalarlas sin pagar licencias.
+
+<div class="not-content" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-block:1.5rem">
+  <div style="border:1px solid var(--sl-color-hairline-light);border-radius:14px;padding:1.25rem;background:var(--sl-color-bg-nav)">
+    <div style="font:800 56px/1 Montserrat,sans-serif;color:var(--sl-color-white)">Aa</div>
+    <div style="font:700 18px Montserrat,sans-serif;margin-top:12px;color:var(--sl-color-white)">Montserrat</div>
+    <div style="font-size:13px;color:var(--sl-color-gray-3)">Títulos y display · 600, 700, 800</div>
+  </div>
+  <div style="border:1px solid var(--sl-color-hairline-light);border-radius:14px;padding:1.25rem;background:var(--sl-color-bg-nav)">
+    <div style="font:500 56px/1 'Inter Variable',Inter,sans-serif;color:var(--sl-color-white)">Aa</div>
+    <div style="font:600 18px 'Inter Variable',Inter,sans-serif;margin-top:12px;color:var(--sl-color-white)">Inter</div>
+    <div style="font-size:13px;color:var(--sl-color-gray-3)">Texto e interfaz · 400, 500, 600, 700</div>
+  </div>
+  <div style="border:1px solid var(--sl-color-hairline-light);border-radius:14px;padding:1.25rem;background:var(--sl-color-bg-nav)">
+    <div style="font:400 56px/1 'JetBrains Mono',monospace;color:var(--sl-color-white)">{'{}'}</div>
+    <div style="font:400 18px 'JetBrains Mono',monospace;margin-top:12px;color:var(--sl-color-white)">JetBrains Mono</div>
+    <div style="font-size:13px;color:var(--sl-color-gray-3)">Código y datos · 400</div>
+  </div>
+</div>
+
+| Familia | Rol | Por qué |
+| --- | --- | --- |
+| **Montserrat** | Títulos, portadas, números grandes. | Geométrica y con carácter. Es la que ya usamos en nuestros decks. |
+| **Inter** | Párrafos, interfaces, tablas, formularios. | Diseñada para pantallas: muy legible en tamaños chicos y con cifras tabulares. |
+| **JetBrains Mono** | Código, IDs, valores técnicos. | Monoespaciada, con buena distinción entre `0/O` y `1/l/I`. |
+
+<Aside>
+El logo usa **Open Sans ExtraBold**, pero solo dentro del logotipo (que ya viene convertido a trazos). No la uses para textos: los títulos van en Montserrat.
+</Aside>
+
+## Escala tipográfica
+
+La escala tiene una razón de ~1,25 (*tercera mayor*) sobre una base de 16 px. Cada nivel tiene su token: `--kn-text-{nivel}-size`, `-line`, `-weight` y `-tracking`.
+
+<TypeScale />
+
+### Clases utilitarias
+
+<Demo center={false} code={`
+<div class="kn-stack" style="gap:12px">
+  <span class="kn-overline">Caso de éxito</span>
+  <h1 class="kn-h1">Digitalizamos la venta B2B de Aceros Pacífico</h1>
+  <p class="kn-lead">De pedidos por WhatsApp y Excel a una vitrina con precios por cliente y stock en línea.</p>
+  <h3 class="kn-h3">El problema</h3>
+  <p style="margin:0">Cada cotización tomaba en promedio dos días. El equipo comercial copiaba precios a mano desde tres planillas distintas.</p>
+  <span class="kn-caption">Publicado el 13 de diciembre de 2026 · 4 min de lectura</span>
+</div>
+`} />
+
+## Reglas
+
+- **Máximo dos familias por pieza** (Montserrat + Inter). La mono solo aparece si hay código o datos técnicos.
+- **Largo de línea:** entre 60 y 80 caracteres para párrafos (`max-width: 68ch`).
+- **Alineación a la izquierda.** No justifiques el texto: en pantalla deja "ríos" de espacio en blanco.
+- **Sentence case** en títulos: "Cómo trabajamos", no "Cómo Trabajamos".
+- **Mayúsculas sostenidas** solo en *overlines* cortas (2–3 palabras) con tracking amplio.
+- **Cifras tabulares** (`font-variant-numeric: tabular-nums`) en tablas y montos para que las columnas se alineen.
+- **Jerarquía con peso y tamaño, no con color.** Un título no necesita ser naranjo para destacar.
+
+<DoDont doText="Un título claro con un peso fuerte y un párrafo cómodo de leer." dontText="Todo en negrita, centrado y en mayúsculas: no hay jerarquía.">
+  <div slot="do" style="max-width:320px"><div style="font:800 24px/1.2 Montserrat,sans-serif;color:#0F172A">Entregamos en sprints de dos semanas</div><p style="font:400 14px/1.6 Inter,sans-serif;color:#475569;margin:8px 0 0">Cada dos semanas ves software funcionando, no un informe de avance.</p></div>
+  <div slot="dont" style="max-width:320px;text-align:center"><div style="font:800 20px/1.2 Montserrat,sans-serif;color:#EA580C;text-transform:uppercase">ENTREGAMOS EN SPRINTS DE DOS SEMANAS</div><p style="font:700 14px/1.6 Inter,sans-serif;color:#EA580C;margin:8px 0 0;text-transform:uppercase">CADA DOS SEMANAS VES SOFTWARE FUNCIONANDO, NO UN INFORME DE AVANCE.</p></div>
+</DoDont>
+
+## Tamaños en documentos y presentaciones
+
+En piezas que no son web se trabaja en puntos (pt):
+
+| Nivel | Documento (Carta) | Presentación 16:9 |
+| --- | --- | --- |
+| Título portada | Montserrat 800 · 32 pt | Montserrat 800 · 54–64 pt |
+| H1 | Montserrat 800 · 24 pt | Montserrat 800 · 36–40 pt |
+| H2 | Montserrat 700 · 16 pt | Montserrat 700 · 28 pt |
+| H3 | Montserrat 700 · 13 pt | Inter 600 · 22 pt |
+| Párrafo | Inter 400 · 10,5–11 pt, interlineado 1,4 | Inter 400 · 18–24 pt |
+| Nota / pie | Inter 400 · 8–9 pt | Inter 400 · 14 pt |
+
+Más detalle en [Documentos](/documentos/principios/).
+
+## Instalación
+
+<Tabs>
+<TabItem label="Web (npm)">
+
+```bash
+npm i @fontsource/montserrat @fontsource-variable/inter @fontsource/jetbrains-mono
+```
+
+```js
+// main.js / layout
+import '@fontsource/montserrat/700.css';
+import '@fontsource/montserrat/800.css';
+import '@fontsource-variable/inter';
+import '@fontsource/jetbrains-mono/400.css';
+```
+
+Sirve las fuentes desde tu propio dominio (sin llamadas a Google), lo que es más rápido y no comparte datos de tus visitas con terceros.
+
+</TabItem>
+<TabItem label="Web (Google Fonts)">
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+```
+
+</TabItem>
+<TabItem label="Computador (Word, PowerPoint, Figma)">
+
+Descarga e instala las tres familias. En Windows: clic derecho sobre los `.ttf` → **Instalar para todos los usuarios**.
+
+<div class="kn-downloads not-content">
+  <Download href="https://fonts.google.com/specimen/Montserrat" title="Montserrat" detail="Google Fonts" ext="TTF" />
+  <Download href="https://fonts.google.com/specimen/Inter" title="Inter" detail="Google Fonts" ext="TTF" />
+  <Download href="https://fonts.google.com/specimen/JetBrains+Mono" title="JetBrains Mono" detail="Google Fonts" ext="TTF" />
+</div>
+
+</TabItem>
+<TabItem label="Google Docs / Slides">
+
+Montserrat e Inter ya están disponibles: en el selector de fuentes, haz clic en **Más fuentes**, búscalas y márcalas. Quedarán en tu lista para siempre.
+
+</TabItem>
+</Tabs>
+
+### Fuentes de respaldo
+
+Si una fuente no está disponible (por ejemplo, un documento Word abierto en otro computador), el sistema cae en:
+
+```css
+--kn-font-display: 'Montserrat', 'Arial', sans-serif;
+--kn-font-body: 'Inter Variable', 'Inter', 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+--kn-font-mono: 'JetBrains Mono', 'Consolas', 'Menlo', monospace;
+```
+
+<Aside type="caution">Los documentos que se envían a clientes van **siempre en PDF**. Así la tipografía viaja incrustada y se ve igual en cualquier computador.</Aside>

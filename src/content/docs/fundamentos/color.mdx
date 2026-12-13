@@ -1,0 +1,154 @@
+---
+title: Color
+description: Paleta de marca, colores de interfaz, tokens semánticos y reglas de contraste.
+sidebar:
+  order: 1
+---
+
+import Palette from '../../../components/Palette.astro';
+import SemanticTokens from '../../../components/SemanticTokens.astro';
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Nuestra paleta se construye sobre dos colores cálidos: el **ámbar del engranaje**, que es la marca, y el **naranjo**, que es la acción. Ambos se apoyan en una base amplia de **neutros fríos (slate)**. Con pocos colores bien usados basta para que algo se vea Konundrm.
+
+<Aside type="tip">Haz clic en cualquier color para copiar su HEX. Las etiquetas muestran el contraste contra blanco y contra tinta (`#0B0F19`). En verde, los que pasan **AA (4,5:1)** para texto normal.</Aside>
+
+## Colores principales
+
+<div class="not-content" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-block:1.5rem">
+  <div style="border-radius:14px;overflow:hidden;border:1px solid var(--sl-color-hairline-light)">
+    <div style="background:#F6AA3A;height:120px;padding:14px;display:flex;align-items:flex-end;font:800 18px/1 Montserrat,sans-serif;color:#0B0F19">Ámbar Konundrm</div>
+    <div style="padding:12px 14px;font-size:13px;line-height:1.6;background:var(--sl-color-bg-nav)"><b>#F6AA3A</b> · amber-400<br/>RGB 246 170 58 · CMYK 0 31 76 4<br/>Marca, ilustración, acentos.</div>
+  </div>
+  <div style="border-radius:14px;overflow:hidden;border:1px solid var(--sl-color-hairline-light)">
+    <div style="background:#C2410C;height:120px;padding:14px;display:flex;align-items:flex-end;font:800 18px/1 Montserrat,sans-serif;color:#fff">Naranjo acción</div>
+    <div style="padding:12px 14px;font-size:13px;line-height:1.6;background:var(--sl-color-bg-nav)"><b>#C2410C</b> · orange-700<br/>RGB 194 65 12 · CMYK 0 66 94 24<br/>Botones, links, estados activos.</div>
+  </div>
+  <div style="border-radius:14px;overflow:hidden;border:1px solid var(--sl-color-hairline-light)">
+    <div style="background:#EA580C;height:120px;padding:14px;display:flex;align-items:flex-end;font:800 18px/1 Montserrat,sans-serif;color:#0B0F19">Naranjo acento</div>
+    <div style="padding:12px 14px;font-size:13px;line-height:1.6;background:var(--sl-color-bg-nav)"><b>#EA580C</b> · orange-600<br/>RGB 234 88 12 · CMYK 0 62 95 8<br/>Títulos grandes, íconos, foco.</div>
+  </div>
+  <div style="border-radius:14px;overflow:hidden;border:1px solid var(--sl-color-hairline-light)">
+    <div style="background:#0B0F19;height:120px;padding:14px;display:flex;align-items:flex-end;font:800 18px/1 Montserrat,sans-serif;color:#fff">Tinta</div>
+    <div style="padding:12px 14px;font-size:13px;line-height:1.6;background:var(--sl-color-bg-nav)"><b>#0B0F19</b> · neutral-950<br/>RGB 11 15 25 · CMYK 56 40 0 90<br/>Logo, textos, fondos oscuros.</div>
+  </div>
+</div>
+
+### Proporción 60 · 30 · 10
+
+La mayor parte de cualquier pieza es **neutra**. El color de marca se dosifica: si todo es naranjo, nada destaca.
+
+<div class="not-content" style="display:flex;height:56px;border-radius:12px;overflow:hidden;margin-block:1rem 0.5rem;font:700 13px/1 Inter,sans-serif">
+  <div style="flex:60;background:#F1F5F9;color:#334155;display:grid;place-items:center">60% neutros claros</div>
+  <div style="flex:30;background:#0B0F19;color:#fff;display:grid;place-items:center">30% tinta</div>
+  <div style="flex:7;background:#F6AA3A;color:#0B0F19;display:grid;place-items:center">7%</div>
+  <div style="flex:3;background:#C2410C"></div>
+</div>
+<p style="font-size:var(--sl-text-sm);color:var(--sl-color-gray-3)">Ámbar y naranjo juntos no deberían pasar del ~10% de la superficie.</p>
+
+## Ámbar vs. naranjo: cuál usar
+
+| | Ámbar `amber-400` | Naranjo `orange-700` / `600` |
+| --- | --- | --- |
+| **Rol** | Identidad: *esto es Konundrm*. | Interacción: *puedes hacer clic aquí*. |
+| **Úsalo en** | Logo, ilustraciones, bandas de color, fondos destacados, bordes de acento, gráficos. | Botón primario, links, tabs activas, foco, overlines. |
+| **Texto encima** | Siempre **tinta** (9,8:1). | Siempre **blanco** sobre el 700 (5,2:1). |
+| **Nunca** | Como color de texto sobre blanco (1,96:1, ilegible). | Como fondo de grandes superficies. |
+
+<Aside type="caution" title="Sobre el naranjo del sitio web actual">
+konundrm.cl usa `#EA580C` (orange-600) en sus botones con texto blanco. Esa combinación tiene un contraste de **3,56:1** y no pasa AA para texto normal. En el Design System el botón primario usa **orange-700** (`#C2410C`, 5,18:1), y el 600 queda para acentos, títulos grandes y el anillo de foco.
+</Aside>
+
+<Demo code={`
+<div class="kn-cluster">
+  <span style="background:#F6AA3A;color:#0B0F19;padding:10px 16px;border-radius:8px;font-weight:700">Tinta sobre ámbar · 9,8:1</span>
+  <span style="background:#C2410C;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700">Blanco sobre naranjo 700 · 5,2:1</span>
+  <span style="background:#0B0F19;color:#F6AA3A;padding:10px 16px;border-radius:8px;font-weight:700">Ámbar sobre tinta · 9,8:1</span>
+  <span style="background:#fff;color:#C2410C;padding:10px 16px;border-radius:8px;font-weight:700;border:1px solid #E2E8F0">Naranjo 700 sobre blanco · 5,2:1</span>
+</div>
+`} caption="Combinaciones aprobadas para texto." />
+
+<DoDont doText="Ámbar con texto tinta, u ámbar como acento sobre fondo oscuro." dontText="Texto blanco o ámbar sobre fondos claros: no se lee.">
+  <div slot="do" style="background:#F6AA3A;color:#0B0F19;padding:14px 20px;border-radius:10px;font:800 18px Montserrat,sans-serif">Conversemos tu proyecto</div>
+  <div slot="dont" style="display:grid;gap:8px"><div style="background:#F6AA3A;color:#fff;padding:14px 20px;border-radius:10px;font:800 18px Montserrat,sans-serif">Conversemos tu proyecto</div><div style="color:#F6AA3A;font:700 16px Inter,sans-serif">Texto ámbar sobre blanco</div></div>
+</DoDont>
+
+## Paletas completas
+
+Cada paleta va del 50 (más claro) al 900/950 (más oscuro). La estrella ★ marca el tono principal.
+
+### Ámbar Konundrm
+<Palette name="amber" />
+
+### Naranjo acción
+<Palette name="orange" />
+
+### Neutros
+<Palette name="neutral" />
+
+### Estados del sistema
+
+Se usan **solo** para comunicar estado (éxito, advertencia, error, información), nunca como decoración.
+
+<Palette name="green" />
+<Palette name="yellow" />
+<Palette name="red" />
+<Palette name="blue" />
+
+## Tokens semánticos
+
+En el código **no uses los colores de paleta directamente**: usa tokens semánticos que describen el *propósito*. Así, cambiar el tema (por ejemplo a modo oscuro) es cambiar un valor y no cien.
+
+```css
+/* ✕ Evita */
+.card { background: #FFFFFF; color: #0F172A; border-color: #E2E8F0; }
+
+/* ✓ Prefiere */
+.card {
+  background: var(--kn-color-surface);
+  color: var(--kn-color-text);
+  border-color: var(--kn-color-border);
+}
+```
+
+<SemanticTokens />
+
+## Modo oscuro
+
+Todos los tokens semánticos tienen un valor oscuro. Para activarlo, agrega `data-kn-theme="dark"` (o la clase `kn-dark`) a cualquier contenedor:
+
+<Demo theme="dark" code={`
+<div class="kn-card" style="max-width:340px">
+  <div class="kn-card__body">
+    <span class="kn-badge kn-badge--success"><span class="kn-badge__dot"></span>En producción</span>
+    <h3 class="kn-card__title">Portal de clientes Aceros Pacífico</h3>
+    <p class="kn-card__text">Los mismos componentes, con tokens oscuros. No cambia ni una línea del HTML.</p>
+  </div>
+  <div class="kn-card__footer">
+    <button class="kn-btn kn-btn--ghost kn-btn--sm">Detalles</button>
+    <button class="kn-btn kn-btn--primary kn-btn--sm">Abrir</button>
+  </div>
+</div>
+`} />
+
+## Color en gráficos
+
+Para visualizar datos, usa esta secuencia categórica en este orden. Está pensada para distinguirse incluso con daltonismo leve; si hay más de 5 series, agrupa en "Otros".
+
+<div class="not-content" style="display:flex;gap:6px;margin-block:1rem;flex-wrap:wrap">
+  <div style="flex:1;min-width:90px;height:56px;border-radius:8px;background:#0B0F19;color:#fff;font:600 12px Inter;display:grid;place-items:center">1 · #0B0F19</div>
+  <div style="flex:1;min-width:90px;height:56px;border-radius:8px;background:#F6AA3A;color:#0B0F19;font:600 12px Inter;display:grid;place-items:center">2 · #F6AA3A</div>
+  <div style="flex:1;min-width:90px;height:56px;border-radius:8px;background:#2563EB;color:#fff;font:600 12px Inter;display:grid;place-items:center">3 · #2563EB</div>
+  <div style="flex:1;min-width:90px;height:56px;border-radius:8px;background:#94A3B8;color:#0B0F19;font:600 12px Inter;display:grid;place-items:center">4 · #94A3B8</div>
+  <div style="flex:1;min-width:90px;height:56px;border-radius:8px;background:#C2410C;color:#fff;font:600 12px Inter;display:grid;place-items:center">5 · #C2410C</div>
+</div>
+
+- Para un solo dato destacado frente al resto: el destacado en **ámbar** y el resto en `neutral-300`.
+- Para escalas (de menos a más), usa la paleta ámbar del 100 al 700.
+- No uses rojo y verde como única forma de diferenciar dos series.
+
+## Impresión
+
+Para piezas impresas pide los valores CMYK indicados arriba y una prueba de color: el ámbar tiende a verse más apagado en papel no estucado. Para una tinta especial, la referencia más cercana es **Pantone 136 C** (ámbar). Valídala siempre con una prueba física antes de imprimir.

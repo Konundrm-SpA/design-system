@@ -1,0 +1,118 @@
+---
+title: Iconografía
+description: Set de íconos, tamaños, trazo y reglas de uso.
+sidebar:
+  order: 5
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Set oficial: Lucide
+
+Para interfaces y documentos usamos **[Lucide](https://lucide.dev)**: más de 1.500 íconos de código abierto (licencia ISC) con un trazo de 2 px y terminaciones redondeadas, que combinan bien con Inter. Para logos de marcas de terceros (LinkedIn, GitHub, WhatsApp) usamos **Font Awesome Brands**, que ya se usa en konundrm.cl.
+
+<Demo code={`
+<div class="kn-cluster" style="gap:24px;color:#0F172A">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+</div>
+`} caption="Inicio, buscar, documento, equipo, calendario, descargar, check, alerta, código, correo." />
+
+## Instalación
+
+<Tabs>
+<TabItem label="React">
+
+```bash
+npm i lucide-react
+```
+
+```jsx
+import { Download } from 'lucide-react';
+
+<button className="kn-btn kn-btn--secondary">
+  Descargar <Download size={16} aria-hidden="true" />
+</button>
+```
+
+</TabItem>
+<TabItem label="HTML / cualquier framework">
+
+```bash
+npm i lucide
+```
+
+```html
+<i data-lucide="download"></i>
+<script type="module">
+  import { createIcons, Download } from 'lucide';
+  createIcons({ icons: { Download } });
+</script>
+```
+
+También puedes copiar el SVG de cualquier ícono directamente desde [lucide.dev](https://lucide.dev) y pegarlo en el HTML.
+
+</TabItem>
+<TabItem label="Figma / documentos">
+
+Instala el plugin **Lucide Icons** en Figma, o descarga los SVG desde [lucide.dev](https://lucide.dev). En Google Slides y PowerPoint, inserta el SVG y cambia su color de relleno/línea.
+
+</TabItem>
+</Tabs>
+
+## Tamaños
+
+| Tamaño | Uso |
+| --- | --- |
+| **16 px** | Dentro de botones, badges, inputs y tablas (junto a texto de 14 px). |
+| **20 px** | Alertas, ítems de menú, navegación. |
+| **24 px** | Íconos sueltos, toolbars, tarjetas. |
+| **32–48 px** | Ilustrativos: tarjetas de servicios, estados vacíos. |
+
+Mantén el **trazo en 2 px** en todos los tamaños hasta 24 px. En tamaños ilustrativos (32 px o más) puedes bajarlo a 1,5 px.
+
+## Color
+
+Los íconos heredan el color del texto (`stroke="currentColor"`). Solo se colorean cuando comunican estado (verde éxito, rojo error) o en íconos ilustrativos, donde pueden ir en ámbar sobre un círculo `amber-50`.
+
+<Demo code={`
+<div class="kn-cluster" style="gap:24px">
+  <div style="width:56px;height:56px;border-radius:14px;background:var(--kn-amber-50);color:var(--kn-amber-700);display:grid;place-items:center">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+  </div>
+  <div style="width:56px;height:56px;border-radius:14px;background:var(--kn-amber-50);color:var(--kn-amber-700);display:grid;place-items:center">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+  </div>
+  <div style="width:56px;height:56px;border-radius:14px;background:var(--kn-amber-50);color:var(--kn-amber-700);display:grid;place-items:center">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>
+  </div>
+</div>
+`} caption="Íconos ilustrativos para tarjetas de servicios: desarrollo, plataformas web, datos." />
+
+## Buenas prácticas
+
+<DoDont doText="Un ícono que refuerza un texto claro." dontText="Solo íconos, sin texto: el usuario tiene que adivinar qué hacen.">
+  <div slot="do" class="kn-btn-group"><button class="kn-btn kn-btn--secondary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>Exportar</button></div>
+  <div slot="dont" class="kn-btn-group"><button class="kn-btn kn-btn--secondary kn-btn--icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg></button><button class="kn-btn kn-btn--secondary kn-btn--icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+</DoDont>
+
+<DoDont doText="Un solo set, con el mismo trazo." dontText="Mezclar íconos rellenos y de línea, o de distintos sets.">
+  <div slot="do" class="kn-cluster" style="color:#0F172A"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+  <div slot="dont" class="kn-cluster" style="color:#0F172A"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="#EA580C"><rect x="3" y="4" width="18" height="18" rx="5"/></svg></div>
+</DoDont>
+
+## Accesibilidad
+
+<Aside>
+Un ícono **decorativo** (acompañado de texto) lleva `aria-hidden="true"`. Un ícono **que es el único contenido** de un botón o link necesita `aria-label` en el botón; por ejemplo, `aria-label="Cerrar"`.
+</Aside>

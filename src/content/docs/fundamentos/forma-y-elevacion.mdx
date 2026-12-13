@@ -1,0 +1,74 @@
+---
+title: Forma y elevación
+description: Radios de borde, bordes y sombras.
+sidebar:
+  order: 4
+---
+
+import { radius, shadow } from '../../../tokens/tokens.mjs';
+import DoDont from '../../../components/DoDont.astro';
+
+## Radios
+
+Usamos esquinas **suavemente redondeadas**: transmiten cercanía sin perder el carácter técnico. La regla es que **el radio crece con el tamaño del elemento**.
+
+<div class="not-content" style="display:flex;flex-wrap:wrap;gap:1rem;margin-block:1.5rem">
+  {Object.entries(radius).map(([k, v]) => (
+    <div style="text-align:center;font-size:12px;color:var(--sl-color-gray-3)">
+      <div style={`width:96px;height:72px;background:#FEEDCC;border:2px solid #F6AA3A;border-radius:${v}`} />
+      <div style="margin-top:6px"><b style="color:var(--sl-color-white)">{k}</b> · {v}</div>
+    </div>
+  ))}
+</div>
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--kn-radius-sm` | 4 px | Badges cuadrados, tags, checkbox, botones pequeños, tooltips. |
+| `--kn-radius-md` | 8 px | Botones, inputs, alertas, menús. **El radio por defecto.** |
+| `--kn-radius-lg` | 12 px | Tarjetas, tablas, imágenes. |
+| `--kn-radius-xl` | 16 px | Modales, paneles grandes, secciones destacadas. |
+| `--kn-radius-full` | 9999 px | Badges tipo píldora, avatares, switches. |
+
+<DoDont doText="Elementos anidados: radio interior = radio exterior − padding." dontText="El mismo radio afuera y adentro: las curvas no son concéntricas.">
+  <div slot="do" style="background:#F6AA3A;padding:8px;border-radius:16px"><div style="background:#fff;border-radius:8px;width:180px;height:80px"></div></div>
+  <div slot="dont" style="background:#F6AA3A;padding:8px;border-radius:16px"><div style="background:#fff;border-radius:16px;width:180px;height:80px"></div></div>
+</DoDont>
+
+## Bordes
+
+- **1 px** para separar (`--kn-color-border`) y **1 px más oscuro** para delimitar campos (`--kn-color-border-strong`).
+- **2 px** para estados activos (tab seleccionada) y foco.
+- **4 px de ámbar** como acento de marca (`.kn-card--accent`, borde izquierdo de las alertas).
+
+## Elevación (sombras)
+
+La sombra comunica **qué está encima de qué**. Úsala con moderación: en general, un borde basta.
+
+<div class="not-content" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.5rem;margin-block:1.5rem;padding:2rem;background:#F8FAFC;border-radius:12px">
+  {Object.entries(shadow).map(([k, v]) => (
+    <div style={`background:#fff;border-radius:12px;height:90px;box-shadow:${v};display:grid;place-items:center;font:600 13px Inter,sans-serif;color:#334155`}>{k}</div>
+  ))}
+</div>
+
+| Token | Uso |
+| --- | --- |
+| `--kn-shadow-xs` | Sutil separación de inputs o botones secundarios. |
+| `--kn-shadow-sm` | Elementos sobre la superficie: pills seleccionadas, switch. |
+| `--kn-shadow-md` | Tarjetas elevadas, menús desplegables. |
+| `--kn-shadow-lg` | Modales, toasts, hover de tarjetas interactivas. |
+| `--kn-shadow-focus` | Halo de foco en campos de formulario. |
+
+Las sombras usan la tinta (`#0B0F19`) con baja opacidad, **nunca negro puro**, para que se integren con los neutros fríos.
+
+## Capas (z-index)
+
+Para evitar las guerras de `z-index: 99999`, usa siempre estos tokens:
+
+| Token | Valor |
+| --- | --- |
+| `--kn-z-dropdown` | 1000 |
+| `--kn-z-sticky` | 1100 |
+| `--kn-z-overlay` | 1200 |
+| `--kn-z-modal` | 1300 |
+| `--kn-z-toast` | 1400 |
+| `--kn-z-tooltip` | 1500 |

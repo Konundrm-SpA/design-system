@@ -1,0 +1,72 @@
+---
+title: Movimiento
+description: Duraciones, curvas de animación y cuándo animar.
+sidebar:
+  order: 6
+---
+
+import Demo from '../../../components/Demo.astro';
+import { motion } from '../../../tokens/tokens.mjs';
+
+El movimiento **explica**: de dónde viene algo, qué cambió y qué está pasando. No es decoración. Si una animación no ayuda a entender, sobra.
+
+## Principios
+
+1. **Rápido.** La mayoría de las transiciones duran 120–200 ms. Nadie debería esperar a que termine una animación.
+2. **Con propósito.** Anima los cambios de estado (hover, abrir o cerrar, aparecer o desaparecer), no los elementos estáticos.
+3. **Natural.** Lo que entra desacelera (llega suave) y lo que sale acelera (se va rápido).
+4. **Respetuoso.** Si el sistema tiene activado *reducir movimiento*, las animaciones se desactivan (`kn-ui.css` ya lo hace).
+
+## Tokens
+
+<table>
+  <thead><tr><th>Token</th><th>Valor</th><th>Uso</th></tr></thead>
+  <tbody>
+    {Object.entries(motion).map(([k, v]) => (
+      <tr>
+        <td><code>{`--kn-${k}`}</code></td>
+        <td><code>{v}</code></td>
+        <td>{({
+          'duration-fast': 'Hover, foco, cambios de color, checkbox.',
+          'duration-base': 'Switches, tabs, tarjetas que se elevan, menús.',
+          'duration-slow': 'Modales, toasts, paneles laterales.',
+          'ease-standard': 'Cambios dentro de la pantalla (mover, crecer).',
+          'ease-enter': 'Elementos que aparecen (desaceleran al llegar).',
+          'ease-exit': 'Elementos que se van (aceleran al salir).',
+        })[k]}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Prueba las curvas
+
+Pasa el mouse sobre cada carril.
+
+<Demo center={false} code={`
+<style>
+  .mv-lane { position: relative; height: 44px; background: var(--kn-color-bg-subtle); border-radius: 8px; margin-bottom: 8px; }
+  .mv-dot { position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 50%; background: var(--kn-color-brand); }
+  .mv-lane:hover .mv-dot { left: calc(100% - 36px); }
+  .mv-lane span { position: absolute; right: 12px; top: 12px; font-size: 12px; color: var(--kn-color-text-muted); }
+</style>
+<div class="mv-lane"><div class="mv-dot" style="transition: left 320ms var(--kn-ease-standard)"></div><span>standard · 320ms</span></div>
+<div class="mv-lane"><div class="mv-dot" style="transition: left 320ms var(--kn-ease-enter)"></div><span>enter · 320ms</span></div>
+<div class="mv-lane"><div class="mv-dot" style="transition: left 320ms var(--kn-ease-exit)"></div><span>exit · 320ms</span></div>
+<div class="mv-lane"><div class="mv-dot" style="transition: left 320ms linear"></div><span>linear (evitar)</span></div>
+`} />
+
+## Qué no hacer
+
+- Animaciones de más de 500 ms en interfaces.
+- Rebotes, giros o efectos "elásticos" en aplicaciones de trabajo.
+- Animar al cargar la página elementos que el usuario no pidió.
+- Carruseles que avanzan solos.
+- Animar `width`, `height` o `top` en elementos grandes: anima `transform` y `opacity`, que son más fluidos.
+
+```css
+/* Respeta la preferencia del sistema en tus propios estilos */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+```
