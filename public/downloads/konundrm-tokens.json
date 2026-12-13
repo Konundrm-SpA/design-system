@@ -1,0 +1,331 @@
+{
+  "$description": "Konundrm Design System tokens — https://design.konundrm.cl",
+  "color": {
+    "amber": {
+      "50": "#FFF8EB",
+      "100": "#FEEDCC",
+      "200": "#FDD99A",
+      "300": "#FBC466",
+      "400": "#F6AA3A",
+      "500": "#E8901C",
+      "600": "#C87012",
+      "700": "#A05412",
+      "800": "#7A4113",
+      "900": "#5E3312"
+    },
+    "orange": {
+      "50": "#FFF7ED",
+      "100": "#FFEDD5",
+      "200": "#FED7AA",
+      "300": "#FDBA74",
+      "400": "#FB923C",
+      "500": "#F97316",
+      "600": "#EA580C",
+      "700": "#C2410C",
+      "800": "#9A3412",
+      "900": "#7C2D12"
+    },
+    "neutral": {
+      "0": "#FFFFFF",
+      "50": "#F8FAFC",
+      "100": "#F1F5F9",
+      "200": "#E2E8F0",
+      "300": "#CBD5E1",
+      "400": "#94A3B8",
+      "500": "#64748B",
+      "600": "#475569",
+      "700": "#334155",
+      "800": "#1E293B",
+      "900": "#0F172A",
+      "950": "#0B0F19"
+    },
+    "green": {
+      "50": "#F0FDF4",
+      "100": "#DCFCE7",
+      "200": "#BBF7D0",
+      "500": "#22C55E",
+      "600": "#16A34A",
+      "700": "#15803D",
+      "800": "#166534"
+    },
+    "yellow": {
+      "50": "#FEFCE8",
+      "100": "#FEF9C3",
+      "200": "#FEF08A",
+      "500": "#EAB308",
+      "600": "#CA8A04",
+      "700": "#A16207",
+      "800": "#854D0E"
+    },
+    "red": {
+      "50": "#FEF2F2",
+      "100": "#FEE2E2",
+      "200": "#FECACA",
+      "500": "#EF4444",
+      "600": "#DC2626",
+      "700": "#B91C1C",
+      "800": "#991B1B"
+    },
+    "blue": {
+      "50": "#EFF6FF",
+      "100": "#DBEAFE",
+      "200": "#BFDBFE",
+      "500": "#3B82F6",
+      "600": "#2563EB",
+      "700": "#1D4ED8",
+      "800": "#1E40AF"
+    }
+  },
+  "semantic": {
+    "bg": {
+      "light": "#FFFFFF",
+      "dark": "#0B0F19",
+      "use": "Fondo de la página."
+    },
+    "bg-subtle": {
+      "light": "#F8FAFC",
+      "dark": "#0F172A",
+      "use": "Fondos de secciones alternas."
+    },
+    "surface": {
+      "light": "#FFFFFF",
+      "dark": "#0F172A",
+      "use": "Tarjetas, modales, menús."
+    },
+    "surface-sunken": {
+      "light": "#F1F5F9",
+      "dark": "#1E293B",
+      "use": "Campos deshabilitados, código."
+    },
+    "border": {
+      "light": "#E2E8F0",
+      "dark": "#334155",
+      "use": "Bordes y divisores."
+    },
+    "border-strong": {
+      "light": "#CBD5E1",
+      "dark": "#475569",
+      "use": "Bordes de campos de formulario."
+    },
+    "text": {
+      "light": "#0F172A",
+      "dark": "#F8FAFC",
+      "use": "Texto principal."
+    },
+    "text-muted": {
+      "light": "#475569",
+      "dark": "#94A3B8",
+      "use": "Texto secundario, ayudas."
+    },
+    "text-subtle": {
+      "light": "#64748B",
+      "dark": "#64748B",
+      "use": "Placeholders, metadatos."
+    },
+    "text-inverse": {
+      "light": "#FFFFFF",
+      "dark": "#0B0F19",
+      "use": "Texto sobre fondos oscuros/de acción."
+    },
+    "brand": {
+      "light": "#F6AA3A",
+      "dark": "#F6AA3A",
+      "use": "Acento de marca (engranaje)."
+    },
+    "brand-subtle": {
+      "light": "#FFF8EB",
+      "dark": "#5E3312",
+      "use": "Fondos suaves de marca."
+    },
+    "action": {
+      "light": "#C2410C",
+      "dark": "#F97316",
+      "use": "Botón primario, links."
+    },
+    "action-hover": {
+      "light": "#9A3412",
+      "dark": "#FB923C",
+      "use": "Hover del color de acción."
+    },
+    "action-subtle": {
+      "light": "#FFF7ED",
+      "dark": "#7C2D12",
+      "use": "Fondo de elementos seleccionados."
+    },
+    "focus": {
+      "light": "#EA580C",
+      "dark": "#FB923C",
+      "use": "Anillo de foco."
+    },
+    "success": {
+      "light": "#15803D",
+      "dark": "#22C55E",
+      "use": "Texto/ícono de éxito."
+    },
+    "success-subtle": {
+      "light": "#F0FDF4",
+      "dark": "#166534",
+      "use": "Fondo de éxito."
+    },
+    "warning": {
+      "light": "#A16207",
+      "dark": "#EAB308",
+      "use": "Texto/ícono de advertencia."
+    },
+    "warning-subtle": {
+      "light": "#FEFCE8",
+      "dark": "#854D0E",
+      "use": "Fondo de advertencia."
+    },
+    "danger": {
+      "light": "#DC2626",
+      "dark": "#EF4444",
+      "use": "Texto/ícono de error, acción destructiva."
+    },
+    "danger-subtle": {
+      "light": "#FEF2F2",
+      "dark": "#991B1B",
+      "use": "Fondo de error."
+    },
+    "info": {
+      "light": "#1D4ED8",
+      "dark": "#3B82F6",
+      "use": "Texto/ícono informativo."
+    },
+    "info-subtle": {
+      "light": "#EFF6FF",
+      "dark": "#1E40AF",
+      "use": "Fondo informativo."
+    }
+  },
+  "font": {
+    "display": "'Montserrat', 'Arial', sans-serif",
+    "body": "'Inter Variable', 'Inter', 'Segoe UI', 'Roboto', 'Arial', sans-serif",
+    "mono": "'JetBrains Mono', 'Consolas', 'Menlo', monospace"
+  },
+  "typeScale": {
+    "display": {
+      "size": "3.5rem",
+      "lineHeight": 1.1,
+      "weight": 800,
+      "font": "display",
+      "letterSpacing": "-0.02em"
+    },
+    "h1": {
+      "size": "2.5rem",
+      "lineHeight": 1.15,
+      "weight": 800,
+      "font": "display",
+      "letterSpacing": "-0.015em"
+    },
+    "h2": {
+      "size": "2rem",
+      "lineHeight": 1.2,
+      "weight": 700,
+      "font": "display",
+      "letterSpacing": "-0.01em"
+    },
+    "h3": {
+      "size": "1.5rem",
+      "lineHeight": 1.3,
+      "weight": 700,
+      "font": "display",
+      "letterSpacing": "0"
+    },
+    "h4": {
+      "size": "1.25rem",
+      "lineHeight": 1.4,
+      "weight": 600,
+      "font": "body",
+      "letterSpacing": "0"
+    },
+    "body-lg": {
+      "size": "1.125rem",
+      "lineHeight": 1.6,
+      "weight": 400,
+      "font": "body",
+      "letterSpacing": "0"
+    },
+    "body": {
+      "size": "1rem",
+      "lineHeight": 1.6,
+      "weight": 400,
+      "font": "body",
+      "letterSpacing": "0"
+    },
+    "body-sm": {
+      "size": "0.875rem",
+      "lineHeight": 1.5,
+      "weight": 400,
+      "font": "body",
+      "letterSpacing": "0"
+    },
+    "caption": {
+      "size": "0.75rem",
+      "lineHeight": 1.4,
+      "weight": 500,
+      "font": "body",
+      "letterSpacing": "0.01em"
+    },
+    "overline": {
+      "size": "0.75rem",
+      "lineHeight": 1.4,
+      "weight": 700,
+      "font": "body",
+      "letterSpacing": "0.08em"
+    }
+  },
+  "space": {
+    "0": "0",
+    "1": "0.25rem",
+    "2": "0.5rem",
+    "3": "0.75rem",
+    "4": "1rem",
+    "5": "1.25rem",
+    "6": "1.5rem",
+    "8": "2rem",
+    "10": "2.5rem",
+    "12": "3rem",
+    "16": "4rem",
+    "20": "5rem",
+    "24": "6rem"
+  },
+  "radius": {
+    "none": "0",
+    "sm": "4px",
+    "md": "8px",
+    "lg": "12px",
+    "xl": "16px",
+    "full": "9999px"
+  },
+  "shadow": {
+    "xs": "0 1px 2px rgb(11 15 25 / 0.06)",
+    "sm": "0 1px 3px rgb(11 15 25 / 0.08), 0 1px 2px rgb(11 15 25 / 0.04)",
+    "md": "0 4px 12px rgb(11 15 25 / 0.08), 0 2px 4px rgb(11 15 25 / 0.04)",
+    "lg": "0 12px 32px rgb(11 15 25 / 0.12), 0 4px 8px rgb(11 15 25 / 0.04)",
+    "focus": "0 0 0 3px rgb(234 88 12 / 0.35)"
+  },
+  "motion": {
+    "duration-fast": "120ms",
+    "duration-base": "200ms",
+    "duration-slow": "320ms",
+    "ease-standard": "cubic-bezier(0.2, 0, 0, 1)",
+    "ease-enter": "cubic-bezier(0, 0, 0.2, 1)",
+    "ease-exit": "cubic-bezier(0.4, 0, 1, 1)"
+  },
+  "breakpoints": {
+    "sm": "640px",
+    "md": "768px",
+    "lg": "1024px",
+    "xl": "1280px",
+    "2xl": "1536px"
+  },
+  "zIndex": {
+    "dropdown": 1000,
+    "sticky": 1100,
+    "overlay": 1200,
+    "modal": 1300,
+    "toast": 1400,
+    "tooltip": 1500
+  }
+}
