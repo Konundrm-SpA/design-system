@@ -1,0 +1,25 @@
+---
+// <DoDont>
+//   <Fragment slot="do">…preview…</Fragment>
+//   <Fragment slot="dont">…preview…</Fragment>
+// </DoDont>
+// Texts via doText / dontText.
+interface Props {
+  doText: string;
+  dontText: string;
+  dark?: boolean;
+}
+const { doText, dontText, dark = false } = Astro.props;
+const bg = dark ? 'background: var(--kn-neutral-950)' : undefined;
+---
+
+<div class="kn-dodont not-content">
+  <figure class="kn-dodont__item kn-dodont__item--do" style="margin:0">
+    <div class="kn-dodont__media kn-root" style={bg}><slot name="do" /></div>
+    <figcaption class="kn-dodont__label"><strong>✓ Sí</strong><span>{doText}</span></figcaption>
+  </figure>
+  <figure class="kn-dodont__item kn-dodont__item--dont" style="margin:0">
+    <div class="kn-dodont__media kn-root" style={bg}><slot name="dont" /></div>
+    <figcaption class="kn-dodont__label"><strong>✕ No</strong><span>{dontText}</span></figcaption>
+  </figure>
+</div>

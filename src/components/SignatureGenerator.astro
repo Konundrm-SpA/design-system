@@ -1,0 +1,87 @@
+---
+// Email signature generator: fields -> live preview -> copy as rich text (for Gmail) or as HTML.
+// <SignatureGenerator />
+const LOGO = 'https://design.konundrm.cl/brand/logos/png/konundrm-logo-sin-bajada-color-512.png';
+---
+
+<div class="kn-sig not-content kn-root" data-kn-sig data-logo={LOGO}>
+  <div class="kn-sig__form">
+    <label>Nombre y apellido<input class="kn-input" name="name" value="Nombre Apellido" autocomplete="name" /></label>
+    <label>Cargo<input class="kn-input" name="role" value="Cargo" autocomplete="organization-title" /></label>
+    <label>Teléfono<input class="kn-input" name="phone" value="+56 9 1234 5678" autocomplete="tel" /></label>
+  </div>
+  <div class="kn-sig__preview" data-preview></div>
+  <div class="kn-sig__actions">
+    <button type="button" class="kn-btn kn-btn--primary" data-copy="rich">Copiar firma</button>
+    <button type="button" class="kn-btn kn-btn--secondary" data-copy="html">Copiar HTML</button>
+    <span class="kn-sig__status" role="status" data-status></span>
+  </div>
+</div>
+
+<style>
+  .kn-sig { margin-block: 1.5rem; border: 1px solid var(--sl-color-hairline-light); border-radius: 12px; overflow: hidden; }
+  .kn-sig__form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; padding: 1rem 1.25rem; background: var(--sl-color-bg-nav); }
+  .kn-sig__form label { display: grid; gap: 0.3rem; font-size: var(--sl-text-sm); font-weight: 600; color: var(--sl-color-gray-2); }
+  .kn-sig__preview { padding: 2rem 1.5rem; background: #fff; border-block: 1px solid var(--sl-color-hairline-light); }
+  .kn-sig__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; background: var(--sl-color-bg-nav); }
+  .kn-sig__status { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+</style>
+
+<script>
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  function signature(name: string, role: string, phone: string, logo: string) {
+    const tel = phone.replace(/[^+\d]/g, '');
+    return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#0B0F19;">
+  <tr><td style="padding:0 0 2px 0;font-size:15px;line-height:20px;font-weight:bold;color:#0B0F19;">${esc(name)}</td></tr>
+  <tr><td style="padding:0 0 10px 0;font-size:13px;line-height:18px;color:#475569;">${esc(role)} · Konundrm</td></tr>
+  <tr><td style="padding:0 0 10px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr><td width="32" height="2" style="width:32px;height:2px;background-color:#F6AA3A;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+  <tr><td style="padding:0 0 12px 0;font-size:13px;line-height:18px;color:#334155;">${phone.trim() ? `<a href="tel:${tel}" style="color:#334155;text-decoration:none;">${esc(phone)}</a>&nbsp;&nbsp;·&nbsp;&nbsp;` : ''}<a href="https://konundrm.cl" style="color:#C2410C;text-decoration:none;font-weight:bold;">konundrm.cl</a></td></tr>
+  <tr><td><a href="https://konundrm.cl" style="text-decoration:none;"><img src="${logo}" width="140" height="24" alt="Konundrm" style="display:block;width:140px;height:auto;border:0;" /></a></td></tr>
+</table>`;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-kn-sig]').forEach((root) => {
+    const preview = root.querySelector<HTMLElement>('[data-preview]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const field = (n: string) => root.querySelector<HTMLInputElement>(`input[name="${n}"]`)!.value;
+    const html = () => signature(field('name'), field('role'), field('phone'), root.dataset.logo!);
+    const render = () => (preview.innerHTML = html());
+    const say = (msg: string) => {
+      status.textContent = msg;
+      setTimeout(() => (status.textContent = ''), 2500);
+    };
+    root.addEventListener('input', render);
+    render();
+
+    root.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) =>
+      btn.addEventListener('click', async () => {
+        const code = html();
+        try {
+          if (btn.dataset.copy === 'html') {
+            await navigator.clipboard.writeText(code);
+          } else if ('ClipboardItem' in window) {
+            await navigator.clipboard.write([
+              new ClipboardItem({
+                'text/html': new Blob([code], { type: 'text/html' }),
+                'text/plain': new Blob([preview.innerText], { type: 'text/plain' }),
+              }),
+            ]);
+          } else {
+            throw new Error('no-rich-clipboard');
+          }
+        } catch {
+          // Fallback: select the rendered preview and copy it.
+          const range = document.createRange();
+          range.selectNodeContents(preview);
+          const sel = window.getSelection()!;
+          sel.removeAllRanges();
+          sel.addRange(range);
+          document.execCommand('copy');
+          sel.removeAllRanges();
+        }
+        say(btn.dataset.copy === 'html' ? 'HTML copiado.' : 'Firma copiada. Pégala en Gmail.');
+      }),
+    );
+  });
+</script>

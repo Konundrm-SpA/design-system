@@ -1,0 +1,41 @@
+---
+// Live preview of a snippet + its source code.
+// <Demo code={`<button class="kn-btn kn-btn--primary">Guardar</button>`} />
+import { Code } from '@astrojs/starlight/components';
+
+interface Props {
+  code: string;
+  theme?: 'light' | 'dark';
+  center?: boolean;
+  plain?: boolean;
+  flush?: boolean;
+  caption?: string;
+  showCode?: boolean;
+  openCode?: boolean;
+  lang?: string;
+}
+
+const { code, theme = 'light', center = true, plain = false, flush = false, caption, showCode = true, openCode = false, lang = 'html' } = Astro.props;
+
+// Strip common indentation so code blocks look clean.
+const lines = code.replace(/^\n+|\s+$/g, '').split('\n');
+const indent = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^\s*/)[0].length));
+const clean = lines.map((l) => l.slice(indent)).join('\n');
+
+const classes = ['kn-demo__canvas', 'kn-root', center && 'kn-demo__canvas--center', plain && 'kn-demo__canvas--plain', flush && 'kn-demo__canvas--flush']
+  .filter(Boolean)
+  .join(' ');
+---
+
+<div class="kn-demo not-content">
+  <div class={classes} data-kn-theme={theme} set:html={clean} />
+  {caption && <div class="kn-demo__caption">{caption}</div>}
+  {
+    showCode && (
+      <details open={openCode}>
+        <summary>Ver código</summary>
+        <Code code={clean} lang={lang} />
+      </details>
+    )
+  }
+</div>

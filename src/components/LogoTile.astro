@@ -1,0 +1,26 @@
+---
+interface Props {
+  file: string; // base name without extension, e.g. konundrm-logo-color
+  title: string;
+  bg?: string;
+  use: string;
+  widths?: number[];
+}
+const { file, title, bg = '#FFFFFF', use, widths } = Astro.props;
+const w = widths ?? (file.includes('isotipo') ? [64, 180, 512, 1024] : [512, 1024, 2048]);
+const base = '/brand/logos';
+---
+
+<div class="kn-logo-tile">
+  <div class="kn-logo-tile__preview" style={`background:${bg}`}>
+    <img src={`${base}/svg/${file}.svg`} alt={`Konundrm — ${title}`} loading="lazy" />
+  </div>
+  <div class="kn-logo-tile__meta">
+    <b>{title}</b>
+    <span>{use}</span>
+    <div class="kn-logo-tile__links">
+      <a href={`${base}/svg/${file}.svg`} download>SVG</a>
+      {w.map((x) => <a href={`${base}/png/${file}-${x}.png`} download>{`PNG ${x}`}</a>)}
+    </div>
+  </div>
+</div>

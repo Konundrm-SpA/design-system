@@ -1,0 +1,15 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  detail?: string;
+  ext?: string;
+}
+const { href, title, detail, ext = href.split('.').pop() } = Astro.props;
+const external = href.startsWith('http');
+---
+
+<a class="kn-download" href={href} {...external ? { target: '_blank', rel: 'noopener' } : { download: '' }}>
+  <span class="kn-download__ext">{ext}</span>
+  <span class="kn-download__text"><b>{title}</b>{detail && <small>{detail}</small>}</span>
+</a>

@@ -1,0 +1,23 @@
+---
+import { typeScale, fonts } from '../tokens/tokens.mjs';
+---
+
+<div class="not-content" style="display:grid;gap:0;border:1px solid var(--sl-color-hairline-light);border-radius:12px;overflow:hidden;margin-block:1.5rem">
+  {
+    typeScale.map((t, i) => (
+      <div style={`display:grid;grid-template-columns:150px 1fr;gap:1rem;align-items:baseline;padding:1rem 1.25rem;${i ? 'border-top:1px solid var(--sl-color-hairline-light);' : ''}`}>
+        <div style="font-size:12px;line-height:1.5;color:var(--sl-color-gray-3)">
+          <b style="color:var(--sl-color-white);font-size:13px">{t.token}</b><br />
+          {`${t.size * 16}px / ${t.line} · ${t.weight}`}<br />
+          {t.font === 'display' ? 'Montserrat' : 'Inter'}
+        </div>
+        <div
+          style={`font-family:${fonts[t.font as keyof typeof fonts].family};font-size:${t.size}rem;line-height:${t.line};font-weight:${t.weight};letter-spacing:${t.tracking};color:var(--sl-color-white);${t.token === 'overline' ? 'text-transform:uppercase;' : ''}overflow-wrap:anywhere`}
+        >
+          {t.token.startsWith('body') || t.token === 'caption' ? 'Resolvemos problemas complejos con software simple y bien hecho.' : 'Konundrm Solvers'}
+          <div style="font-family:var(--sl-font);font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--sl-color-gray-3);margin-top:4px">{t.use}</div>
+        </div>
+      </div>
+    ))
+  }
+</div>

@@ -1,0 +1,61 @@
+---
+import { palettes } from '../tokens/tokens.mjs';
+import { contrast, onColor, WHITE, INK } from '../lib/color.mjs';
+
+interface Props {
+  name: keyof typeof palettes;
+}
+const { name } = Astro.props;
+const pal = palettes[name];
+const swatches = Object.entries(pal.steps).map(([step, hex]) => {
+  const cw = contrast(hex, WHITE);
+  const ci = contrast(hex, INK);
+  return { step, hex, fg: onColor(hex), cw, ci, brand: Number(step) === pal.brandStep };
+});
+---
+
+<div class="kn-palette not-content">
+  {
+    swatches.map((s) => (
+      <button class="kn-swatch" data-copy={s.hex} type="button" title={`Copiar ${s.hex}`}>
+        <div class={`kn-swatch__chip${s.brand ? ' kn-swatch__chip--brand' : ''}`} style={`background:${s.hex};color:${s.fg}`}>
+          <span>{s.step}</span>
+          {s.brand && <span>★</span>}
+        </div>
+        <div class="kn-swatch__meta">
+          <b>{`${name}-${s.step}`}</b>
+          <code>{s.hex}</code>
+          <code>{`--kn-${name}-${s.step}`}</code>
+          <div class="kn-swatch__aa">
+            <span class={s.cw >= 4.5 ? 'ok' : 'no'} title={`Contraste con blanco: ${s.cw.toFixed(2)}:1`}>
+              Blanco {s.cw.toFixed(1)}
+            </span>
+            <span class={s.ci >= 4.5 ? 'ok' : 'no'} title={`Contraste con tinta: ${s.ci.toFixed(2)}:1`}>
+              Tinta {s.ci.toFixed(1)}
+            </span>
+          </div>
+        </div>
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  function toast(msg: string) {
+    let el = document.querySelector<HTMLElement>('.kn-copy-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'kn-copy-toast';
+      el.setAttribute('role', 'status');
+      document.body.append(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el!.classList.remove('show'), 1400);
+  }
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-copy]');
+    if (!btn) return;
+    navigator.clipboard.writeText(btn.dataset.copy!).then(() => toast(`Copiado: ${btn.dataset.copy}`));
+  });
+</script>

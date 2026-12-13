@@ -1,0 +1,26 @@
+---
+import { semantic, palettes } from '../tokens/tokens.mjs';
+const resolve = (v: string) => {
+  const [, name, step] = v.match(/--kn-(\w+)-(\d+)/)!;
+  return { ref: `${name}-${step}`, hex: (palettes as any)[name].steps[step] as string };
+};
+const rows = semantic.map((s) => ({ ...s, l: resolve(s.light), d: resolve(s.dark) }));
+---
+
+<table>
+  <thead>
+    <tr><th>Token</th><th>Claro</th><th>Oscuro</th><th>Uso</th></tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((r) => (
+        <tr>
+          <td><code>{`--kn-color-${r.token}`}</code></td>
+          <td><span class="kn-sem-chip" style={`background:${r.l.hex}`} /> <code>{r.l.ref}</code></td>
+          <td><span class="kn-sem-chip" style={`background:${r.d.hex}`} /> <code>{r.d.ref}</code></td>
+          <td>{r.use}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
