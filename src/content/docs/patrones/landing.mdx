@@ -1,0 +1,268 @@
+---
+title: Landing
+description: Página de marketing al estilo konundrm.cl. Hero oscuro, servicios, prueba social y banda de llamado a la acción.
+sidebar:
+  order: 1
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Usa este patrón para páginas de **marketing y captación**: el sitio de Konundrm, la landing de un servicio nuevo o una página de campaña. Tiene un solo objetivo, que alguien **nos contacte**, y todo lo demás está para generar la confianza que hace falta para dar ese paso.
+
+No lo uses en aplicaciones: dentro de un producto, el usuario ya llegó y lo que necesita es trabajar. Para eso revisa el [dashboard](/patrones/dashboard/).
+
+## Ejemplo completo
+
+<Demo center={false} plain flush code={`
+<style>
+  .pt-landing { container: pt-landing / inline-size; background: var(--kn-color-bg); }
+  .pt-landing :is(h1, h2, h3, p, ul) { margin: 0; }
+  .pt-landing__wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: var(--kn-space-6); }
+
+  /* 1–2 · Zona oscura: navbar + hero */
+  .pt-landing__dark {
+    background:
+      radial-gradient(55% 65% at 85% 40%, color-mix(in srgb, var(--kn-amber-400) 16%, transparent), transparent 70%),
+      var(--kn-neutral-950);
+  }
+  .pt-landing__dark .kn-navbar { background: transparent; }
+  .pt-landing__hero { display: grid; gap: var(--kn-space-12); align-items: center; padding-block: var(--kn-space-12) var(--kn-space-16); }
+  .pt-landing__copy { display: grid; gap: var(--kn-space-5); justify-items: start; }
+  .pt-landing__title { font-size: clamp(2.25rem, 6cqi, var(--kn-text-display-size)); }
+  .pt-landing__title em { font-style: normal; color: var(--kn-color-brand); }
+  .pt-landing__note { display: flex; flex-wrap: wrap; gap: var(--kn-space-2) var(--kn-space-4); font-size: var(--kn-text-caption-size); color: var(--kn-color-text-muted); }
+  .pt-landing__note span { display: inline-flex; align-items: center; gap: var(--kn-space-1); }
+  .pt-landing__note svg { color: var(--kn-color-brand); }
+
+  .pt-landing__visual { position: relative; display: grid; place-items: center; width: min(100%, 340px); aspect-ratio: 1; justify-self: center; }
+  .pt-landing__visual::before,
+  .pt-landing__visual::after { content: ''; position: absolute; border-radius: 50%; }
+  .pt-landing__visual::before {
+    inset: 0; border: 1px solid var(--kn-neutral-800);
+    background: radial-gradient(circle, color-mix(in srgb, var(--kn-amber-400) 22%, transparent), transparent 62%);
+  }
+  .pt-landing__visual::after { inset: 16%; border: 1px dashed var(--kn-neutral-700); }
+  .pt-landing__visual img { position: relative; z-index: 1; width: 50%; height: auto; }
+  .pt-landing__chip {
+    position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: var(--kn-space-2);
+    padding: var(--kn-space-2) var(--kn-space-3); border-radius: var(--kn-radius-full);
+    background: var(--kn-neutral-900); border: 1px solid var(--kn-neutral-700); box-shadow: var(--kn-shadow-lg);
+    color: var(--kn-neutral-100); font-size: var(--kn-text-caption-size); font-weight: 600; white-space: nowrap;
+  }
+  .pt-landing__chip svg { color: var(--kn-color-brand); }
+  .pt-landing__chip--a { top: 10%; left: 0; }
+  .pt-landing__chip--b { bottom: 12%; right: 0; }
+
+  /* 3 · Servicios */
+  .pt-landing__section { display: grid; gap: var(--kn-space-10); padding-block: var(--kn-space-16); }
+  .pt-landing__heading { display: grid; gap: var(--kn-space-3); max-width: 38rem; }
+  .pt-landing__icon {
+    display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: var(--kn-space-2);
+    border-radius: var(--kn-radius-md); background: var(--kn-color-brand-subtle); color: var(--kn-amber-800);
+  }
+
+  /* 4 · Prueba social */
+  .pt-landing__proof { background: var(--kn-color-bg-subtle); border-block: 1px solid var(--kn-color-border); }
+  .pt-landing__proof .pt-landing__section { gap: var(--kn-space-12); padding-block: var(--kn-space-12); }
+  .pt-landing__stats { display: grid; gap: var(--kn-space-6); grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); }
+  .pt-landing__stats .kn-stat { padding-left: var(--kn-space-4); border-left: 3px solid var(--kn-color-brand); }
+  .pt-landing__clients { display: grid; gap: var(--kn-space-4); justify-items: center; text-align: center; }
+  .pt-landing__clients ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--kn-space-3) var(--kn-space-10); list-style: none; padding: 0; }
+  .pt-landing__clients li { font: 800 var(--kn-text-h4-size) / 1 var(--kn-font-display); letter-spacing: -0.01em; color: var(--kn-neutral-500); }
+
+  /* 5 · Banda de llamado a la acción */
+  .pt-landing__cta { background: var(--kn-color-brand); color: var(--kn-neutral-950); }
+  .pt-landing__cta-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--kn-space-6); padding-block: var(--kn-space-12); }
+  .pt-landing__cta-copy { display: grid; gap: var(--kn-space-2); max-width: 32rem; }
+  .pt-landing__cta .kn-h2 { color: var(--kn-neutral-950); }
+  .pt-landing__cta p { color: var(--kn-neutral-800); }
+  .pt-landing__cta .kn-btn--primary { --_bg: var(--kn-neutral-950); --_bg-hover: var(--kn-neutral-800); --_fg: var(--kn-neutral-0); }
+  .pt-landing__cta .kn-btn:focus-visible { outline-color: var(--kn-neutral-950); }
+
+  /* 6 · Pie */
+  .pt-landing__footer { background: var(--kn-neutral-950); color: var(--kn-neutral-400); font-size: var(--kn-text-caption-size); }
+  .pt-landing__footer .pt-landing__wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--kn-space-4); padding-block: var(--kn-space-6); }
+  .pt-landing__footer span { display: inline-flex; align-items: center; gap: var(--kn-space-2); }
+  .pt-landing__footer a { color: var(--kn-neutral-300); text-decoration: none; }
+  .pt-landing__footer a:hover { color: var(--kn-amber-300); }
+
+  @container pt-landing (min-width: 640px) {
+    .pt-landing__hero { grid-template-columns: 1.3fr 1fr; padding-block: var(--kn-space-16) var(--kn-space-20); }
+  }
+  @container pt-landing (max-width: 599px) {
+    .pt-landing .kn-navbar__links { display: none; }
+  }
+</style>
+
+<div class="pt-landing">
+  <div class="pt-landing__dark" data-kn-theme="dark">
+    <header class="kn-navbar kn-navbar--dark">
+      <a class="kn-navbar__brand" href="#" aria-label="Konundrm, inicio">
+        <img src="/brand/logos/svg/konundrm-logo-sin-bajada-negativo.svg" alt="" width="162" height="28">
+      </a>
+      <nav aria-label="Principal">
+        <ul class="kn-navbar__links">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#">Casos</a></li>
+          <li><a href="#">Nosotros</a></li>
+        </ul>
+      </nav>
+      <div class="kn-navbar__actions">
+        <a class="kn-btn kn-btn--brand kn-btn--sm" href="#contacto">Cotiza tu proyecto</a>
+      </div>
+    </header>
+
+    <section class="pt-landing__wrap pt-landing__hero">
+      <div class="pt-landing__copy">
+        <span class="kn-overline">Konundrm Solvers</span>
+        <h1 class="kn-display pt-landing__title">Software a la medida para <em>problemas complejos</em></h1>
+        <p class="kn-lead">Diseñamos y construimos plataformas web, integraciones y herramientas internas que se adaptan a cómo trabaja tu empresa, y no al revés.</p>
+        <div class="kn-btn-group">
+          <a class="kn-btn kn-btn--brand kn-btn--lg" href="#contacto">Agenda una reunión</a>
+          <a class="kn-btn kn-btn--ghost kn-btn--lg" href="#">
+            Ver casos
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <p class="pt-landing__note">
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Respuesta en 48 horas hábiles</span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Equipo en Chile</span>
+        </p>
+      </div>
+
+      <div class="pt-landing__visual" aria-hidden="true">
+        <img src="/brand/logos/svg/konundrm-isotipo-color.svg" alt="" width="170" height="170">
+        <span class="pt-landing__chip pt-landing__chip--a">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>
+          Plataformas web
+        </span>
+        <span class="pt-landing__chip pt-landing__chip--b">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+          Automatización
+        </span>
+      </div>
+    </section>
+  </div>
+
+  <section class="pt-landing__wrap pt-landing__section" id="servicios">
+    <div class="pt-landing__heading">
+      <span class="kn-overline">Qué hacemos</span>
+      <h2 class="kn-h2">Un mismo equipo, de la idea a producción</h2>
+      <p class="kn-lead">Entendemos el problema antes de escribir código. Después lo construimos, lo ponemos en marcha y lo mantenemos.</p>
+    </div>
+    <div class="kn-grid">
+      <article class="kn-card">
+        <div class="kn-card__body">
+          <span class="pt-landing__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
+          <h3 class="kn-card__title">Plataformas web a medida</h3>
+          <p class="kn-card__text">Portales de clientes, sistemas de gestión y e-commerce B2B pensados para tus procesos.</p>
+        </div>
+      </article>
+      <article class="kn-card">
+        <div class="kn-card__body">
+          <span class="pt-landing__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l6-6"/><path d="M11 6l1.5-1.5a4.2 4.2 0 0 1 6 6L17 12M13 18l-1.5 1.5a4.2 4.2 0 0 1-6-6L7 12"/></svg></span>
+          <h3 class="kn-card__title">Integraciones y APIs</h3>
+          <p class="kn-card__text">Conectamos tu ERP, bodega, facturación y planillas para que los datos fluyan solos.</p>
+        </div>
+      </article>
+      <article class="kn-card">
+        <div class="kn-card__body">
+          <span class="pt-landing__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+          <h3 class="kn-card__title">Automatización de procesos</h3>
+          <p class="kn-card__text">Eliminamos el trabajo manual repetitivo: reportes, aprobaciones, conciliaciones y avisos.</p>
+        </div>
+      </article>
+      <article class="kn-card">
+        <div class="kn-card__body">
+          <span class="pt-landing__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>
+          <h3 class="kn-card__title">Dashboards y apps internas</h3>
+          <p class="kn-card__text">Herramientas para tu equipo con la información que necesita para decidir, al día.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="pt-landing__proof" aria-label="Resultados">
+    <div class="pt-landing__wrap pt-landing__section">
+      <div class="pt-landing__stats">
+        <div class="kn-stat"><span class="kn-stat__value">+40</span><span class="kn-stat__label">Proyectos entregados</span></div>
+        <div class="kn-stat"><span class="kn-stat__value">9 de 10</span><span class="kn-stat__label">Clientes repiten</span></div>
+        <div class="kn-stat"><span class="kn-stat__value">48 h</span><span class="kn-stat__label">Primera respuesta</span></div>
+        <div class="kn-stat"><span class="kn-stat__value">100%</span><span class="kn-stat__label">Código tuyo</span></div>
+      </div>
+      <div class="pt-landing__clients">
+        <span class="kn-caption">Empresas que confían en nosotros</span>
+        <ul>
+          <li>Aceros Pacífico</li>
+          <li>Constructora Andes</li>
+          <li>Clínica Austral</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-landing__cta" id="contacto">
+    <div class="pt-landing__wrap pt-landing__cta-inner">
+      <div class="pt-landing__cta-copy">
+        <h2 class="kn-h2">¿Tienes un problema complejo? Conversemos.</h2>
+        <p>Cuéntanos qué necesitas y en 48 horas te proponemos un camino, sin compromiso.</p>
+      </div>
+      <a class="kn-btn kn-btn--primary kn-btn--lg" href="#">Agenda una reunión</a>
+    </div>
+  </section>
+
+  <footer class="pt-landing__footer">
+    <div class="pt-landing__wrap">
+      <span><img src="/brand/logos/svg/konundrm-isotipo-color.svg" alt="" width="20" height="20">© 2026 Konundrm SpA · Santiago, Chile</span>
+      <span><a href="#">hola@konundrm.cl</a> · <a href="#">LinkedIn</a></span>
+    </div>
+  </footer>
+</div>
+`} />
+
+<Aside type="caution" title="Cifras de ejemplo">
+Los números de la sección de prueba social son ilustrativos. Antes de publicar, usa solo datos reales que puedas respaldar.
+</Aside>
+
+## Anatomía
+
+1. **Navbar** (`kn-navbar kn-navbar--dark`): logo negativo sin bajada, hasta 4 links y **un** botón de marca pequeño que repite el llamado a la acción principal. Va sobre la misma zona oscura del hero, con fondo transparente.
+2. **Hero**: overline (quién somos o de qué trata la página), título `kn-display` con la promesa, `kn-lead` que explica cómo la cumplimos, botón de marca + botón fantasma y una línea de confianza. A la derecha, el **isotipo** como visual, con anillos y un brillo ámbar sutil.
+3. **Servicios**: encabezado de sección (overline + `kn-h2` + `kn-lead`) y una grilla `kn-grid` de tarjetas con ícono, título y una frase.
+4. **Prueba social**: fila de `kn-stat` sobre fondo `bg-subtle` y los nombres de los clientes en tipografía display, en gris.
+5. **Banda CTA**: fondo ámbar (`--kn-color-brand`) con **texto tinta**. El botón primario se vuelve tinta sobreescribiendo sus variables internas (`--_bg`, `--_fg`).
+6. **Pie**: datos de contacto y legales, sobre tinta.
+
+## Directrices
+
+- **Un objetivo por página.** El botón de marca aparece en el navbar, en el hero y en la banda final, y en los tres lleva al mismo lugar.
+- **Título de máximo 8 palabras** que diga qué resolvemos, no quiénes somos. El `kn-lead` puede tener hasta 2 o 3 líneas.
+- **Ámbar con moderación:** úsalo en el botón de marca, una palabra destacada del título, los íconos y la banda CTA. Si todo es ámbar, nada destaca.
+- **Hero oscuro, cuerpo claro.** La zona tinta concentra la atención en la propuesta, y el resto de la página respira sobre blanco.
+- **Responsive:** el hero pasa a una columna bajo los 640 px de ancho y los links del navbar se esconden bajo los 600 px (en producción, cámbialos por un menú). En el ejemplo se usan *container queries*, por lo que el bloque se adapta al ancho de su contenedor y no al de la ventana.
+
+## Buenas prácticas
+
+<DoDont doText="Título concreto: dice qué problema resolvemos." dontText="Título genérico que podría ser de cualquier empresa." dark>
+  <p slot="do" class="kn-h3" style="color:var(--kn-neutral-0);text-align:center">Software a la medida para problemas complejos</p>
+  <p slot="dont" class="kn-h3" style="color:var(--kn-neutral-0);text-align:center">Bienvenidos a Konundrm, soluciones innovadoras</p>
+</DoDont>
+
+<DoDont doText="Un botón de marca y una alternativa más suave." dontText="Tres botones de marca compitiendo: nadie sabe cuál apretar." dark>
+  <div slot="do" class="kn-btn-group"><a class="kn-btn kn-btn--brand" href="#">Agenda una reunión</a><a class="kn-btn kn-btn--ghost" href="#">Ver casos</a></div>
+  <div slot="dont" class="kn-btn-group"><a class="kn-btn kn-btn--brand" href="#">Agenda</a><a class="kn-btn kn-btn--brand" href="#">Ver casos</a><a class="kn-btn kn-btn--brand" href="#">Blog</a></div>
+</DoDont>
+
+<DoDont doText="Banda ámbar con texto tinta: contraste de 9:1." dontText="Texto blanco sobre ámbar: 2:1, ilegible para muchas personas.">
+  <div slot="do" style="background:var(--kn-color-brand);color:var(--kn-neutral-950);padding:1rem 1.25rem;border-radius:8px;font:700 1.1rem/1.3 var(--kn-font-display)">¿Conversemos?</div>
+  <div slot="dont" style="background:var(--kn-color-brand);color:var(--kn-neutral-0);padding:1rem 1.25rem;border-radius:8px;font:700 1.1rem/1.3 var(--kn-font-display)">¿Conversemos?</div>
+</DoDont>
+
+## Accesibilidad
+
+- El visual del hero es decorativo: lleva `aria-hidden="true"` y el logo del navbar se nombra con `aria-label` en el link.
+- Solo hay un `<h1>` por página: el título del hero. Las secciones usan `<h2>`.
+- Los links del navbar van dentro de `<nav aria-label="Principal">`.
+- Revisa que el brillo ámbar del fondo no baje el contraste del texto: el gradiente se queda detrás del visual, no del título.

@@ -1,0 +1,202 @@
+---
+title: Inicio de sesión
+description: Pantalla de ingreso para aplicaciones internas. Tarjeta centrada, ingreso con Google, errores y redacción segura.
+sidebar:
+  order: 3
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+La pantalla de ingreso es lo primero que ve cada persona, todos los días. Tiene que ser **rápida, predecible y segura**: nada de distracciones, nada de marketing y mensajes que no le den pistas a un atacante.
+
+Este patrón es para **aplicaciones internas y portales de clientes**: el portal de proyectos de Konundrm, el backoffice de un cliente o un panel de administración.
+
+## Ejemplo
+
+<Demo center={false} plain flush code={`
+<style>
+  .pt-login {
+    container: pt-login / inline-size;
+    display: grid; place-items: center; align-content: center; gap: var(--kn-space-6);
+    min-height: 680px; padding: var(--kn-space-12) var(--kn-space-4);
+    background:
+      radial-gradient(70% 50% at 50% 0%, var(--kn-color-brand-subtle), transparent 70%),
+      var(--kn-color-bg-subtle);
+  }
+  .pt-login :is(h1, p) { margin: 0; }
+  .pt-login__card {
+    display: grid; gap: var(--kn-space-5); width: min(100%, 400px); padding: var(--kn-space-8);
+    background: var(--kn-color-surface); border: 1px solid var(--kn-color-border);
+    border-radius: var(--kn-radius-xl); box-shadow: var(--kn-shadow-lg);
+  }
+  .pt-login__brand { display: grid; gap: var(--kn-space-2); justify-items: center; text-align: center; }
+  .pt-login__brand img { height: 30px; width: auto; margin-bottom: var(--kn-space-4); }
+  .pt-login__brand p { color: var(--kn-color-text-muted); }
+  .pt-login__divider { display: flex; align-items: center; gap: var(--kn-space-3); font-size: var(--kn-text-caption-size); color: var(--kn-color-text-subtle); }
+  .pt-login__divider::before, .pt-login__divider::after { content: ''; flex: 1; border-top: 1px solid var(--kn-color-border); }
+  .pt-login__label-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--kn-space-3); }
+  .pt-login__label-row .kn-link { font-size: var(--kn-text-caption-size); font-weight: 600; }
+  .pt-login__toggle { font: inherit; cursor: pointer; }
+  .pt-login__toggle:hover { color: var(--kn-color-text); }
+  .pt-login__toggle:focus-visible { outline: 2px solid var(--kn-color-focus); outline-offset: 2px; }
+  .pt-login__foot { text-align: center; font-size: var(--kn-text-body-sm-size); color: var(--kn-color-text-muted); }
+  .pt-login__legal { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--kn-space-4); font-size: var(--kn-text-caption-size); color: var(--kn-color-text-subtle); }
+  .pt-login__legal a { color: inherit; }
+
+  @container pt-login (max-width: 440px) {
+    .pt-login { padding-top: var(--kn-space-6); align-content: start; background: var(--kn-color-surface); }
+    .pt-login__card { padding: var(--kn-space-4); border: 0; box-shadow: none; }
+  }
+</style>
+
+<div class="pt-login">
+  <div class="pt-login__card">
+    <div class="pt-login__brand">
+      <img src="/brand/logos/svg/konundrm-logo-sin-bajada-color.svg" alt="Konundrm" width="174" height="30">
+      <h1 class="kn-h3">Ingresa al portal</h1>
+      <p class="kn-small">Tus proyectos, entregas y facturas en un solo lugar.</p>
+    </div>
+
+    <button class="kn-btn kn-btn--secondary kn-btn--lg kn-btn--block" type="button">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+      Ingresar con Google
+    </button>
+
+    <div class="pt-login__divider">o con tu correo</div>
+
+    <form class="kn-stack" action="#">
+      <div class="kn-field">
+        <label class="kn-label" for="lg-correo">Correo</label>
+        <input class="kn-input" id="lg-correo" type="email" autocomplete="username" required placeholder="nombre@empresa.cl">
+      </div>
+
+      <div class="kn-field">
+        <div class="pt-login__label-row">
+          <label class="kn-label" for="lg-clave">Contraseña</label>
+          <a class="kn-link" href="#">¿Olvidaste tu contraseña?</a>
+        </div>
+        <div class="kn-input-group">
+          <input class="kn-input" id="lg-clave" type="password" autocomplete="current-password" required>
+          <button class="kn-input-group__addon pt-login__toggle" type="button" aria-label="Mostrar contraseña" aria-pressed="false" aria-controls="lg-clave">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <label class="kn-check">
+        <input type="checkbox">
+        <span class="kn-check__box" aria-hidden="true"></span>
+        Mantener la sesión iniciada en este equipo
+      </label>
+
+      <button class="kn-btn kn-btn--primary kn-btn--lg kn-btn--block" type="submit">Ingresar</button>
+    </form>
+
+    <p class="pt-login__foot">¿No tienes cuenta? Pide acceso a tu jefe de proyecto.</p>
+  </div>
+
+  <nav class="pt-login__legal" aria-label="Legal">
+    <a href="#">Privacidad</a>
+    <a href="#">Términos de uso</a>
+    <a href="#">Ayuda</a>
+  </nav>
+</div>
+`} />
+
+### Anatomía
+
+1. **Marca y título:** logo a color, un título con verbo ("Ingresa al portal") y una línea que confirma que la persona está en el lugar correcto.
+2. **Ingreso con Google** (`kn-btn--secondary kn-btn--block`): va primero si la mayoría de las cuentas usan Google Workspace. Es secundario porque el primario se reserva para enviar el formulario.
+3. **Separador** "o con tu correo".
+4. **Correo y contraseña**, con `autocomplete="username"` y `autocomplete="current-password"` para que funcionen los gestores de contraseñas.
+5. **"¿Olvidaste tu contraseña?"** junto a la etiqueta del campo, justo donde se necesita, y **botón para mostrar la contraseña** dentro del campo.
+6. **Botón primario** "Ingresar" de ancho completo y tamaño grande.
+7. **Ayuda y legales** fuera de la tarjeta, en texto pequeño.
+
+En pantallas angostas (menos de 440 px) la tarjeta pierde el borde y la sombra, y el formulario ocupa toda la pantalla.
+
+## Error de ingreso
+
+Si el ingreso falla, muestra **un solo mensaje arriba del formulario**. Conserva el correo, borra la contraseña y deja el foco en el campo de contraseña.
+
+<Demo code={`
+<form class="kn-stack" style="width: min(100%, 360px)" action="#">
+  <div class="kn-alert kn-alert--danger" role="alert">
+    <svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg>
+    <div>
+      <p class="kn-alert__title" style="margin: 0">El correo o la contraseña no son correctos</p>
+      <p class="kn-alert__text">Revisa los datos o <a class="kn-link" href="#">restablece tu contraseña</a>.</p>
+    </div>
+  </div>
+  <div class="kn-field">
+    <label class="kn-label" for="lge-correo">Correo</label>
+    <input class="kn-input" id="lge-correo" type="email" autocomplete="username" value="camila.rojas@konundrm.cl">
+  </div>
+  <div class="kn-field">
+    <label class="kn-label" for="lge-clave">Contraseña</label>
+    <input class="kn-input" id="lge-clave" type="password" autocomplete="current-password">
+  </div>
+  <button class="kn-btn kn-btn--primary kn-btn--block" type="submit">Ingresar</button>
+</form>
+`} />
+
+Fíjate en que los campos **no** se marcan en rojo: no sabemos cuál de los dos está mal, y decirlo le revelaría a un atacante si el correo existe.
+
+## Recuperar contraseña
+
+La confirmación se muestra **siempre**, exista o no la cuenta. El botón para reenviar espera unos segundos para evitar envíos repetidos.
+
+<Demo code={`
+<div class="kn-stack" style="width: min(100%, 400px)">
+  <div class="kn-alert kn-alert--info" role="status">
+    <svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+    <div>
+      <p class="kn-alert__title" style="margin: 0">Revisa tu correo</p>
+      <p class="kn-alert__text">Si hay una cuenta asociada a <strong>camila.rojas@konundrm.cl</strong>, te enviamos un enlace para crear una contraseña nueva. El enlace vence en 30 minutos.</p>
+    </div>
+  </div>
+  <div class="kn-cluster" style="justify-content: space-between">
+    <a class="kn-btn kn-btn--ghost" href="#">Volver a ingresar</a>
+    <button class="kn-btn kn-btn--secondary" type="button" disabled>Reenviar en 0:45</button>
+  </div>
+</div>
+`} />
+
+## Redacción
+
+| Situación | Qué decir | Por qué |
+| --- | --- | --- |
+| Correo o contraseña incorrectos | "El correo o la contraseña no son correctos." | No revela cuál de los dos falló ni si la cuenta existe. |
+| Recuperar contraseña | "Si hay una cuenta asociada a ese correo, te enviamos un enlace." | El mismo mensaje para correos registrados y no registrados. |
+| Demasiados intentos | "Por seguridad, pausamos el ingreso por 15 minutos. Puedes restablecer tu contraseña ahora." | Dice cuánto esperar y ofrece una salida. |
+| Sesión expirada | "Tu sesión se cerró por inactividad. Ingresa de nuevo para continuar." | No suena a error del usuario. Después de ingresar, devuélvelo a donde estaba. |
+| Cuenta de Google sin acceso | "Esta cuenta de Google no tiene acceso al portal. Ingresa con tu correo de trabajo o pide acceso." | Explica qué pasó y qué hacer. |
+
+- **Un solo verbo en todo el flujo.** Si el botón dice "Ingresar", el título dice "Ingresa al portal" y Google dice "Ingresar con Google". No mezcles "Login", "Entrar" e "Iniciar sesión".
+- **Sin culpas ni alarmas:** nada de "¡Acceso denegado!" ni "Credenciales inválidas". Habla como una persona.
+
+## Directrices
+
+- **Deja que los gestores de contraseñas trabajen:** usa `autocomplete`, permite pegar en el campo de contraseña y no la partas en varios campos.
+- **Botón para mostrar la contraseña**, con `aria-pressed` y un `aria-label` que cambie ("Mostrar contraseña" / "Ocultar contraseña").
+- **Foco inicial en el correo** y `Enter` envía el formulario.
+- **Nada de CAPTCHA de entrada.** Limita los intentos en el servidor y muestra el CAPTCHA solo después de varios fallos seguidos.
+- **Sin marketing:** ni banners, ni novedades, ni carruseles. Si necesitas avisar algo (por ejemplo, una mantención programada), usa un `kn-alert--info` sobre el formulario.
+
+## Buenas prácticas
+
+<DoDont doText="Mensaje que no revela si la cuenta existe." dontText="Confirmar que el correo no está registrado le sirve a un atacante.">
+  <div slot="do" class="kn-alert kn-alert--danger" style="width:100%"><svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><div><p class="kn-alert__title" style="margin:0">El correo o la contraseña no son correctos</p></div></div>
+  <div slot="dont" class="kn-alert kn-alert--danger" style="width:100%"><svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><div><p class="kn-alert__title" style="margin:0">No existe una cuenta con ese correo</p></div></div>
+</DoDont>
+
+<DoDont doText="El mismo verbo en el título y en los botones." dontText="Verbos distintos, y en dos idiomas, para la misma acción.">
+  <div slot="do" class="kn-stack" style="width:100%"><button class="kn-btn kn-btn--secondary kn-btn--block">Ingresar con Google</button><button class="kn-btn kn-btn--primary kn-btn--block">Ingresar</button></div>
+  <div slot="dont" class="kn-stack" style="width:100%"><button class="kn-btn kn-btn--secondary kn-btn--block">Sign in with Google</button><button class="kn-btn kn-btn--primary kn-btn--block">Iniciar sesión</button></div>
+</DoDont>
+
+<Aside type="caution">
+Nunca muestres la contraseña ingresada en un mensaje, en la URL ni en los logs. Y si el portal maneja datos de clientes, ofrece verificación en dos pasos.
+</Aside>

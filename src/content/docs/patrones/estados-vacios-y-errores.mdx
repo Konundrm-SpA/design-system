@@ -1,0 +1,259 @@
+---
+title: Estados vacíos y errores
+description: Qué mostrar cuando no hay datos, la búsqueda no encuentra nada, la página no existe, algo falla o falta un permiso.
+sidebar:
+  order: 5
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Los estados vacíos y los errores son los momentos en que una interfaz **no puede mostrar lo que la persona esperaba**. Bien resueltos, explican qué pasó y ofrecen un camino. Mal resueltos, son un callejón sin salida.
+
+Todos siguen la misma estructura: **visual → título → explicación → acción**. Lo que cambia es el tono y el color según la gravedad.
+
+<Aside type="note">
+Los ejemplos de esta página comparten los estilos `.pt-state` definidos en el primero. Si copias otro, copia también ese bloque `<style>`.
+</Aside>
+
+## Estado vacío
+
+Aparece cuando todavía no hay nada que mostrar, típicamente la primera vez. No es un error: es una **invitación a empezar**. Usa el isotipo en gris como ilustración y una sola acción primaria.
+
+<Demo center={false} plain code={`
+<style>
+  .pt-state { display: grid; justify-items: center; gap: var(--kn-space-3); max-width: 460px; margin-inline: auto; padding: var(--kn-space-12) var(--kn-space-6); text-align: center; }
+  .pt-state :is(h2, p) { margin: 0; }
+  .pt-state__art {
+    position: relative; display: grid; place-items: center; width: 112px; height: 112px; margin-bottom: var(--kn-space-3);
+    border-radius: 50%; background: var(--kn-color-surface-sunken); color: var(--kn-color-text-subtle);
+  }
+  .pt-state__art::after { content: ''; position: absolute; inset: -8px; border: 1px dashed var(--kn-color-border-strong); border-radius: 50%; }
+  .pt-state__art img { width: 60px; height: 60px; filter: grayscale(1); opacity: 0.4; }
+  .pt-state__badge {
+    position: absolute; right: -2px; bottom: 6px; display: grid; place-items: center; width: 32px; height: 32px;
+    border-radius: 50%; background: var(--kn-color-action); color: var(--kn-color-text-inverse); border: 3px solid var(--kn-color-surface);
+  }
+  .pt-state__text { max-width: 40ch; color: var(--kn-color-text-muted); font-size: var(--kn-text-body-sm-size); }
+  .pt-state .kn-btn-group { justify-content: center; margin-top: var(--kn-space-3); }
+  .pt-state__meta { margin-top: var(--kn-space-2); font-family: var(--kn-font-mono); font-size: var(--kn-text-caption-size); color: var(--kn-color-text-subtle); }
+
+  /* Variantes por gravedad */
+  .pt-state--danger .pt-state__art { background: var(--kn-color-danger-subtle); color: var(--kn-color-danger); }
+  .pt-state--warning .pt-state__art { background: var(--kn-color-warning-subtle); color: var(--kn-color-warning); }
+  .pt-state--danger .pt-state__art::after,
+  .pt-state--warning .pt-state__art::after { display: none; }
+
+  .pt-state-panel__head { display: flex; align-items: center; justify-content: space-between; gap: var(--kn-space-3); padding: var(--kn-space-4) var(--kn-space-5); border-bottom: 1px solid var(--kn-color-border); }
+  .pt-state-panel__head h2 { margin: 0; }
+</style>
+
+<section class="kn-card" style="max-width: 720px; margin-inline: auto">
+  <header class="pt-state-panel__head">
+    <h2 class="kn-h4">Proyectos</h2>
+    <span class="kn-badge">0</span>
+  </header>
+  <div class="pt-state">
+    <div class="pt-state__art" aria-hidden="true">
+      <img src="/brand/logos/svg/konundrm-isotipo-color.svg" alt="" width="60" height="60">
+      <span class="pt-state__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+    </div>
+    <h2 class="kn-h4">Aún no tienes proyectos</h2>
+    <p class="pt-state__text">Crea tu primer proyecto para seguir avances, entregas y facturación en un solo lugar.</p>
+    <div class="kn-btn-group">
+      <button class="kn-btn kn-btn--primary" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Crear proyecto
+      </button>
+      <button class="kn-btn kn-btn--ghost" type="button">Importar desde Excel</button>
+    </div>
+  </div>
+</section>
+`} />
+
+1. **Visual:** el isotipo en escala de grises sobre un círculo `surface-sunken`, con un anillo punteado. El badge naranjo con "+" anticipa la acción.
+2. **Título:** dice el estado en lenguaje simple ("Aún no tienes…"). El "aún" implica que es algo pasajero.
+3. **Texto:** explica **para qué sirve** esta sección, no que está vacía.
+4. **Acciones:** un primario para empezar y, si existe, un atajo (importar, usar plantilla).
+
+## Sin resultados
+
+La búsqueda o los filtros no encontraron nada. Repite lo que la persona buscó, sugiere cómo ampliar la búsqueda y ofrece una forma rápida de deshacerla.
+
+<Demo center={false} plain code={`
+<section class="kn-card" style="max-width: 720px; margin-inline: auto">
+  <header class="pt-state-panel__head">
+    <input class="kn-input" type="search" value="clinica austrl" aria-label="Buscar proyectos" style="max-width: 320px">
+    <span class="kn-caption" role="status">0 resultados</span>
+  </header>
+  <div class="pt-state">
+    <div class="pt-state__art" aria-hidden="true">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8.5 11h5"/></svg>
+    </div>
+    <h2 class="kn-h4">No encontramos proyectos para “clinica austrl”</h2>
+    <p class="pt-state__text">¿Quisiste decir <a class="kn-link" href="#">Clínica Austral</a>? También puedes probar con menos palabras o buscar por código, como CAU-009.</p>
+    <div class="kn-btn-group">
+      <button class="kn-btn kn-btn--secondary" type="button">Limpiar búsqueda</button>
+    </div>
+  </div>
+</section>
+`} />
+
+- Si hay filtros activos, dilo y ofrece **"Quitar filtros"**: muchas veces el problema no es la búsqueda.
+- Anuncia el número de resultados con `role="status"` para que el lector de pantalla lo lea sin mover el foco.
+- No uses el isotipo aquí: el ícono de búsqueda dice más rápido qué pasó.
+
+## Página no encontrada (404)
+
+La persona llegó a una dirección que no existe. En el sitio de marketing puedes permitirte un guiño de marca, como el engranaje en lugar del cero, pero **la salida es lo importante**.
+
+<Demo theme="dark" center={false} plain flush code={`
+<style>
+  .pt-404 {
+    container: pt-404 / inline-size; display: flex; flex-direction: column; min-height: 560px;
+    background:
+      radial-gradient(50% 45% at 50% 45%, color-mix(in srgb, var(--kn-amber-400) 12%, transparent), transparent 70%),
+      var(--kn-neutral-950);
+  }
+  .pt-404 :is(h1, p) { margin: 0; }
+  .pt-404 .kn-navbar { background: transparent; }
+  .pt-404__body { flex: 1; display: grid; justify-items: center; align-content: center; gap: var(--kn-space-4); padding: var(--kn-space-12) var(--kn-space-6) var(--kn-space-16); text-align: center; }
+  .pt-404__code { display: flex; align-items: center; gap: 0.04em; font: 800 clamp(5rem, 20cqi, 9rem) / 1 var(--kn-font-display); letter-spacing: -0.04em; color: var(--kn-neutral-0); }
+  .pt-404__code img { width: 0.8em; height: 0.8em; animation: pt-404-spin 14s linear infinite; }
+  .pt-404__text { max-width: 44ch; }
+  .pt-404 .kn-btn-group { justify-content: center; margin-top: var(--kn-space-2); }
+  .pt-404__links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--kn-space-2) var(--kn-space-5); margin-top: var(--kn-space-4); font-size: var(--kn-text-body-sm-size); color: var(--kn-color-text-muted); }
+  @keyframes pt-404-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .pt-404__code img { animation: none; } }
+</style>
+
+<div class="pt-404">
+  <header class="kn-navbar kn-navbar--dark">
+    <a class="kn-navbar__brand" href="#" aria-label="Konundrm, inicio">
+      <img src="/brand/logos/svg/konundrm-logo-sin-bajada-negativo.svg" alt="" width="162" height="28">
+    </a>
+  </header>
+  <div class="pt-404__body">
+    <p class="pt-404__code" aria-hidden="true">4<img src="/brand/logos/svg/konundrm-isotipo-color.svg" alt="" width="112" height="112">4</p>
+    <span class="kn-overline">Error 404</span>
+    <h1 class="kn-h2">No encontramos esta página</h1>
+    <p class="kn-lead pt-404__text">Puede que el enlace tenga un error o que la página se haya movido. Desde el inicio llegas a todo lo demás.</p>
+    <div class="kn-btn-group">
+      <a class="kn-btn kn-btn--brand kn-btn--lg" href="#">Ir al inicio</a>
+      <a class="kn-btn kn-btn--ghost kn-btn--lg" href="#">Escríbenos</a>
+    </div>
+    <nav class="pt-404__links" aria-label="Páginas sugeridas">
+      <span>Quizás buscabas:</span>
+      <a class="kn-link" href="#">Servicios</a>
+      <a class="kn-link" href="#">Casos</a>
+      <a class="kn-link" href="#">Contacto</a>
+    </nav>
+  </div>
+</div>
+`} />
+
+- El número grande es decorativo (`aria-hidden="true"`). El `<h1>` real es "No encontramos esta página".
+- El servidor tiene que responder con código **404**, no con 200: así los buscadores no indexan la página.
+- El engranaje gira lento y se detiene si la persona activó "reducir movimiento".
+- Dentro de una aplicación usa la misma estructura, pero sobre fondo claro y con "Volver a proyectos" como acción.
+
+## Algo salió mal (500)
+
+Falló algo de nuestro lado. El tono cambia: **sin bromas ni ilustraciones simpáticas**. Asume la responsabilidad, tranquiliza sobre los datos y ofrece reintentar.
+
+<Demo center={false} plain code={`
+<section class="kn-card" style="max-width: 720px; margin-inline: auto">
+  <div class="pt-state pt-state--danger" role="alert">
+    <div class="pt-state__art" aria-hidden="true">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+    </div>
+    <h2 class="kn-h4">No pudimos cargar los proyectos</h2>
+    <p class="pt-state__text">Es un problema de nuestro lado, no de tu conexión. Tu información está a salvo. Intenta de nuevo en unos minutos.</p>
+    <div class="kn-btn-group">
+      <button class="kn-btn kn-btn--primary" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg>
+        Reintentar
+      </button>
+      <a class="kn-btn kn-btn--ghost" href="#">Ver estado del servicio</a>
+    </div>
+    <p class="pt-state__meta">Código KN-500 · ID 7f3a-91c2 · Compártelo con soporte si el problema sigue.</p>
+  </div>
+</section>
+`} />
+
+Si falla **solo una parte** de la pantalla (un widget, una acción), no reemplaces toda la vista: usa un `kn-alert` en ese lugar y deja que la persona siga trabajando con el resto.
+
+<Demo center={false} plain code={`
+<div class="kn-alert kn-alert--danger" role="alert" style="max-width: 560px; margin-inline: auto">
+  <svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg>
+  <div>
+    <p class="kn-alert__title" style="margin: 0">No pudimos guardar los cambios</p>
+    <p class="kn-alert__text" style="margin: 0 0 8px">Se perdió la conexión con el servidor. Tus cambios siguen en esta pantalla.</p>
+    <button class="kn-btn kn-btn--secondary kn-btn--sm" type="button">Intentar de nuevo</button>
+  </div>
+</div>
+`} />
+
+## Sin permiso (403)
+
+La persona no tiene acceso a lo que intenta ver. Explica **por qué**, dile **quién puede darle acceso** y, si se puede, permite pedirlo desde ahí mismo.
+
+<Demo center={false} plain code={`
+<section class="kn-card" style="max-width: 720px; margin-inline: auto">
+  <div class="pt-state pt-state--warning">
+    <div class="pt-state__art" aria-hidden="true">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg>
+    </div>
+    <h2 class="kn-h4">No tienes acceso a este proyecto</h2>
+    <p class="pt-state__text">“Portal de pacientes” es visible solo para su equipo. Si lo necesitas, pide acceso a la persona responsable.</p>
+    <div class="kn-cluster" style="justify-content: center; gap: var(--kn-space-2)">
+      <span class="kn-avatar kn-avatar--sm" aria-hidden="true">CR</span>
+      <span class="kn-small"><strong>Camila Rojas</strong> · Responsable del proyecto</span>
+    </div>
+    <div class="kn-btn-group">
+      <button class="kn-btn kn-btn--primary" type="button">Solicitar acceso</button>
+      <a class="kn-btn kn-btn--secondary" href="#">Volver a proyectos</a>
+    </div>
+  </div>
+</section>
+`} />
+
+- Usa ámbar/amarillo (`--warning`), no rojo: no es una falla, es una regla.
+- Después de solicitar, cambia el botón por una confirmación: "Enviamos tu solicitud a Camila. Te avisaremos por correo."
+- Si mostrar que el recurso existe es un riesgo (datos de pacientes, información financiera), responde con un **404** en vez de un 403.
+
+## Redacción
+
+Cada mensaje responde dos preguntas: **¿qué pasó?** y **¿qué puedo hacer?**
+
+| Situación | Título | Texto | Acción |
+| --- | --- | --- | --- |
+| Vacío | Aún no tienes proyectos | Para qué sirve la sección. | Crear proyecto |
+| Sin resultados | No encontramos proyectos para “…” | Cómo ampliar la búsqueda. | Limpiar búsqueda |
+| 404 | No encontramos esta página | El enlace puede tener un error o la página se movió. | Ir al inicio |
+| 500 | No pudimos cargar los proyectos | Es un problema nuestro; tus datos están a salvo. | Reintentar |
+| 403 | No tienes acceso a este proyecto | Por qué y quién puede darlo. | Solicitar acceso |
+
+- **No culpes a la persona.** "No encontramos esta página", no "Escribiste mal la dirección". Cuando el error es nuestro, dilo: "Es un problema de nuestro lado".
+- **Sin jerga técnica en el título ni en el texto.** Nada de "Internal Server Error", "null", "timeout" ni "403 Forbidden". El código técnico va al final, en tipografía mono y como dato para soporte.
+- **Sin dramatismo:** evita "¡Ups!", "¡Oh no!" y los signos de exclamación. En un estado vacío un tono cálido está bien; en un error que bloquea el trabajo, sé directo.
+- **Siempre una salida.** Ningún estado termina sin un botón o un link.
+- **Botones con verbo:** "Reintentar", "Crear proyecto", "Solicitar acceso". Evita "OK" y "Aceptar".
+
+## Buenas prácticas
+
+<DoDont doText="Dice qué pasó y qué hacer, en lenguaje simple." dontText="Error técnico que la persona no puede entender ni resolver.">
+  <div slot="do" class="kn-alert kn-alert--danger" style="width:100%"><svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><div><p class="kn-alert__title" style="margin:0">No pudimos guardar los cambios</p><p class="kn-alert__text" style="margin:0">Revisa tu conexión e intenta de nuevo.</p></div></div>
+  <div slot="dont" class="kn-alert kn-alert--danger" style="width:100%"><svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg><div><p class="kn-alert__title" style="margin:0">Error</p><p class="kn-alert__text" style="margin:0;font-family:var(--kn-font-mono)">Request failed with status code 500</p></div></div>
+</DoDont>
+
+<DoDont doText="El estado vacío explica para qué sirve la sección y cómo empezar." dontText="Un texto suelto que no ayuda a avanzar.">
+  <div slot="do" style="text-align:center;display:grid;gap:8px;justify-items:center"><strong>Aún no tienes proyectos</strong><span class="kn-small" style="color:var(--kn-color-text-muted)">Crea uno para seguir avances y entregas.</span><button class="kn-btn kn-btn--primary kn-btn--sm">Crear proyecto</button></div>
+  <div slot="dont" style="text-align:center"><span class="kn-small" style="color:var(--kn-color-text-subtle)">No hay datos.</span></div>
+</DoDont>
+
+<DoDont doText="Asume el problema sin culpar a nadie." dontText="Culpa a la persona por algo que no controla.">
+  <p slot="do" class="kn-h4" style="text-align:center;margin:0">No encontramos esta página</p>
+  <p slot="dont" class="kn-h4" style="text-align:center;margin:0">Ingresaste una dirección inválida</p>
+</DoDont>

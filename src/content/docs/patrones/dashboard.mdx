@@ -1,0 +1,357 @@
+---
+title: Dashboard
+description: Estructura de una aplicación interna. Sidebar, encabezado de página, KPIs, tabla con estados y montos en CLP, y paginación.
+sidebar:
+  order: 4
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Es la estructura base de las **aplicaciones internas y portales** que construimos: una navegación persistente, un encabezado que dice dónde estás y qué puedes hacer, un resumen con los números que importan y el listado con el que se trabaja día a día.
+
+El ejemplo es el listado de proyectos de un portal de gestión. Cambia los datos y sirve igual para cotizaciones, órdenes de compra, pacientes o inspecciones.
+
+## Ejemplo
+
+<Demo center={false} plain flush code={`
+<style>
+  .pt-dash { container: pt-dash / inline-size; }
+  .pt-dash__shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 780px; background: var(--kn-color-bg-subtle); }
+  .pt-dash :is(h1, h2, p, ul) { margin: 0; }
+
+  /* 1 · Sidebar */
+  .pt-dash__side { display: flex; flex-direction: column; gap: var(--kn-space-6); padding: var(--kn-space-5) var(--kn-space-3); background: var(--kn-neutral-950); color: var(--kn-neutral-300); }
+  .pt-dash__logo { display: flex; align-items: center; height: 36px; padding-inline: var(--kn-space-3); }
+  .pt-dash__logo img { height: 24px; width: auto; }
+  .pt-dash__logo .pt-dash__iso { display: none; height: 32px; }
+  .pt-dash__nav { display: grid; gap: 2px; padding: 0; list-style: none; }
+  .pt-dash__nav a {
+    display: flex; align-items: center; gap: var(--kn-space-3); padding: var(--kn-space-2) var(--kn-space-3); border-radius: var(--kn-radius-md);
+    color: var(--kn-neutral-300); font-size: var(--kn-text-body-sm-size); font-weight: 500; text-decoration: none;
+  }
+  .pt-dash__nav a:hover { background: var(--kn-neutral-800); color: var(--kn-neutral-0); }
+  .pt-dash__nav a:focus-visible { outline: 2px solid var(--kn-orange-400); outline-offset: 2px; }
+  .pt-dash__nav a[aria-current='page'] { background: var(--kn-neutral-800); color: var(--kn-neutral-0); font-weight: 600; box-shadow: inset 3px 0 0 var(--kn-amber-400); }
+  .pt-dash__nav a[aria-current='page'] svg { color: var(--kn-amber-400); }
+  .pt-dash__nav svg { flex: none; }
+  .pt-dash__count { margin-left: auto; }
+  .pt-dash__user { display: flex; align-items: center; gap: var(--kn-space-3); margin-top: auto; padding: var(--kn-space-4) var(--kn-space-3) 0; border-top: 1px solid var(--kn-neutral-800); font-size: var(--kn-text-caption-size); line-height: 1.3; }
+  .pt-dash__user strong { display: block; color: var(--kn-neutral-0); font-size: var(--kn-text-body-sm-size); }
+  .pt-dash__user .kn-avatar { border-color: var(--kn-neutral-950); }
+
+  /* 2 · Barra superior */
+  .pt-dash__main { display: flex; flex-direction: column; min-width: 0; }
+  .pt-dash__top { display: flex; align-items: center; gap: var(--kn-space-3); min-height: 64px; padding: 0 var(--kn-space-6); background: var(--kn-color-surface); border-bottom: 1px solid var(--kn-color-border); }
+  .pt-dash__search { position: relative; flex: 1; max-width: 380px; }
+  .pt-dash__search svg { position: absolute; left: var(--kn-space-3); top: 50%; transform: translateY(-50%); color: var(--kn-color-text-subtle); pointer-events: none; }
+  .pt-dash__search .kn-input { padding-left: var(--kn-space-10); background: var(--kn-color-bg-subtle); }
+  .pt-dash__top-actions { display: flex; align-items: center; gap: var(--kn-space-2); margin-left: auto; }
+  .pt-dash__icon-btn { --_fg: var(--kn-color-text-muted); --_bd: transparent; position: relative; }
+  .pt-dash__dot { position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--kn-color-action); border: 2px solid var(--kn-color-surface); }
+  .pt-dash__menu { display: none; }
+
+  .pt-dash__content { display: grid; gap: var(--kn-space-6); padding: var(--kn-space-6); }
+
+  /* 3 · Encabezado de página */
+  .pt-dash__header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--kn-space-4); }
+  .pt-dash__heading { display: grid; gap: var(--kn-space-2); }
+  .pt-dash__heading p { color: var(--kn-color-text-muted); font-size: var(--kn-text-body-sm-size); }
+
+  /* 4 · KPIs */
+  .pt-dash__kpis { display: grid; gap: var(--kn-space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pt-dash__kpis .kn-card__body { gap: var(--kn-space-2); padding: var(--kn-space-4) var(--kn-space-5); }
+  .pt-dash__kpis .kn-progress { height: 6px; }
+
+  /* 5–7 · Listado */
+  .pt-dash__toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--kn-space-3); padding: var(--kn-space-4); }
+  .pt-dash__toolbar .kn-select { width: auto; min-width: 180px; }
+  .pt-dash__list .kn-table-wrap { border: 0; border-top: 1px solid var(--kn-color-border); border-radius: 0; }
+  .pt-dash__list td { white-space: nowrap; vertical-align: middle; }
+  .pt-dash__list td.pt-dash__project { min-width: 170px; white-space: normal; }
+  .pt-dash__project a { color: var(--kn-color-text); font-weight: 600; text-decoration: none; }
+  .pt-dash__project a:hover { color: var(--kn-color-action); text-decoration: underline; }
+  .pt-dash__project span { display: block; font-size: var(--kn-text-caption-size); color: var(--kn-color-text-muted); }
+  .pt-dash__progress { display: flex; align-items: center; gap: var(--kn-space-2); font-variant-numeric: tabular-nums; color: var(--kn-color-text-muted); }
+  .pt-dash__progress .kn-progress { width: 56px; height: 6px; }
+  .pt-dash__late { display: block; font-size: var(--kn-text-caption-size); color: var(--kn-color-danger); }
+  .pt-dash__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--kn-space-3); padding: var(--kn-space-3) var(--kn-space-4); border-top: 1px solid var(--kn-color-border); font-size: var(--kn-text-body-sm-size); color: var(--kn-color-text-muted); }
+  .pt-dash__foot .kn-pagination span { color: var(--kn-color-text-subtle); }
+
+  /* Responsive (según el ancho del contenedor) */
+  @container pt-dash (min-width: 1000px) {
+    .pt-dash__kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @container pt-dash (max-width: 999px) {
+    .pt-dash__shell { grid-template-columns: 72px minmax(0, 1fr); }
+    .pt-dash__side { align-items: center; padding-inline: var(--kn-space-2); }
+    .pt-dash__logo { padding: 0; }
+    .pt-dash__logo .pt-dash__wordmark { display: none; }
+    .pt-dash__logo .pt-dash__iso { display: block; }
+    .pt-dash__nav a { justify-content: center; padding: var(--kn-space-3); }
+    .pt-dash__label, .pt-dash__user div { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .pt-dash__count { display: none; }
+    .pt-dash__list :is(th, td) { padding-inline: var(--kn-space-3); }
+    .pt-dash__user { padding-inline: 0; }
+  }
+  @container pt-dash (max-width: 639px) {
+    .pt-dash__shell { grid-template-columns: minmax(0, 1fr); }
+    .pt-dash__side, .pt-dash__search { display: none; }
+    .pt-dash__menu { display: inline-flex; }
+    .pt-dash__top, .pt-dash__content { padding-inline: var(--kn-space-4); }
+    .pt-dash__header .kn-btn-group { width: 100%; }
+  }
+  @container pt-dash (max-width: 479px) {
+    .pt-dash__kpis { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<div class="pt-dash">
+  <div class="pt-dash__shell">
+    <aside class="pt-dash__side" aria-label="Navegación principal">
+      <a class="pt-dash__logo" href="#" aria-label="Portal Konundrm, inicio">
+        <img class="pt-dash__wordmark" src="/brand/logos/svg/konundrm-logo-sin-bajada-negativo.svg" alt="" width="139" height="24">
+        <img class="pt-dash__iso" src="/brand/logos/svg/konundrm-isotipo-color.svg" alt="" width="32" height="32">
+      </a>
+      <nav>
+        <ul class="pt-dash__nav">
+          <li><a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="pt-dash__label">Inicio</span></a></li>
+          <li><a href="#" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="pt-dash__label">Proyectos</span></a></li>
+          <li><a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/></svg><span class="pt-dash__label">Clientes</span></a></li>
+          <li><a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span class="pt-dash__label">Cotizaciones</span><span class="kn-badge kn-badge--brand pt-dash__count">3</span></a></li>
+          <li><a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span class="pt-dash__label">Facturación</span></a></li>
+          <li><a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="pt-dash__label">Configuración</span></a></li>
+        </ul>
+      </nav>
+      <div class="pt-dash__user">
+        <span class="kn-avatar kn-avatar--sm" aria-hidden="true">CR</span>
+        <div><strong>Camila Rojas</strong>Jefa de proyectos</div>
+      </div>
+    </aside>
+
+    <div class="pt-dash__main">
+      <header class="pt-dash__top">
+        <button class="kn-btn kn-btn--icon pt-dash__icon-btn pt-dash__menu" type="button" aria-label="Abrir menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="pt-dash__search" role="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input class="kn-input" type="search" placeholder="Buscar proyectos, clientes o facturas" aria-label="Buscar">
+        </div>
+        <div class="pt-dash__top-actions">
+          <button class="kn-btn kn-btn--icon pt-dash__icon-btn" type="button" aria-label="Notificaciones (2 nuevas)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+            <span class="pt-dash__dot"></span>
+          </button>
+          <span class="kn-avatar kn-avatar--sm" aria-hidden="true">CR</span>
+        </div>
+      </header>
+
+      <div class="pt-dash__content">
+        <div class="pt-dash__header">
+          <div class="pt-dash__heading">
+            <nav aria-label="Ruta de navegación">
+              <ol class="kn-breadcrumb">
+                <li><a href="#">Inicio</a></li>
+                <li><span aria-current="page">Proyectos</span></li>
+              </ol>
+            </nav>
+            <h1 class="kn-h2">Proyectos</h1>
+            <p>18 proyectos · Actualizado hoy a las 09:40</p>
+          </div>
+          <div class="kn-btn-group">
+            <button class="kn-btn kn-btn--secondary" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+              Exportar
+            </button>
+            <button class="kn-btn kn-btn--primary" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Nuevo proyecto
+            </button>
+          </div>
+        </div>
+
+        <section class="pt-dash__kpis" aria-label="Resumen">
+          <div class="kn-card"><div class="kn-card__body kn-stat">
+            <span class="kn-stat__label">Proyectos activos</span>
+            <span class="kn-stat__value">12</span>
+            <span class="kn-stat__delta kn-stat__delta--up">↑ 2 más que en noviembre</span>
+          </div></div>
+          <div class="kn-card"><div class="kn-card__body kn-stat">
+            <span class="kn-stat__label">Facturado 2026</span>
+            <span class="kn-stat__value" title="$184.500.000">$184,5 M</span>
+            <span class="kn-stat__delta kn-stat__delta--up">↑ 12% vs. 2025</span>
+          </div></div>
+          <div class="kn-card"><div class="kn-card__body kn-stat">
+            <span class="kn-stat__label">Por cobrar</span>
+            <span class="kn-stat__value" title="$23.800.000">$23,8 M</span>
+            <span class="kn-stat__delta kn-stat__delta--down">3 facturas vencidas</span>
+          </div></div>
+          <div class="kn-card"><div class="kn-card__body kn-stat">
+            <span class="kn-stat__label">Horas de diciembre</span>
+            <span class="kn-stat__value">1.240</span>
+            <div class="kn-progress" role="progressbar" aria-label="Horas usadas" aria-valuenow="89" aria-valuemin="0" aria-valuemax="100"><div class="kn-progress__bar" style="width: 89%"></div></div>
+            <span class="kn-caption">de 1.400 planificadas</span>
+          </div></div>
+        </section>
+
+        <section class="kn-card pt-dash__list" aria-label="Listado de proyectos">
+          <div class="pt-dash__toolbar">
+            <div class="kn-tabs kn-tabs--pills" role="tablist" aria-label="Filtrar por estado">
+              <button class="kn-tabs__tab" role="tab" aria-selected="true">Todos (18)</button>
+              <button class="kn-tabs__tab" role="tab" aria-selected="false">En curso (9)</button>
+              <button class="kn-tabs__tab" role="tab" aria-selected="false">Con alertas (3)</button>
+              <button class="kn-tabs__tab" role="tab" aria-selected="false">Terminados (6)</button>
+            </div>
+            <select class="kn-select" aria-label="Filtrar por cliente">
+              <option>Todos los clientes</option>
+              <option>Aceros Pacífico</option>
+              <option>Constructora Andes</option>
+              <option>Clínica Austral</option>
+            </select>
+          </div>
+
+          <div class="kn-table-wrap">
+            <table class="kn-table kn-table--hover">
+              <thead>
+                <tr>
+                  <th scope="col">Proyecto</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col">Avance</th>
+                  <th scope="col" class="kn-num">Monto</th>
+                  <th scope="col">Entrega</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="pt-dash__project"><a href="#">Portal de cotizaciones B2B</a><span>Aceros Pacífico · ACP-024</span></td>
+                  <td><span class="kn-badge kn-badge--info"><span class="kn-badge__dot"></span>En curso</span></td>
+                  <td><div class="pt-dash__progress"><div class="kn-progress" aria-hidden="true"><div class="kn-progress__bar" style="width: 64%"></div></div>64%</div></td>
+                  <td class="kn-num">$18.900.000</td>
+                  <td>30 ene 2027</td>
+                </tr>
+                <tr>
+                  <td class="pt-dash__project"><a href="#">Control de avance de obras</a><span>Constructora Andes · CAN-011</span></td>
+                  <td><span class="kn-badge kn-badge--warning"><span class="kn-badge__dot"></span>En riesgo</span></td>
+                  <td><div class="pt-dash__progress"><div class="kn-progress" aria-hidden="true"><div class="kn-progress__bar" style="width: 41%"></div></div>41%</div></td>
+                  <td class="kn-num">$32.400.000</td>
+                  <td>15 feb 2027</td>
+                </tr>
+                <tr>
+                  <td class="pt-dash__project"><a href="#">Agenda médica en línea</a><span>Clínica Austral · CAU-007</span></td>
+                  <td><span class="kn-badge kn-badge--info"><span class="kn-badge__dot"></span>En curso</span></td>
+                  <td><div class="pt-dash__progress"><div class="kn-progress" aria-hidden="true"><div class="kn-progress__bar" style="width: 78%"></div></div>78%</div></td>
+                  <td class="kn-num">$24.750.000</td>
+                  <td>20 dic 2026</td>
+                </tr>
+                <tr>
+                  <td class="pt-dash__project"><a href="#">Portal de pacientes</a><span>Clínica Austral · CAU-009</span></td>
+                  <td><span class="kn-badge kn-badge--danger"><span class="kn-badge__dot"></span>Atrasado</span></td>
+                  <td><div class="pt-dash__progress"><div class="kn-progress" aria-hidden="true"><div class="kn-progress__bar" style="width: 55%"></div></div>55%</div></td>
+                  <td class="kn-num">$27.600.000</td>
+                  <td>5 dic 2026<span class="pt-dash__late">Hace 8 días</span></td>
+                </tr>
+                <tr>
+                  <td class="pt-dash__project"><a href="#">App de inspección en terreno</a><span>Constructora Andes · CAN-014</span></td>
+                  <td><span class="kn-badge"><span class="kn-badge__dot"></span>En pausa</span></td>
+                  <td><div class="pt-dash__progress"><div class="kn-progress" aria-hidden="true"><div class="kn-progress__bar" style="width: 22%"></div></div>22%</div></td>
+                  <td class="kn-num">$14.200.000</td>
+                  <td>Por definir</td>
+                </tr>
+                <tr>
+                  <td class="pt-dash__project"><a href="#">Integración ERP y bodega</a><span>Aceros Pacífico · ACP-019</span></td>
+                  <td><span class="kn-badge kn-badge--success"><span class="kn-badge__dot"></span>Terminado</span></td>
+                  <td><div class="pt-dash__progress"><div class="kn-progress" aria-hidden="true"><div class="kn-progress__bar" style="width: 100%"></div></div>100%</div></td>
+                  <td class="kn-num">$9.800.000</td>
+                  <td>28 nov 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pt-dash__foot">
+            <span>Mostrando 1–6 de 18 proyectos</span>
+            <nav aria-label="Paginación">
+              <ul class="kn-pagination">
+                <li><span aria-hidden="true">‹</span></li>
+                <li><a href="#" aria-current="page" aria-label="Página 1">1</a></li>
+                <li><a href="#" aria-label="Página 2">2</a></li>
+                <li><a href="#" aria-label="Página 3">3</a></li>
+                <li><a href="#" aria-label="Página siguiente">›</a></li>
+              </ul>
+            </nav>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+`} />
+
+<Aside type="note" title="Datos de ejemplo">
+Aceros Pacífico, Constructora Andes y Clínica Austral son clientes ficticios. Los montos, fechas y avances son ilustrativos.
+</Aside>
+
+## Anatomía
+
+1. **Sidebar** sobre tinta (`--kn-neutral-950`): logo, hasta 7 secciones con ícono y etiqueta, y la persona que tiene la sesión abierta al final. La sección actual lleva `aria-current="page"`, fondo más claro y una línea ámbar a la izquierda.
+2. **Barra superior:** búsqueda global, notificaciones y avatar. En móvil aparece el botón de menú.
+3. **Encabezado de página:** breadcrumb (`kn-breadcrumb`), título `kn-h2`, una línea de contexto y las acciones, con **un solo primario** a la derecha.
+4. **KPIs:** `kn-stat` dentro de `kn-card`, con un máximo de 4. Cada uno trae una comparación o un contexto (`kn-stat__delta`, `kn-caption` o `kn-progress`).
+5. **Filtros:** pestañas `kn-tabs--pills` para los estados más usados y un select para el resto. Los contadores dicen cuántos resultados hay antes de hacer clic.
+6. **Tabla** (`kn-table kn-table--hover`): la primera columna identifica la fila, es el link al detalle y lleva debajo el cliente y el código; los estados van con `kn-badge`, el avance con `kn-progress` y los montos con `kn-num`.
+7. **Pie del listado:** cuántos registros se muestran y la paginación (`kn-pagination`).
+
+## Formato de datos
+
+| Dato | Formato | Ejemplo |
+| --- | --- | --- |
+| **Montos en CLP** | `$` sin espacio, punto como separador de miles, sin decimales, alineados a la derecha (`kn-num`). | $18.900.000 |
+| **Montos en KPIs** | Puedes abreviar los millones con "M" y coma decimal. Deja el valor completo en `title` o en el detalle. | $184,5 M |
+| **Fechas** | Día, mes abreviado en minúscula y año. Usa fechas relativas solo como apoyo. | 15 feb 2027 · Hace 8 días |
+| **Porcentajes** | Sin espacio antes del `%`, con cifras tabulares. | 64% |
+| **Sin dato** | Un texto que explique, no una celda vacía ni "null". | Por definir |
+
+### Estados
+
+Usa un vocabulario cerrado y siempre el mismo color para cada estado:
+
+| Estado | Badge | Significado |
+| --- | --- | --- |
+| <span class="kn-badge kn-badge--brand">Propuesta</span> | `kn-badge--brand` | Cotizado, sin aprobar. |
+| <span class="kn-badge kn-badge--info">En curso</span> | `kn-badge--info` | Avanza según lo planificado. |
+| <span class="kn-badge kn-badge--warning">En riesgo</span> | `kn-badge--warning` | Puede atrasarse; requiere atención. |
+| <span class="kn-badge kn-badge--danger">Atrasado</span> | `kn-badge--danger` | Pasó la fecha de entrega. |
+| <span class="kn-badge">En pausa</span> | `kn-badge` | Detenido por decisión del cliente o nuestra. |
+| <span class="kn-badge kn-badge--success">Terminado</span> | `kn-badge--success` | Entregado y aprobado. |
+
+## Responsive
+
+El ejemplo usa *container queries*, así que se adapta al ancho del contenedor (aquí lo ves en su versión intermedia):
+
+| Ancho | Comportamiento |
+| --- | --- |
+| **1000 px o más** | Sidebar completo con etiquetas y KPIs en 4 columnas. |
+| **640–999 px** | El sidebar pasa a un riel de íconos de 72 px (las etiquetas quedan para lectores de pantalla) y los KPIs se ordenan en 2 columnas. |
+| **Menos de 640 px** | El sidebar se esconde detrás del botón de menú, la búsqueda sale de la barra y las tablas hacen scroll horizontal dentro de `kn-table-wrap`. |
+| **Menos de 480 px** | KPIs en una columna. |
+
+En móvil, si la tabla tiene más de 4 columnas, considera mostrar cada fila como una tarjeta con el nombre, el estado y el monto.
+
+## Buenas prácticas
+
+<DoDont doText="Montos completos, mismo formato y alineados a la derecha." dontText="Formatos mezclados y alineados a la izquierda: imposibles de comparar.">
+  <table slot="do" class="kn-table" style="max-width:240px"><tbody><tr><td>Portal B2B</td><td class="kn-num">$18.900.000</td></tr><tr><td>ERP y bodega</td><td class="kn-num">$9.800.000</td></tr><tr><td>Obras</td><td class="kn-num">$32.400.000</td></tr></tbody></table>
+  <table slot="dont" class="kn-table" style="max-width:240px"><tbody><tr><td>Portal B2B</td><td>18900000</td></tr><tr><td>ERP y bodega</td><td>$ 9,8M</td></tr><tr><td>Obras</td><td>CLP 32.400.000</td></tr></tbody></table>
+</DoDont>
+
+<DoDont doText="Estado con texto y color." dontText="Solo color: no funciona para personas daltónicas ni para lectores de pantalla.">
+  <div slot="do" class="kn-cluster"><span class="kn-badge kn-badge--warning"><span class="kn-badge__dot"></span>En riesgo</span><span class="kn-badge kn-badge--danger"><span class="kn-badge__dot"></span>Atrasado</span></div>
+  <div slot="dont" class="kn-cluster"><span class="kn-badge kn-badge--warning"><span class="kn-badge__dot"></span></span><span class="kn-badge kn-badge--danger"><span class="kn-badge__dot"></span></span></div>
+</DoDont>
+
+<DoDont doText="KPI con contexto: se entiende si es bueno o malo." dontText="Número suelto: ¿mucho, poco, mejor que antes?">
+  <div slot="do" class="kn-stat"><span class="kn-stat__label">Por cobrar</span><span class="kn-stat__value">$23,8 M</span><span class="kn-stat__delta kn-stat__delta--down">3 facturas vencidas</span></div>
+  <div slot="dont" class="kn-stat"><span class="kn-stat__label">Por cobrar</span><span class="kn-stat__value">$23,8 M</span></div>
+</DoDont>
