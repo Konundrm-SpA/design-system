@@ -1,0 +1,263 @@
+---
+title: Principios de documentos
+description: Reglas comunes para todos los documentos de Konundrm. Página, márgenes, tipografía, color, encabezado y pie, tablas, numeración, confidencialidad, versiones, nombres de archivo y exportación a PDF.
+sidebar:
+  order: 1
+  label: Principios
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside, Tabs, TabItem, Steps } from '@astrojs/starlight/components';
+
+Propuestas, informes, actas y manuales comparten la misma base. Si respetas estas reglas, cualquier documento se ve Konundrm aunque lo hayas armado desde cero en Google Docs o Word.
+
+<Aside type="tip" title="En resumen">
+Tamaño **Carta**, márgenes de **2,5 cm**, títulos en **Montserrat**, texto en **Inter** a 10,5–11 pt, mucho blanco, color solo como acento y siempre **exportado a PDF**.
+</Aside>
+
+## Anatomía de una página
+
+<Demo plain showCode={false} caption="Página interior tamaño Carta, a escala. La línea punteada marca los márgenes de 2,5 cm." code={`
+<div class="mk-pg">
+  <div class="mk-pg__page">
+    <span class="mk-pg__margin" aria-hidden="true"></span>
+    <header class="mk-pg__head">
+      <img src="/brand/logos/svg/konundrm-logo-sin-bajada-color.svg" alt="Konundrm" />
+      <span>Informe de avance · Vitrina B2B</span>
+    </header>
+    <main class="mk-pg__body">
+      <p class="mk-pg__h1">Informe de avance N° 3</p>
+      <p class="mk-pg__meta">Cliente Ejemplo SpA · 13 de diciembre de 2026</p>
+      <p class="mk-pg__h2">1. Resumen</p>
+      <p class="mk-pg__p">Cerramos el sprint 3 con el catálogo y el carro de cotización funcionando en el ambiente de pruebas. El proyecto va <b>en plazo</b> y dentro del presupuesto.</p>
+      <p class="mk-pg__h3">1.1 Entregables del sprint</p>
+      <table class="mk-pg__tb">
+        <thead><tr><th>Entregable</th><th>Estado</th><th class="r">Avance</th></tr></thead>
+        <tbody>
+          <tr><td>Catálogo con filtros</td><td>Terminado</td><td class="r">100%</td></tr>
+          <tr><td>Carro de cotización</td><td>Terminado</td><td class="r">100%</td></tr>
+          <tr><td>Integración con ERP</td><td>En curso</td><td class="r">60%</td></tr>
+        </tbody>
+      </table>
+      <div class="mk-pg__callout"><b>Importante</b> Necesitamos las credenciales del ERP antes del 20-12-2026 para no afectar el sprint 4.</div>
+      <p class="mk-pg__p">El detalle de cada historia de usuario está en el anexo A.</p>
+      <p class="mk-pg__h2">2. Próximo sprint</p>
+      <p class="mk-pg__p">Entre el 21-12-2026 y el 08-01-2027 trabajaremos en:</p>
+      <ul class="mk-pg__ul">
+        <li>Panel de administración de productos y precios.</li>
+        <li>Perfiles de usuario para vendedores y distribuidores.</li>
+        <li>Primeras pruebas de conexión con el ERP.</li>
+      </ul>
+      <p class="mk-pg__h2">3. Riesgos</p>
+      <p class="mk-pg__p">Sin riesgos nuevos. El riesgo de acceso al ERP se mantiene en seguimiento.</p>
+    </main>
+    <footer class="mk-pg__foot">
+      <span>Konundrm SpA · konundrm.cl</span>
+      <span class="mk-pg__conf">Confidencial</span>
+      <span>2 de 8</span>
+    </footer>
+  </div>
+</div>
+<style>
+  .mk-pg { width: 100%; display: grid; place-items: center; padding: 8px 0; }
+  .mk-pg__page { position: relative; width: 100%; max-width: 540px; aspect-ratio: 21.59 / 27.94; background: #fff; container-type: inline-size; box-shadow: 0 1px 2px rgb(11 15 25 / 0.08), 0 12px 32px rgb(11 15 25 / 0.14); font-family: 'Inter Variable', 'Inter', Arial, sans-serif; color: #0F172A; }
+  .mk-pg__margin { position: absolute; inset: 11.58cqw; border: 1px dashed rgb(234 88 12 / 0.45); pointer-events: none; }
+  .mk-pg__head { position: absolute; left: 11.58cqw; right: 11.58cqw; top: 5.2cqw; display: flex; align-items: center; justify-content: space-between; padding-bottom: 1.3cqw; border-bottom: 0.25cqw solid #E2E8F0; }
+  .mk-pg__head img { height: 2.6cqw; }
+  .mk-pg__head span, .mk-pg__foot span { font-size: 1.31cqw; color: #64748B; }
+  .mk-pg__foot { position: absolute; left: 11.58cqw; right: 11.58cqw; bottom: 5.2cqw; display: flex; justify-content: space-between; padding-top: 1.3cqw; border-top: 0.25cqw solid #E2E8F0; }
+  .mk-pg__foot .mk-pg__conf { font-weight: 700; color: #A05412; letter-spacing: 0.06em; text-transform: uppercase; }
+  .mk-pg__body { position: absolute; inset: 11.58cqw; padding-top: 1cqw; }
+  .mk-pg__h1 { margin: 0; font: 800 3.92cqw/1.15 'Montserrat', Arial, sans-serif; color: #0B0F19; letter-spacing: -0.01em; }
+  .mk-pg__meta { margin: 0.8cqw 0 0; font-size: 1.5cqw; color: #64748B; padding-bottom: 2.4cqw; border-bottom: 0.5cqw solid #F6AA3A; width: 100%; }
+  .mk-pg__h2 { margin: 3.6cqw 0 1.2cqw; font: 700 2.61cqw/1.2 'Montserrat', Arial, sans-serif; color: #0B0F19; }
+  .mk-pg__h3 { margin: 2.6cqw 0 1cqw; font: 700 2.12cqw/1.25 'Montserrat', Arial, sans-serif; color: #1E293B; }
+  .mk-pg__p { margin: 0 0 1.4cqw; font-size: 1.76cqw; line-height: 1.4; color: #1E293B; }
+  .mk-pg__ul { margin: 0 0 1.4cqw; padding-left: 3cqw; font-size: 1.76cqw; line-height: 1.4; color: #1E293B; }
+  .mk-pg__ul li::marker { color: #E8901C; }
+  .mk-pg__tb { width: 100%; border-collapse: collapse; font-size: 1.55cqw; margin: 0.6cqw 0 2.4cqw; }
+  .mk-pg__tb th { text-align: left; font-weight: 700; background: #F1F5F9; color: #0B0F19; padding: 1cqw 1.3cqw; border-bottom: 0.25cqw solid #CBD5E1; }
+  .mk-pg__tb td { padding: 1cqw 1.3cqw; border-bottom: 0.17cqw solid #E2E8F0; color: #1E293B; }
+  .mk-pg__tb .r { text-align: right; font-variant-numeric: tabular-nums; }
+  .mk-pg__callout { margin: 0 0 2cqw; padding: 1.6cqw 2cqw; background: #FFF8EB; border-left: 0.7cqw solid #E8901C; font-size: 1.6cqw; line-height: 1.4; color: #1E293B; }
+  .mk-pg__callout b { display: block; margin-bottom: 0.4cqw; color: #7A4113; }
+</style>
+`} />
+
+## Página y márgenes
+
+| Propiedad | Valor |
+| --- | --- |
+| **Tamaño** | **Carta** (21,59 × 27,94 cm). Es el estándar en Chile y el que usan las impresoras de oficina de nuestros clientes. Usa **A4** solo si el cliente o una licitación lo exige; evita Oficio. |
+| **Orientación** | Vertical. Horizontal solo para anexos con tablas anchas o diagramas. |
+| **Márgenes** | 2,5 cm por los cuatro lados. |
+| **Encabezado** | A 1,25 cm del borde superior. |
+| **Pie de página** | A 1,25 cm del borde inferior. |
+| **Columnas** | Una. Dos columnas solo en piezas de marketing (one-pagers, casos de éxito). |
+
+## Tipografía
+
+| Nivel | Fuente | Tamaño | Peso | Espacio antes / después |
+| --- | --- | --- | --- | --- |
+| Título del documento (H1) | Montserrat | 24 pt | ExtraBold (800) | 0 / 6 pt |
+| Sección (H2) | Montserrat | 16 pt | Bold (700) | 18 / 6 pt |
+| Subsección (H3) | Montserrat | 13 pt | Bold (700) | 12 / 4 pt |
+| Texto | Inter | 10,5–11 pt | Regular (400) | 0 / 6 pt |
+| Tablas | Inter | 9,5 pt | Regular; encabezado Semibold | — |
+| Notas, pies de figura | Inter | 9 pt | Regular, `neutral-600` | 4 / 8 pt |
+| Encabezado y pie | Inter | 8 pt | Regular, `neutral-500` | — |
+
+- **Interlineado:** 1,4 (en Google Docs, "Personalizado: 1,4"; en Word, "Múltiple: 1,4").
+- **Alineación:** a la izquierda. **Nunca justificado**: genera espacios irregulares y cuesta más leer.
+- **Énfasis:** negrita. Sin subrayado (se confunde con links) y sin mayúsculas sostenidas.
+
+<Tabs>
+  <TabItem label="Google Docs">
+    Montserrat e Inter están disponibles en Google Docs. Si no aparecen en la lista, ve a **Fuente → Más fuentes**, búscalas y agrégalas. Funcionan igual en el PDF exportado y para cualquier persona que abra el documento.
+  </TabItem>
+  <TabItem label="Word">
+    Instala Montserrat e Inter desde [Tipografía](/fundamentos/tipografia/). Si el documento lo va a **editar alguien que no tiene las fuentes**, usa **Arial** para todo (títulos en Arial Bold): es preferible a que Word las reemplace por otra fuente al azar. Al exportar a PDF, las fuentes quedan incrustadas y se ven bien en cualquier equipo.
+  </TabItem>
+</Tabs>
+
+## Color en documentos
+
+Los documentos son **mayoritariamente blanco y tinta**. El color es un acento, y el documento tiene que funcionar impreso en blanco y negro.
+
+| Uso | Color |
+| --- | --- |
+| Títulos | Tinta `#0B0F19` |
+| Texto | `neutral-900` `#0F172A` (o tinta) |
+| Texto secundario, notas | `neutral-600` `#475569` |
+| Links | Naranjo acción `#C2410C`, subrayados |
+| Línea bajo el título, viñetas destacadas, barras de gráficos | Ámbar `#F6AA3A` |
+| Encabezado de tablas | Fondo `neutral-100` `#F1F5F9` |
+| Bordes y divisores | `neutral-200` `#E2E8F0` |
+| Estados (en plazo, en riesgo, atrasado) | Verde, amarillo y rojo del sistema. Ver [Informes](/documentos/informes/#colores-de-estado). |
+
+<Aside type="caution">
+**Nunca uses ámbar para texto**: sobre blanco tiene un contraste de 1,96:1 y no se lee. Para texto de color usa naranjo acción (`#C2410C`).
+</Aside>
+
+## Encabezado y pie de página
+
+| Zona | Izquierda | Centro | Derecha |
+| --- | --- | --- | --- |
+| **Encabezado** | Logo sin bajada, 2,5 cm de ancho | — | Nombre del documento (8 pt) |
+| **Pie** | Konundrm SpA · konundrm.cl | Etiqueta de confidencialidad | Página "n de N" |
+
+- La **portada no lleva** encabezado ni pie.
+- Separa encabezado y pie del contenido con una línea de 0,5 pt en `neutral-200`.
+- En Google Docs, el número total de páginas se inserta con **Insertar → Números de página → Recuento de páginas**. En Word, con los campos `PAGE` y `NUMPAGES`.
+
+## Tablas
+
+<DoDont doText="Encabezado gris claro, líneas horizontales finas, números alineados a la derecha." dontText="Todas las celdas con borde, encabezado de color saturado y números centrados.">
+  <table slot="do" style="border-collapse:collapse;font-size:12.5px;width:100%;max-width:300px;background:#fff">
+    <thead><tr><th style="text-align:left;padding:6px 8px;background:#F1F5F9;border-bottom:1px solid #CBD5E1">Ítem</th><th style="text-align:right;padding:6px 8px;background:#F1F5F9;border-bottom:1px solid #CBD5E1">Valor</th></tr></thead>
+    <tbody>
+      <tr><td style="padding:6px 8px;border-bottom:1px solid #E2E8F0">Diseño</td><td style="padding:6px 8px;border-bottom:1px solid #E2E8F0;text-align:right">UF 60,0</td></tr>
+      <tr><td style="padding:6px 8px;border-bottom:1px solid #E2E8F0">Desarrollo</td><td style="padding:6px 8px;border-bottom:1px solid #E2E8F0;text-align:right">UF 180,0</td></tr>
+      <tr><td style="padding:6px 8px;font-weight:700">Total neto</td><td style="padding:6px 8px;text-align:right;font-weight:700">UF 240,0</td></tr>
+    </tbody>
+  </table>
+  <table slot="dont" style="border-collapse:collapse;font-size:12.5px;width:100%;max-width:300px;background:#fff">
+    <thead><tr><th style="padding:6px 8px;background:#EA580C;color:#fff;border:1px solid #0B0F19">ÍTEM</th><th style="padding:6px 8px;background:#EA580C;color:#fff;border:1px solid #0B0F19">VALOR</th></tr></thead>
+    <tbody>
+      <tr><td style="padding:6px 8px;border:1px solid #0B0F19;text-align:center">Diseño</td><td style="padding:6px 8px;border:1px solid #0B0F19;text-align:center">UF 60</td></tr>
+      <tr><td style="padding:6px 8px;border:1px solid #0B0F19;text-align:center">Desarrollo</td><td style="padding:6px 8px;border:1px solid #0B0F19;text-align:center">180 UF</td></tr>
+      <tr><td style="padding:6px 8px;border:1px solid #0B0F19;text-align:center">Total</td><td style="padding:6px 8px;border:1px solid #0B0F19;text-align:center">UF 240</td></tr>
+    </tbody>
+  </table>
+</DoDont>
+
+- Texto a la izquierda, **números a la derecha**, con la misma cantidad de decimales en toda la columna.
+- La fila de totales va en negrita, sin color de fondo.
+- Si la tabla pasa a la página siguiente, **repite la fila de encabezado** (en Word y Google Docs: "Repetir fila de encabezado").
+- Toda tabla lleva un título o una oración que la introduce: "La tabla 2 resume los entregables del sprint".
+
+## Destacados (callouts)
+
+Úsalos para lo que el lector **no puede pasar por alto**. Máximo uno o dos por página.
+
+| Tipo | Fondo | Borde izquierdo (3 pt) | Cuándo |
+| --- | --- | --- | --- |
+| **Importante** | `amber-50` `#FFF8EB` | `amber-500` `#E8901C` | Decisiones o información que el cliente debe entregar. |
+| **Nota** | `neutral-100` `#F1F5F9` | `neutral-400` `#94A3B8` | Aclaraciones, contexto adicional. |
+| **Riesgo** | `red-50` `#FEF2F2` | `red-600` `#DC2626` | Riesgos o bloqueos que afectan plazo o costo. |
+
+## Numeración
+
+- Secciones con números arábigos y subniveles con punto: **1**, **1.1**, **1.1.1**. No pases de tres niveles.
+- Sin punto final después del último número: "1.1 Alcance", no "1.1. Alcance".
+- Anexos con letras: **Anexo A**, **Anexo B**.
+- Tablas y figuras numeradas por separado: "Tabla 1", "Figura 1".
+- Documentos de más de 6 páginas llevan **índice** después de la portada.
+
+## Confidencialidad
+
+Todo documento lleva su etiqueta en el pie de página y, si es confidencial, también en la portada.
+
+| Etiqueta | Quién puede verlo | Ejemplos |
+| --- | --- | --- |
+| **Público** | Cualquier persona | Casos de éxito publicados, one-pagers comerciales |
+| **Uso interno** | Equipo Konundrm | Presentaciones internas, procesos, planillas de trabajo |
+| **Confidencial** | Konundrm y el cliente indicado | Propuestas, informes, arquitectura, credenciales |
+
+Para documentos confidenciales agrega esta leyenda al final de la portada o del documento:
+
+> Este documento contiene información confidencial de Konundrm SpA y de Cliente Ejemplo SpA. Su contenido no puede ser compartido con terceros sin autorización escrita.
+
+## Control de versiones
+
+Los documentos formales (propuestas, informes finales, especificaciones) incluyen en la segunda página una tabla de versiones:
+
+| Versión | Fecha | Autor | Cambios |
+| --- | --- | --- | --- |
+| 1 | 13-12-2026 | Nombre Apellido | Versión inicial enviada al cliente. |
+| 2 | 18-12-2026 | Nombre Apellido | Ajuste de alcance: se agrega integración con ERP. |
+
+- Cada versión **enviada** al cliente incrementa el número. Los borradores internos no cuentan.
+- La versión del documento coincide con el `vN` del nombre del archivo.
+
+## Nombres de archivo
+
+<Aside type="note" title="Formato">
+`AAAA-MM-DD_Cliente_TipoDocumento_vN.pdf`
+</Aside>
+
+| Ejemplo | Qué es |
+| --- | --- |
+| `2026-12-13_ClienteEjemplo_Propuesta_v1.pdf` | Primera propuesta enviada al cliente |
+| `2026-12-18_ClienteEjemplo_Propuesta_v2.pdf` | Propuesta corregida |
+| `2027-01-10_ClienteEjemplo_InformeAvance_v1.pdf` | Informe de avance |
+| `2027-03-31_ClienteEjemplo_InformeFinal_v1.pdf` | Informe de cierre |
+| `2027-01-05_Konundrm_PresentacionInterna_v1.pdf` | Documento interno |
+
+- **Fecha:** la de emisión, en formato AAAA-MM-DD para que los archivos se ordenen solos.
+- **Cliente y tipo:** en PascalCase, **sin espacios, tildes ni ñ** (`Cotizacion`, no `Cotización`).
+- **Tipos estándar:** `Propuesta`, `Cotizacion`, `InformeAvance`, `InformeFinal`, `Acta`, `Presentacion`, `Especificacion`, `Manual`, `Contrato`.
+- **Nunca** "final", "final2", "ahora sí" ni "copia de".
+
+## Exportar a PDF
+
+A los clientes se les envía **siempre PDF**, nunca el archivo editable, salvo que lo pidan.
+
+<Steps>
+
+1. **Revisa el documento completo** en vista de impresión: saltos de página, tablas cortadas, títulos huérfanos al final de una página.
+
+2. **Actualiza los campos:** índice, números de página, fechas y tabla de versiones.
+
+3. **Exporta.**
+   - *Google Docs:* Archivo → Descargar → Documento PDF.
+   - *Word:* Archivo → Guardar como → PDF. En **Opciones**, activa "Crear marcadores usando: Encabezados" y "Compatible con ISO 19005-1 (PDF/A)".
+
+4. **Revisa el PDF**, no el original: que las fuentes se vean bien, que los links funcionen y que las imágenes no estén pixeladas (mínimo 150 dpi; 300 dpi si se va a imprimir).
+
+5. **Controla el peso:** idealmente menos de 10 MB para que pase por cualquier correo. Si es más, comprime las imágenes antes de exportar.
+
+6. **Nombra el archivo** según la convención y verifica los metadatos (título y autor) en las propiedades del PDF.
+
+</Steps>

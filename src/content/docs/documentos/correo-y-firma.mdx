@@ -1,0 +1,173 @@
+---
+title: Correo y firma
+description: Cómo escribir correos en Konundrm (asunto, saludo, cuerpo y cierre) y la firma oficial en HTML, con instrucciones para instalarla en Gmail.
+sidebar:
+  order: 5
+---
+
+import Demo from '../../../components/Demo.astro';
+import SignatureGenerator from '../../../components/SignatureGenerator.astro';
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+El correo sigue siendo el canal formal con clientes: ahí se envían propuestas, se aprueban entregables y se acuerdan cambios. Un buen correo se entiende **leyendo solo el asunto y la primera línea**.
+
+## Asunto
+
+<Aside type="note" title="Formato">
+**[Cliente] Tema — acción**
+</Aside>
+
+| Sí | No |
+| --- | --- |
+| [Cliente Ejemplo] Propuesta vitrina B2B — para revisar antes del 20-12 | Propuesta |
+| [Cliente Ejemplo] Informe de avance N° 3 — solo informativo | Informe |
+| [Cliente Ejemplo] Credenciales ERP — necesitamos tu ayuda | URGENTE!!! |
+| [Cliente Ejemplo] Caída del portal 15:30 — resuelta | Re: Re: Fwd: consulta |
+| [Interno] Vacaciones de verano — completa la planilla antes del viernes | Vacaciones |
+
+- **Cliente entre corchetes** al inicio, para que se pueda filtrar y buscar. En correos internos, `[Interno]` o el nombre del proyecto.
+- **Tema** concreto, en sentence case.
+- **Acción** después de la raya: qué esperas de quien lo recibe y cuándo. Si no se espera nada, "solo informativo".
+- Si la conversación cambia de tema, **cambia el asunto**.
+
+## Saludo
+
+| Contexto | Saludo |
+| --- | --- |
+| Clientes y equipo (por defecto) | Hola, Carolina: |
+| Primer contacto o contexto formal | Estimada Carolina: |
+| Licitaciones, contratos | Estimada Sra. González: |
+| Varias personas | Hola a todos: · Hola, equipo: |
+
+Después del saludo van **dos puntos** y el texto parte en la línea siguiente, con mayúscula. Evita "Junto con saludar…": parte directo con lo importante.
+
+## Cuerpo
+
+- **La primera línea dice para qué escribes.** "Te envío la propuesta de la vitrina B2B. El valor total es UF 330 + IVA y el plazo, 10 semanas."
+- **Un tema por correo.** Si son dos temas, son dos correos (y dos asuntos).
+- **Párrafos de 2–3 líneas** y listas cuando hay más de dos elementos.
+- **Fechas y responsables en negrita** cuando pides algo: "¿Nos confirmas el alcance **antes del jueves 17 de diciembre**?".
+- **Adjuntos en PDF**, nombrados según la [convención](/documentos/principios/#nombres-de-archivo), y mencionados en el texto. Si pesan más de 10 MB, comparte un link de Drive con permisos de lectura.
+- **CC** solo a quien necesita estar informado. **CCO** para envíos a varios clientes a la vez.
+
+## Cierre
+
+Cierra con el **próximo paso**, no con una fórmula vacía.
+
+| Sí | No |
+| --- | --- |
+| Si te hace sentido, lo revisamos el viernes a las 10:00. Saludos, | Quedo atento a sus comentarios. |
+| Te aviso apenas esté en producción. Un abrazo, *(con confianza)* | Sin otro particular, se despide atentamente, |
+| Gracias por la rapidez. Saludos, | Agradeciendo de antemano su gentil atención, |
+
+## Ejemplo completo
+
+<Demo plain showCode={false} code={`
+<div class="mk-mail">
+  <div class="mk-mail__hd">
+    <p class="mk-mail__subj">[Cliente Ejemplo] Propuesta vitrina B2B — para revisar antes del 20-12</p>
+    <p class="mk-mail__from"><span class="mk-mail__av">NA</span><span><b>Nombre Apellido</b> &lt;nombre@konundrm.cl&gt;<br /><small>para Carolina González · 13 dic 2026, 15:30</small></span></p>
+  </div>
+  <div class="mk-mail__body">
+    <p>Hola, Carolina:</p>
+    <p>Te envío la propuesta para la vitrina B2B. En resumen:</p>
+    <ul>
+      <li><b>Plazo:</b> 10 semanas, en 5 sprints con demo cada dos semanas.</li>
+      <li><b>Inversión:</b> UF 330 + IVA, en tres pagos por hito.</li>
+      <li><b>Validez:</b> hasta el 12 de enero de 2027.</li>
+    </ul>
+    <p>Lo único que necesitamos de tu lado para partir es el acceso de lectura al ERP. ¿Te parece si la revisamos el <b>viernes 18 a las 10:00</b>?</p>
+    <p>Saludos,</p>
+    <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#0B0F19;margin-top:14px">
+      <tr><td style="padding:0 0 2px 0;font-size:15px;line-height:20px;font-weight:bold;color:#0B0F19;">Nombre Apellido</td></tr>
+      <tr><td style="padding:0 0 10px 0;font-size:13px;line-height:18px;color:#475569;">Cargo · Konundrm</td></tr>
+      <tr><td style="padding:0 0 10px 0;"><div style="width:32px;height:2px;background:#F6AA3A"></div></td></tr>
+      <tr><td style="padding:0 0 12px 0;font-size:13px;line-height:18px;color:#334155;">+56 9 1234 5678&nbsp;&nbsp;·&nbsp;&nbsp;<b style="color:#C2410C">konundrm.cl</b></td></tr>
+      <tr><td><img src="/brand/logos/png/konundrm-logo-sin-bajada-color-512.png" width="140" alt="Konundrm" style="display:block;width:140px;height:auto" /></td></tr>
+    </table>
+    <p class="mk-mail__att"><span>PDF</span>2026-12-13_ClienteEjemplo_Propuesta_v1.pdf <small>1,8 MB</small></p>
+  </div>
+</div>
+<style>
+  .mk-mail { width: 100%; max-width: 600px; background: #fff; border: 1px solid #E2E8F0; border-radius: 10px; overflow: hidden; font-family: Arial, Helvetica, sans-serif; color: #1E293B; box-shadow: 0 4px 12px rgb(11 15 25 / 0.06); }
+  .mk-mail__hd { padding: 18px 22px 14px; border-bottom: 1px solid #E2E8F0; }
+  .mk-mail__subj { margin: 0 0 12px; font-size: 17px; font-weight: 700; color: #0B0F19; line-height: 1.3; }
+  .mk-mail__from { display: flex; gap: 10px; align-items: center; margin: 0; font-size: 13px; line-height: 1.4; }
+  .mk-mail__from small { color: #64748B; }
+  .mk-mail__av { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #0B0F19; color: #F6AA3A; font-size: 12px; font-weight: 700; }
+  .mk-mail__body { padding: 18px 22px 22px; font-size: 14px; line-height: 1.55; }
+  .mk-mail__body > p { margin: 0 0 12px; }
+  .mk-mail__body ul { margin: 0 0 12px; padding-left: 20px; }
+  .mk-mail__att { display: inline-flex !important; align-items: center; gap: 10px; margin: 20px 0 0 !important; padding: 8px 12px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 12.5px; }
+  .mk-mail__att span { padding: 3px 6px; border-radius: 4px; background: #DC2626; color: #fff; font-size: 10px; font-weight: 700; }
+  .mk-mail__att small { color: #64748B; }
+</style>
+`} />
+
+## Firma
+
+La firma es igual para todo el equipo: nombre, cargo, teléfono, sitio web y el logo sin bajada. Sin frases motivacionales, sin íconos de redes sociales y sin avisos legales largos.
+
+### Crea tu firma
+
+Completa tus datos; la vista previa se actualiza sola. Después usa **Copiar firma** y pégala en Gmail.
+
+<SignatureGenerator />
+
+### Código
+
+Si usas otro cliente de correo o una herramienta de firmas, este es el HTML base. Usa **solo tablas y estilos en línea**: es lo único que todos los clientes de correo respetan.
+
+```html
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#0B0F19;">
+  <tr><td style="padding:0 0 2px 0;font-size:15px;line-height:20px;font-weight:bold;color:#0B0F19;">Nombre Apellido</td></tr>
+  <tr><td style="padding:0 0 10px 0;font-size:13px;line-height:18px;color:#475569;">Cargo · Konundrm</td></tr>
+  <tr><td style="padding:0 0 10px 0;"><table cellpadding="0" cellspacing="0" border="0"><tr><td width="32" height="2" style="width:32px;height:2px;background-color:#F6AA3A;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+  <tr><td style="padding:0 0 12px 0;font-size:13px;line-height:18px;color:#334155;"><a href="tel:+56912345678" style="color:#334155;text-decoration:none;">+56 9 1234 5678</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://konundrm.cl" style="color:#C2410C;text-decoration:none;font-weight:bold;">konundrm.cl</a></td></tr>
+  <tr><td><a href="https://konundrm.cl" style="text-decoration:none;"><img src="https://design.konundrm.cl/brand/logos/png/konundrm-logo-sin-bajada-color-512.png" width="140" height="24" alt="Konundrm" style="display:block;width:140px;height:auto;border:0;" /></a></td></tr>
+</table>
+```
+
+| Elemento | Especificación |
+| --- | --- |
+| Fuente | Arial (los clientes de correo no cargan Montserrat ni Inter). |
+| Nombre | 15 px, negrita, tinta `#0B0F19`. |
+| Cargo | 13 px, `neutral-600` `#475569`, seguido de "· Konundrm". |
+| Línea | 32 × 2 px en ámbar `#F6AA3A`. |
+| Teléfono y sitio | 13 px. El sitio en naranjo acción `#C2410C`. |
+| Logo | PNG sin bajada, 140 px de ancho, alojado en `design.konundrm.cl`. Nunca adjunto ni pegado como imagen. |
+
+### Instalar en Gmail
+
+<Steps>
+
+1. En [Crea tu firma](#crea-tu-firma), completa tu nombre, cargo y teléfono, y haz clic en **Copiar firma**.
+
+   Si el botón no funciona en tu navegador, selecciona con el mouse la firma de la vista previa (desde tu nombre hasta el logo) y cópiala con <kbd>Ctrl</kbd> + <kbd>C</kbd> (<kbd>⌘</kbd> + <kbd>C</kbd> en Mac).
+
+2. En Gmail, abre **Configuración** (el engranaje arriba a la derecha) → **Ver todos los ajustes**.
+
+3. En la pestaña **General**, baja hasta **Firma** y haz clic en **Crear nueva**. Ponle de nombre "Konundrm".
+
+4. Haz clic en el cuadro de texto de la firma y pega con <kbd>Ctrl</kbd> + <kbd>V</kbd>. Debería verse igual que la vista previa, con el logo.
+
+5. En **Valores predeterminados de firma**, elige "Konundrm" tanto para **correos nuevos** como para **respuestas y reenvíos**.
+
+6. Baja hasta el final de la página y haz clic en **Guardar cambios**.
+
+7. Envíate un correo de prueba y revísalo también en el celular.
+
+</Steps>
+
+<Tabs>
+  <TabItem label="Outlook (web y escritorio)">
+    Configuración → Correo → **Redactar y responder** → Firma de correo electrónico → Nueva firma. Pega la firma copiada desde esta página y guarda. Si Outlook muestra el logo más grande, revisa que el `<img>` tenga `width="140"` y `height="24"`.
+  </TabItem>
+  <TabItem label="Celular">
+    La app de Gmail usa la firma de la web cuando escribes desde una cuenta de Google Workspace. Si tienes configurada una "firma móvil" en la app, bórrala para que no reemplace a la oficial.
+  </TabItem>
+</Tabs>
+
+<Aside type="caution" title="Modo oscuro">
+Algunos clientes de correo (Gmail en el celular, Outlook) invierten los colores en modo oscuro y el texto del logo puede perder contraste. Es una limitación de los clientes de correo; no cambies el logo por la versión negativa, porque se vería mal en modo claro, que es el de la mayoría.
+</Aside>

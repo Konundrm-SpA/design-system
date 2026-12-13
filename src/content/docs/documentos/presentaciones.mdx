@@ -1,0 +1,258 @@
+---
+title: Presentaciones
+description: Sistema de slides 16:9 de Konundrm. Portada, divisor, contenido, dos columnas, número grande, cita y cierre, con reglas de tamaño y redacción.
+sidebar:
+  order: 4
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Nuestras presentaciones siguen el estilo del deck interno **"Propuesta creativa"**: portada oscura en tinta, títulos naranjos en Montserrat y tarjetas blancas sobre fondo gris claro (`#F1F5F9`). Con siete tipos de slide se arma cualquier deck, de una propuesta a un cliente a una presentación interna.
+
+Los ejemplos están **a escala**: el tamaño del texto es proporcional al de una slide real de 16:9.
+
+## Formato
+
+| Propiedad | Valor |
+| --- | --- |
+| Proporción | 16:9 |
+| Google Slides | Panorámica 16:9 (25,4 × 14,29 cm) |
+| PowerPoint / Keynote | Panorámica (33,867 × 19,05 cm · 13,33 × 7,5 in) |
+| Márgenes | ~6% del ancho por lado (2 cm en PowerPoint). Nada importante fuera de ese margen. |
+| Fuentes | Montserrat para títulos, Inter para texto. Ambas disponibles en Google Slides. |
+
+## Tipos de slide
+
+### 1. Portada
+
+<Demo plain showCode={false} code={`
+<div class="mk-slw"><div class="mk-sl mk-sl--ink mk-sl--cover">
+  <img class="mk-sl__gear" src="/brand/logos/svg/konundrm-isotipo-negativo.svg" alt="" />
+  <p class="mk-sl__over">Presentación interna · 13 de diciembre de 2026</p>
+  <p class="mk-sl__title mk-sl__title--xl">Propuesta creativa para el nuevo sitio de Konundrm</p>
+  <p class="mk-sl__sub">Nombre Apellido · Cargo</p>
+  <img class="mk-sl__logo-cover" src="/brand/logos/svg/konundrm-logo-color-negativo.svg" alt="Konundrm Solvers" />
+</div></div>
+<style>
+  .mk-slw { width: 100%; max-width: 640px; container-type: inline-size; }
+  .mk-sl { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; box-shadow: 0 1px 2px rgb(11 15 25 / 0.08), 0 10px 28px rgb(11 15 25 / 0.16); font-family: 'Inter Variable', 'Inter', Arial, sans-serif; background: #F1F5F9; color: #1E293B; padding: 6cqw; display: flex; flex-direction: column; }
+  .mk-sl--ink { background: #0B0F19; color: #CBD5E1; }
+  .mk-sl--amber { background: #F6AA3A; color: #0B0F19; }
+  .mk-sl--cover { justify-content: center; }
+  .mk-sl__over { margin: 0 0 1.6cqw; font-size: 1.45cqw; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #C2410C; }
+  .mk-sl--ink .mk-sl__over { color: #F6AA3A; }
+  .mk-sl__title { margin: 0; font: 800 3.75cqw/1.12 'Montserrat', Arial, sans-serif; letter-spacing: -0.015em; color: #C2410C; max-width: 88%; }
+  .mk-sl--ink .mk-sl__title { color: #EA580C; }
+  .mk-sl__title--xl { font-size: 4.6cqw; max-width: 62%; }
+  .mk-sl__sub { margin: 2cqw 0 0; font-size: 2.1cqw; color: #94A3B8; }
+  .mk-sl__gear { position: absolute; right: -8cqw; bottom: -10cqw; width: 40cqw; }
+  .mk-sl__logo-cover { position: absolute; left: 6cqw; bottom: 5.5cqw; width: 17cqw; }
+  .mk-sl__foot { position: absolute; left: 6cqw; right: 6cqw; bottom: 3.2cqw; display: flex; align-items: center; justify-content: space-between; font-size: 1.15cqw; color: #64748B; }
+  .mk-sl__foot img { height: 1.9cqw; }
+  .mk-sl__body { margin-top: 3cqw; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .mk-sl__card { background: #fff; border-radius: 1.4cqw; padding: 3cqw 3.4cqw; box-shadow: 0 0.2cqw 0.8cqw rgb(11 15 25 / 0.06); }
+  .mk-sl__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.6cqw; font-size: 2.08cqw; line-height: 1.35; color: #1E293B; }
+  .mk-sl__list li { position: relative; padding-left: 3cqw; }
+  .mk-sl__list li::before { content: ''; position: absolute; left: 0; top: 0.75cqw; width: 1.2cqw; height: 1.2cqw; border-radius: 50%; background: #F6AA3A; }
+</style>
+`} />
+
+Fondo tinta, el engranaje entrando desde la esquina, título naranjo grande y el logo color negativo abajo a la izquierda. Incluye fecha y quién presenta.
+
+### 2. Divisor de sección
+
+<Demo plain showCode={false} code={`
+<div class="mk-slw"><div class="mk-sl mk-sl--ink mk-sl--cover">
+  <p class="mk-sl__num">02</p>
+  <p class="mk-sl__title" style="color:#fff">Lo que evalué</p>
+  <p class="mk-sl__sub">Tres alternativas de plataforma y cuánto cuesta cada una</p>
+  <span class="mk-sl__divbar" aria-hidden="true"></span>
+</div></div>
+<style>
+  .mk-sl__num { margin: 0 0 1cqw; font: 800 9cqw/1 'Montserrat', Arial, sans-serif; color: #F6AA3A; letter-spacing: -0.03em; }
+  .mk-sl__divbar { position: absolute; left: 0; top: 0; bottom: 0; width: 1.4cqw; background: #F6AA3A; }
+</style>
+`} />
+
+Marca el inicio de cada bloque en decks de más de 10 slides. Número de sección en ámbar, título corto en blanco.
+
+### 3. Contenido
+
+<Demo plain showCode={false} code={`
+<div class="mk-slw"><div class="mk-sl">
+  <p class="mk-sl__title">El 70% de las visitas al sitio llega desde el celular</p>
+  <div class="mk-sl__body">
+    <div class="mk-sl__card">
+      <ul class="mk-sl__list">
+        <li>La versión móvil actual tarda 6 segundos en cargar</li>
+        <li>La mitad de las visitas móviles abandona antes de ver un caso</li>
+        <li>El formulario de contacto no funciona bien en iPhone</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mk-sl__foot"><img src="/brand/logos/svg/konundrm-logo-sin-bajada-color.svg" alt="Konundrm" /><span>Fuente: Google Analytics, sep–nov 2026 · 4</span></div>
+</div></div>
+`} />
+
+La slide más común. Título que dice la conclusión, una tarjeta blanca con tres puntos como máximo y el pie con el logo sin bajada y el número de slide.
+
+### 4. Dos columnas
+
+<Demo plain showCode={false} code={`
+<div class="mk-slw"><div class="mk-sl">
+  <p class="mk-sl__title">Evalué dos caminos y recomiendo construir a medida</p>
+  <div class="mk-sl__body mk-sl__two">
+    <div class="mk-sl__card">
+      <p class="mk-sl__ct">Opción A · Plantilla</p>
+      <ul class="mk-sl__list">
+        <li>Listo en 2 semanas</li>
+        <li>Difícil de integrar con el ERP</li>
+        <li>Se ve como muchos otros sitios</li>
+      </ul>
+    </div>
+    <div class="mk-sl__card mk-sl__card--pick">
+      <span class="mk-sl__badge">Recomendada</span>
+      <p class="mk-sl__ct">Opción B · A medida</p>
+      <ul class="mk-sl__list">
+        <li>Listo en 6 semanas</li>
+        <li>Integración directa con el ERP</li>
+        <li>Muestra lo que sabemos hacer</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mk-sl__foot"><img src="/brand/logos/svg/konundrm-logo-sin-bajada-color.svg" alt="Konundrm" /><span>7</span></div>
+</div></div>
+<style>
+  .mk-sl__two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4cqw; align-items: start; }
+  .mk-sl__two .mk-sl__card { padding: 2.6cqw 3cqw; }
+  .mk-sl__two .mk-sl__list { gap: 1.2cqw; }
+  .mk-sl__ct { margin: 0 0 1.8cqw; font: 700 2.3cqw/1.2 'Montserrat', Arial, sans-serif; color: #0B0F19; }
+  .mk-sl__card--pick { position: relative; box-shadow: inset 0 0.5cqw 0 #F6AA3A, 0 0.2cqw 0.8cqw rgb(11 15 25 / 0.06); }
+  .mk-sl__badge { position: absolute; right: 2.4cqw; top: 2.4cqw; padding: 0.4cqw 1.2cqw; border-radius: 99px; background: #FFF8EB; color: #7A4113; font-size: 1.2cqw; font-weight: 700; }
+</style>
+`} />
+
+Para comparar opciones, antes y después o problema y solución. Si hay una recomendación, márcala: borde ámbar y etiqueta.
+
+### 5. Número grande
+
+<Demo plain showCode={false} code={`
+<div class="mk-slw"><div class="mk-sl mk-sl--ink mk-sl--cover">
+  <p class="mk-sl__big">3×</p>
+  <p class="mk-sl__bigtxt">más cotizaciones en línea desde que lanzamos la vitrina B2B</p>
+  <div class="mk-sl__foot"><img src="/brand/logos/svg/konundrm-logo-sin-bajada-negativo.svg" alt="Konundrm" /><span>Agosto vs. noviembre de 2026 · 9</span></div>
+</div></div>
+<style>
+  .mk-sl__big { margin: 0; font: 800 15cqw/0.95 'Montserrat', Arial, sans-serif; color: #F6AA3A; letter-spacing: -0.04em; }
+  .mk-sl__bigtxt { margin: 2cqw 0 0; max-width: 60%; font: 700 3cqw/1.25 'Montserrat', Arial, sans-serif; color: #fff; }
+</style>
+`} />
+
+Un dato, solo uno, a 120 pt o más. Debajo, una frase que explica por qué importa. Indica siempre la fuente o el período.
+
+### 6. Cita
+
+<Demo plain showCode={false} code={`
+<div class="mk-slw"><div class="mk-sl mk-sl--amber mk-sl--cover">
+  <p class="mk-sl__qm" aria-hidden="true">“</p>
+  <p class="mk-sl__quote">Por primera vez nuestros distribuidores cotizan solos, a cualquier hora del día.</p>
+  <p class="mk-sl__author"><b>Gerenta comercial</b> · Cliente industrial</p>
+</div></div>
+<style>
+  .mk-sl__qm { margin: 0; height: 6cqw; font: 800 14cqw/1 'Montserrat', Arial, sans-serif; color: #0B0F19; opacity: 0.9; }
+  .mk-sl__quote { margin: 0; max-width: 80%; font: 800 3.6cqw/1.25 'Montserrat', Arial, sans-serif; color: #0B0F19; letter-spacing: -0.01em; }
+  .mk-sl__author { margin: 2.6cqw 0 0; font-size: 1.9cqw; color: #0B0F19; }
+</style>
+`} />
+
+Testimonios o frases que resumen un hallazgo. Fondo ámbar con todo el texto en tinta; nunca texto blanco sobre ámbar. Úsala una vez por deck, como mucho.
+
+### 7. Cierre y contacto
+
+<Demo plain showCode={false} code={`
+<div class="mk-slw"><div class="mk-sl mk-sl--ink mk-sl--cover mk-sl--end">
+  <img class="mk-sl__gear" src="/brand/logos/svg/konundrm-isotipo-negativo.svg" alt="" />
+  <p class="mk-sl__title mk-sl__title--xl">Conversemos</p>
+  <p class="mk-sl__next">Próximo paso: validar el alcance el viernes 18 de diciembre.</p>
+  <div class="mk-sl__contact">
+    <span><b>Nombre Apellido</b>Cargo</span>
+    <span>nombre@konundrm.cl<br />+56 9 1234 5678</span>
+    <span>konundrm.cl</span>
+  </div>
+  <img class="mk-sl__logo-cover" src="/brand/logos/svg/konundrm-logo-color-negativo.svg" alt="Konundrm Solvers" />
+</div></div>
+<style>
+  .mk-sl__next { margin: 2cqw 0 0; font-size: 2.1cqw; color: #fff; max-width: 60%; }
+  .mk-sl__contact { display: flex; gap: 4cqw; margin-top: 4cqw; font-size: 1.6cqw; line-height: 1.45; color: #CBD5E1; }
+  .mk-sl__contact b { display: block; color: #fff; }
+  .mk-sl--end { padding-bottom: 12cqw; }
+</style>
+`} />
+
+Termina con el **próximo paso** concreto y los datos de contacto de quien presenta. Evita la slide de "¿Preguntas?" sola: no le dice nada a quien lee el deck después.
+
+## Reglas
+
+| Regla | Detalle |
+| --- | --- |
+| **Una idea por slide** | Si necesitas "y además…", son dos slides. |
+| **Máximo ~30 palabras** | Sin contar el título. Lo demás va en las notas del orador. |
+| **El título dice la conclusión** | Una oración completa con la idea principal, no un rótulo. |
+| **Tamaño del título** | 32–40 pt (portada hasta 54 pt). Montserrat ExtraBold. |
+| **Tamaño del texto** | **18 pt como mínimo**, idealmente 20–24 pt. Inter Regular. |
+| **Notas y fuentes** | 11–12 pt en `neutral-500`, en el pie. |
+| **Color del título** | Naranjo: `orange-700` `#C2410C` sobre fondos claros, `orange-600` `#EA580C` sobre tinta. |
+| **Fondos** | `neutral-100` `#F1F5F9` para contenido, tinta para portada, divisores, datos y cierre, ámbar solo para citas. |
+| **Imágenes** | A sangre (ocupando la slide completa) o dentro de una tarjeta. Nada de imágenes de stock genéricas. |
+| **Animaciones** | Ninguna, o aparición simple. Sin transiciones entre slides. |
+
+<DoDont doText="El título dice qué concluir. Se entiende aunque no estés presentando." dontText="Rótulos genéricos que obligan a leer el cuerpo para entender el punto.">
+  <div slot="do" style="width:100%;max-width:280px;aspect-ratio:16/9;background:#F1F5F9;border-radius:6px;padding:14px 16px;box-shadow:0 2px 8px rgb(11 15 25 / 0.1)">
+    <p style="margin:0;font:800 15px/1.2 Montserrat,Arial,sans-serif;color:#C2410C">Las cotizaciones en línea se triplicaron en tres meses</p>
+  </div>
+  <div slot="dont" style="width:100%;max-width:280px;aspect-ratio:16/9;background:#F1F5F9;border-radius:6px;padding:14px 16px;box-shadow:0 2px 8px rgb(11 15 25 / 0.1)">
+    <p style="margin:0;font:800 15px/1.2 Montserrat,Arial,sans-serif;color:#C2410C">Resultados</p>
+  </div>
+</DoDont>
+
+<DoDont doText="Tres puntos cortos y legibles a distancia." dontText="Un párrafo completo en la slide, a 12 pt.">
+  <div slot="do" style="width:100%;max-width:280px;aspect-ratio:16/9;background:#F1F5F9;border-radius:6px;padding:14px 16px;box-shadow:0 2px 8px rgb(11 15 25 / 0.1);font-family:Arial,sans-serif">
+    <p style="margin:0 0 8px;font:800 12px/1.2 Montserrat,Arial,sans-serif;color:#C2410C">El sitio móvil pierde la mitad de las visitas</p>
+    <div style="background:#fff;border-radius:4px;padding:8px 10px;font-size:9.5px;line-height:1.5;color:#1E293B">● Carga en 6 segundos<br />● 50% abandona antes de ver un caso<br />● Formulario falla en iPhone</div>
+  </div>
+  <div slot="dont" style="width:100%;max-width:280px;aspect-ratio:16/9;background:#F1F5F9;border-radius:6px;padding:14px 16px;box-shadow:0 2px 8px rgb(11 15 25 / 0.1);font-family:Arial,sans-serif">
+    <p style="margin:0 0 6px;font:800 12px/1.2 Montserrat,Arial,sans-serif;color:#C2410C">Situación actual</p>
+    <p style="margin:0;font-size:5.5px;line-height:1.35;color:#1E293B">Durante el período analizado se observó que una proporción significativa de las visitas al sitio web corporativo proviene de dispositivos móviles, los cuales presentan tiempos de carga superiores a lo recomendado por las buenas prácticas de la industria, lo que se traduce en una tasa de abandono considerable antes de que el usuario logre visualizar los casos de éxito publicados, situación que se ve agravada por problemas de compatibilidad del formulario de contacto en dispositivos iOS.</p>
+  </div>
+</DoDont>
+
+## Primera persona
+
+Quién habla cambia según el deck:
+
+| Deck | Persona | Ejemplo |
+| --- | --- | --- |
+| **Interno** (al equipo Konundrm) | Primera persona **singular**: quien presenta es quien evaluó y recomienda. | "Evalué tres plataformas y recomiendo la segunda." |
+| **Para clientes** | Primera persona **plural**: habla la empresa. | "Te proponemos partir por el catálogo." |
+
+## Antes de presentar
+
+<Tabs>
+  <TabItem label="Google Slides">
+    - Archivo → Configuración de página → **Panorámica 16:9**.
+    - Agrega Montserrat e Inter desde **Fuente → Más fuentes**.
+    - Escribe en las **notas del orador** todo lo que no cabe en la slide.
+    - Para enviar: Archivo → Descargar → **PDF**, con el nombre `AAAA-MM-DD_Cliente_Presentacion_vN.pdf`.
+  </TabItem>
+  <TabItem label="PowerPoint">
+    - Diseño → Tamaño de diapositiva → **Panorámica (16:9)**.
+    - Si el computador donde vas a presentar no tiene Montserrat e Inter, **exporta a PDF** y presenta desde el PDF, o incrusta las fuentes (Archivo → Opciones → Guardar → Incrustar fuentes).
+    - Revisa el deck en modo presentación en la pantalla real: el contraste en un proyector es menor que en tu monitor.
+  </TabItem>
+</Tabs>
+
+<Aside type="tip">
+Haz la prueba del pasillo: muestra cada slide 5 segundos a alguien que no conoce el tema. Si no puede decir cuál es la idea, simplifica.
+</Aside>

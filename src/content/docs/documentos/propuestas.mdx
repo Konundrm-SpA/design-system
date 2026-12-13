@@ -1,0 +1,231 @@
+---
+title: Propuestas comerciales
+description: Estructura, portada, tabla de inversión, cronograma y consejos de redacción para las propuestas comerciales de Konundrm.
+sidebar:
+  order: 2
+  label: Propuestas
+---
+
+import Demo from '../../../components/Demo.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Una propuesta tiene un solo objetivo: que el cliente entienda **qué problema le vamos a resolver, cómo, en cuánto tiempo y cuánto cuesta**, y que pueda decir que sí sin tener que llamarnos para preguntar algo. Todo lo demás es secundario.
+
+Aplica además las reglas de [Principios de documentos](/documentos/principios/): tamaño Carta, márgenes de 2,5 cm, Montserrat + Inter y exportación a PDF.
+
+## Estructura
+
+| N° | Sección | Qué responde | Extensión |
+| --- | --- | --- | --- |
+| — | **Portada** | Qué es, para quién, fecha y versión. | 1 página |
+| 1 | **Resumen ejecutivo** | El problema, la solución, el plazo y el valor total, en una página. Es lo único que leerá el gerente: escríbelo al final. | ½–1 página |
+| 2 | **Entendimiento del problema** | Qué nos contaron, con sus palabras y sus cifras. Demuestra que escuchamos. | ½–1 página |
+| 3 | **Solución propuesta** | Qué vamos a construir y cómo resuelve cada punto del problema. Un diagrama simple vale más que tres párrafos. | 1–2 páginas |
+| 4 | **Alcance y entregables** | Lista concreta de lo que se entrega: funcionalidades, documentos, capacitaciones. | 1 página |
+| 5 | **Fuera de alcance** | Lo que **no** incluye la propuesta. Evita la mitad de las discusiones futuras. | ½ página |
+| 6 | **Plan de trabajo** | Cronograma por sprints de dos semanas, con hitos y demos. | ½–1 página |
+| 7 | **Equipo** | Quiénes trabajan en el proyecto, con su rol y una línea de experiencia. | ½ página |
+| 8 | **Inversión** | Valor por etapa en UF o CLP, IVA, forma de pago y opcionales. | ½–1 página |
+| 9 | **Supuestos** | Lo que damos por hecho: accesos, contrapartes, tiempos de respuesta del cliente. | ½ página |
+| 10 | **Próximos pasos** | Qué tiene que pasar para partir, con fechas. | ¼ página |
+| 11 | **Validez de la oferta** | 30 días corridos desde la fecha de emisión. | 1 línea |
+
+<Aside type="tip">
+Una buena propuesta de software a medida tiene entre **8 y 15 páginas**. Si pasa de 20, mueve el detalle técnico a anexos.
+</Aside>
+
+## Portada
+
+La versión oscura es la predeterminada para el PDF que se envía por correo. Si el cliente la va a imprimir en una impresora de oficina, usa la versión clara.
+
+<Demo plain showCode={false} caption="Portada oscura (predeterminada) y portada clara (para imprimir)." code={`
+<div class="mk-cov">
+  <div class="mk-cov__page mk-cov__page--dark">
+    <img class="mk-cov__logo" src="/brand/logos/svg/konundrm-logo-color-negativo.svg" alt="Konundrm Solvers" />
+    <img class="mk-cov__gear" src="/brand/logos/svg/konundrm-isotipo-negativo.svg" alt="" />
+    <div class="mk-cov__main">
+      <p class="mk-cov__over">Propuesta comercial</p>
+      <p class="mk-cov__h">Vitrina B2B para Cliente Ejemplo</p>
+      <p class="mk-cov__sub">Catálogo en línea, cotización y pedidos integrados con el ERP</p>
+    </div>
+    <div class="mk-cov__meta">
+      <span><b>Preparada para</b>Nombre Apellido · Gerente comercial<br />Cliente Ejemplo SpA</span>
+      <span><b>Fecha</b>13 de diciembre de 2026 · Versión 1</span>
+      <span class="mk-cov__conf">Confidencial</span>
+    </div>
+  </div>
+  <div class="mk-cov__page mk-cov__page--light">
+    <span class="mk-cov__band"></span>
+    <img class="mk-cov__logo" src="/brand/logos/svg/konundrm-logo-color.svg" alt="Konundrm Solvers" />
+    <div class="mk-cov__main">
+      <p class="mk-cov__over">Propuesta comercial</p>
+      <p class="mk-cov__h">Vitrina B2B para Cliente Ejemplo</p>
+      <p class="mk-cov__sub">Catálogo en línea, cotización y pedidos integrados con el ERP</p>
+    </div>
+    <div class="mk-cov__meta">
+      <span><b>Preparada para</b>Nombre Apellido · Gerente comercial<br />Cliente Ejemplo SpA</span>
+      <span><b>Fecha</b>13 de diciembre de 2026 · Versión 1</span>
+      <span class="mk-cov__conf">Confidencial</span>
+    </div>
+  </div>
+</div>
+<style>
+  .mk-cov { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; width: 100%; }
+  .mk-cov__page { position: relative; width: min(300px, 100%); aspect-ratio: 21.59 / 27.94; overflow: hidden; container-type: inline-size; font-family: 'Inter Variable', 'Inter', Arial, sans-serif; box-shadow: 0 1px 2px rgb(11 15 25 / 0.08), 0 12px 32px rgb(11 15 25 / 0.16); }
+  .mk-cov__page--dark { background: #0B0F19; color: #fff; }
+  .mk-cov__page--light { background: #fff; color: #0B0F19; }
+  .mk-cov__band { position: absolute; left: 0; right: 0; top: 0; height: 2.6cqw; background: #F6AA3A; }
+  .mk-cov__logo { position: absolute; left: 11.6cqw; top: 13cqw; width: 34cqw; }
+  .mk-cov__gear { position: absolute; right: -24cqw; bottom: -24cqw; width: 64cqw; }
+  .mk-cov__main { position: absolute; left: 11.6cqw; right: 14cqw; top: 38cqw; }
+  .mk-cov__over { margin: 0 0 3cqw; font-size: 2.7cqw; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #F6AA3A; }
+  .mk-cov__page--light .mk-cov__over { color: #C2410C; }
+  .mk-cov__h { margin: 0; font: 800 7.8cqw/1.08 'Montserrat', Arial, sans-serif; letter-spacing: -0.02em; }
+  .mk-cov__sub { margin: 4cqw 0 0; font-size: 3.4cqw; line-height: 1.4; color: #CBD5E1; }
+  .mk-cov__page--light .mk-cov__sub { color: #475569; }
+  .mk-cov__meta { position: absolute; left: 11.6cqw; right: 40cqw; bottom: 10cqw; display: grid; gap: 2.4cqw; padding-top: 3.4cqw; border-top: 0.4cqw solid rgb(255 255 255 / 0.18); font-size: 2.4cqw; line-height: 1.45; color: #CBD5E1; }
+  .mk-cov__page--light .mk-cov__meta { border-top-color: #E2E8F0; color: #334155; }
+  .mk-cov__meta b { display: block; font-size: 2.1cqw; letter-spacing: 0.1em; text-transform: uppercase; color: #94A3B8; }
+  .mk-cov__page--light .mk-cov__meta b { color: #64748B; }
+  .mk-cov__conf { justify-self: start; padding: 0.6cqw 2cqw; border: 0.3cqw solid currentColor; border-radius: 1cqw; font-size: 2cqw; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #FDD99A; }
+  .mk-cov__page--light .mk-cov__conf { color: #A05412; }
+</style>
+`} />
+
+- **Título:** el nombre del proyecto en lenguaje del cliente ("Vitrina B2B para…"), no "Propuesta técnico-económica".
+- **Logo:** color negativo sobre tinta o color sobre blanco, arriba a la izquierda. El logo del cliente no va en la portada salvo que lo pidan; si va, sigue las reglas de [co-branding](/marca/logo/#co-branding-con-clientes).
+- **Datos mínimos:** para quién (persona y empresa), fecha en texto, versión y etiqueta de confidencialidad.
+
+## Plan de trabajo
+
+Un cronograma por sprints de dos semanas, con una demo al final de cada uno. Así el cliente ve que va a tener avances concretos cada 14 días.
+
+<Demo plain flush showCode={false} code={`
+<div class="mk-tl">
+  <p class="mk-tl__h2">6. Plan de trabajo</p>
+  <p class="mk-tl__p">El proyecto dura <b>10 semanas</b>, organizado en 5 sprints de dos semanas. Cada sprint termina con una demo donde validas lo construido.</p>
+  <div class="mk-tl__grid" role="img" aria-label="Cronograma de 10 semanas en 5 sprints">
+    <span class="mk-tl__corner">Sprint</span>
+    <span class="mk-tl__wk">S1</span><span class="mk-tl__wk">S2</span><span class="mk-tl__wk">S3</span><span class="mk-tl__wk">S4</span><span class="mk-tl__wk">S5</span><span class="mk-tl__wk">S6</span><span class="mk-tl__wk">S7</span><span class="mk-tl__wk">S8</span><span class="mk-tl__wk">S9</span><span class="mk-tl__wk">S10</span>
+    <span class="mk-tl__lbl"><b>0</b> Descubrimiento y diseño</span><span class="mk-tl__bar mk-tl__bar--soft" style="grid-column: 2 / span 2"></span>
+    <span class="mk-tl__lbl"><b>1</b> Catálogo y búsqueda</span><span class="mk-tl__bar" style="grid-column: 4 / span 2"></span>
+    <span class="mk-tl__lbl"><b>2</b> Carro y cotización</span><span class="mk-tl__bar" style="grid-column: 6 / span 2"></span>
+    <span class="mk-tl__lbl"><b>3</b> Panel de administración</span><span class="mk-tl__bar" style="grid-column: 8 / span 2"></span>
+    <span class="mk-tl__lbl"><b>4</b> Integración ERP y salida</span><span class="mk-tl__bar" style="grid-column: 10 / span 2"><i class="mk-tl__go">Producción</i></span>
+  </div>
+  <p class="mk-tl__legend"><span class="mk-tl__key mk-tl__key--soft"></span>Diseño <span class="mk-tl__key"></span>Desarrollo <span class="mk-tl__dia"></span>Demo al cierre del sprint</p>
+</div>
+<style>
+  .mk-tl { width: 100%; background: #fff; padding: 28px 32px; font-family: 'Inter Variable', 'Inter', Arial, sans-serif; color: #1E293B; }
+  .mk-tl__h2 { margin: 0 0 8px; font: 700 21px/1.2 'Montserrat', Arial, sans-serif; color: #0B0F19; }
+  .mk-tl__p { margin: 0 0 18px; font-size: 14px; line-height: 1.45; max-width: 60ch; }
+  .mk-tl__grid { display: grid; grid-template-columns: minmax(190px, 2.4fr) repeat(10, minmax(0, 1fr)); row-gap: 8px; align-items: center; font-size: 12.5px; }
+  .mk-tl__corner, .mk-tl__wk { font-size: 11px; font-weight: 700; color: #64748B; padding-bottom: 6px; border-bottom: 1px solid #CBD5E1; }
+  .mk-tl__wk { text-align: center; }
+  .mk-tl__lbl { grid-column: 1; padding-right: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mk-tl__lbl b { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; background: #0B0F19; color: #fff; font-size: 10px; }
+  .mk-tl__bar { position: relative; height: 18px; margin: 0 2px; border-radius: 4px; background: #F6AA3A; }
+  .mk-tl__bar::after { content: ''; position: absolute; right: -6px; top: 50%; width: 10px; height: 10px; background: #0B0F19; transform: translateY(-50%) rotate(45deg); border: 2px solid #fff; }
+  .mk-tl__bar--soft { background: #FDD99A; }
+  .mk-tl__go { position: absolute; right: 10px; top: -20px; font-style: normal; font-size: 10.5px; font-weight: 700; color: #C2410C; white-space: nowrap; }
+  .mk-tl__legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 16px 0 0; font-size: 12px; color: #475569; }
+  .mk-tl__key { width: 14px; height: 10px; border-radius: 2px; background: #F6AA3A; margin-left: 10px; }
+  .mk-tl__key--soft { background: #FDD99A; margin-left: 0; }
+  .mk-tl__dia { width: 9px; height: 9px; background: #0B0F19; transform: rotate(45deg); margin-left: 12px; }
+</style>
+`} />
+
+- Nombra cada sprint por **lo que el cliente va a poder hacer** al final ("Carro y cotización"), no por la tarea técnica ("Backend de órdenes").
+- Marca los hitos que dependen del cliente: accesos, validaciones, contenidos. Si se atrasan, el plan se mueve.
+- Usa semanas relativas (S1, S2…) mientras no haya fecha de inicio firmada.
+
+## Inversión
+
+<Demo plain flush showCode={false} code={`
+<div class="mk-inv">
+  <p class="mk-inv__h2">8. Inversión</p>
+  <p class="mk-inv__p">Los valores están expresados en UF y son <b>netos</b>. Se facturan en pesos al valor de la UF del día de emisión de cada factura.</p>
+  <table class="mk-inv__tb">
+    <thead><tr><th>Etapa</th><th>Detalle</th><th class="r">Valor</th></tr></thead>
+    <tbody>
+      <tr><td>Descubrimiento y diseño</td><td>Sprint 0 · 2 semanas</td><td class="r">UF 60,0</td></tr>
+      <tr><td>Desarrollo de la vitrina B2B</td><td>Sprints 1 a 3 · 6 semanas</td><td class="r">UF 180,0</td></tr>
+      <tr><td>Integración con ERP y salida a producción</td><td>Sprint 4 · 2 semanas</td><td class="r">UF 90,0</td></tr>
+      <tr class="mk-inv__sub"><td colspan="2">Total neto</td><td class="r">UF 330,0</td></tr>
+      <tr class="mk-inv__sub"><td colspan="2">IVA (19%)</td><td class="r">UF 62,7</td></tr>
+      <tr class="mk-inv__tot"><td colspan="2">Total con IVA</td><td class="r">UF 392,7</td></tr>
+    </tbody>
+  </table>
+  <div class="mk-inv__cols">
+    <div>
+      <p class="mk-inv__h3">Forma de pago</p>
+      <ul class="mk-inv__pay">
+        <li><b>30%</b> al firmar la propuesta</li>
+        <li><b>40%</b> al cierre del sprint 2</li>
+        <li><b>30%</b> a la salida a producción</li>
+      </ul>
+      <p class="mk-inv__note">Facturas pagaderas a 30 días.</p>
+    </div>
+    <div>
+      <p class="mk-inv__h3">Opcional</p>
+      <p class="mk-inv__opt">Soporte y mantención mensual<br /><b>UF 12 + IVA</b> por mes, desde la salida a producción.</p>
+    </div>
+  </div>
+  <p class="mk-inv__valid">Esta oferta es válida por 30 días, hasta el 12 de enero de 2027.</p>
+</div>
+<style>
+  .mk-inv { width: 100%; background: #fff; padding: 28px 32px; font-family: 'Inter Variable', 'Inter', Arial, sans-serif; color: #1E293B; }
+  .mk-inv__h2 { margin: 0 0 8px; font: 700 21px/1.2 'Montserrat', Arial, sans-serif; color: #0B0F19; }
+  .mk-inv__h3 { margin: 0 0 8px; font: 700 15px/1.25 'Montserrat', Arial, sans-serif; color: #1E293B; }
+  .mk-inv__p { margin: 0 0 16px; font-size: 14px; line-height: 1.45; max-width: 62ch; }
+  .mk-inv__tb { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 20px; }
+  .mk-inv__tb th { text-align: left; padding: 8px 10px; background: #F1F5F9; border-bottom: 1px solid #CBD5E1; color: #0B0F19; font-weight: 700; }
+  .mk-inv__tb td { padding: 8px 10px; border-bottom: 1px solid #E2E8F0; }
+  .mk-inv__tb tr:not([class]) td:nth-child(2) { color: #64748B; }
+  .mk-inv__tb .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .mk-inv__sub td { color: #334155; }
+  .mk-inv__sub td:first-child { text-align: right; color: #475569 !important; }
+  .mk-inv__tot td { font-weight: 800; color: #0B0F19; border-bottom: 0; border-top: 2px solid #0B0F19; }
+  .mk-inv__tot td:first-child { text-align: right; }
+  .mk-inv__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .mk-inv__cols > div { padding: 14px 16px; border: 1px solid #E2E8F0; border-radius: 8px; }
+  .mk-inv__pay { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 13px; }
+  .mk-inv__pay b { display: inline-block; min-width: 36px; color: #0B0F19; }
+  .mk-inv__note, .mk-inv__opt { margin: 8px 0 0; font-size: 12.5px; line-height: 1.45; color: #475569; }
+  .mk-inv__opt { margin: 0; }
+  .mk-inv__opt b { color: #0B0F19; }
+  .mk-inv__valid { margin: 18px 0 0; padding: 10px 14px; background: #FFF8EB; border-left: 3px solid #E8901C; font-size: 13px; color: #1E293B; }
+</style>
+`} />
+
+| Regla | Detalle |
+| --- | --- |
+| **Moneda** | UF para proyectos de más de un mes (protege a ambas partes de la inflación). CLP para trabajos cortos o montos chicos. No mezcles monedas en una misma tabla. |
+| **IVA** | Siempre explícito: "UF 330 + IVA" o una fila de IVA (19%) y total. |
+| **Formato** | UF con un decimal (`UF 62,7`); pesos sin decimales (`$1.250.000`). Ver [formatos chilenos](/marca/voz-y-tono/#formatos-chilenos). |
+| **Desglose** | Por etapa o entregable, nunca por hora-persona. El cliente compra resultados. |
+| **Forma de pago** | Por hitos, ligados a entregables verificables. |
+| **Opcionales** | Separados del total, con su propio valor. |
+| **Validez** | 30 días corridos desde la emisión, con la fecha escrita. |
+
+## Consejos de redacción
+
+- **Habla del cliente, no de nosotros.** "Tus distribuidores podrán cotizar a cualquier hora" en vez de "Konundrm desarrollará un módulo de cotización".
+- **Usa sus palabras.** Si el cliente dice "vitrina", no lo cambies por "e-commerce B2B".
+- **Cifras antes que adjetivos.** "Hoy una cotización toma 2 días; con la vitrina, 10 minutos."
+- **Un supuesto por línea**, verificable: "Cliente Ejemplo entregará acceso al ERP antes del inicio del sprint 4".
+- **Fuera de alcance explícito:** "No incluye la carga inicial de fotos de productos" ahorra discusiones.
+- **Próximos pasos con fecha:** "Si te hace sentido, firmamos antes del 20 de diciembre y partimos el lunes 4 de enero".
+- **Tuteo por defecto**; usa usted solo si es una licitación o el cliente lo usa. Ver [Voz y tono](/marca/voz-y-tono/).
+
+## Antes de enviar
+
+<Steps>
+
+1. Alguien más del equipo la lee completa. Si tiene que preguntar algo, la propuesta no está clara.
+2. Revisa números: sumas, IVA, porcentajes de pago que sumen 100% y fechas coherentes con el cronograma.
+3. Busca y reemplaza el nombre de otros clientes (si partiste de una propuesta anterior).
+4. Exporta a PDF y nómbrala según la [convención](/documentos/principios/#nombres-de-archivo): `2026-12-13_ClienteEjemplo_Propuesta_v1.pdf`.
+5. Envíala con un correo corto que resuma el valor total, el plazo y el próximo paso. Ver [Correo y firma](/documentos/correo-y-firma/).
+
+</Steps>

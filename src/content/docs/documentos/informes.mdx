@@ -1,0 +1,199 @@
+---
+title: Informes
+description: Informes de avance e informes finales. Estructura, bloque de indicadores, colores de estado y ejemplos.
+sidebar:
+  order: 3
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Un informe responde, en este orden: **¿cómo vamos?, ¿qué hicimos?, ¿qué viene? y ¿qué necesitamos?** Quien lo lee debería saber el estado del proyecto en los primeros 30 segundos, sin pasar de la primera página.
+
+Aplica las reglas de [Principios de documentos](/documentos/principios/) para página, tipografía y exportación.
+
+## Tipos de informe
+
+| Tipo | Cuándo | Extensión | Audiencia |
+| --- | --- | --- | --- |
+| **Informe de avance** | Al cierre de cada sprint (cada dos semanas) o según el contrato. | 2–4 páginas | Contraparte del proyecto y su jefatura |
+| **Informe final** | Al cerrar el proyecto o una etapa contractual. | 6–12 páginas + anexos | Gerencia, contraparte, área de TI |
+| **Informe de incidente** | Después de una falla relevante en producción. | 1–2 páginas | Contraparte y TI |
+
+## Estructura del informe de avance
+
+1. **Encabezado:** proyecto, número de informe, período cubierto y fecha de emisión.
+2. **Resumen de estado:** el estado general (en plazo, en riesgo o atrasado) y tres líneas que lo expliquen.
+3. **Indicadores clave:** avance, sprint, presupuesto consumido y riesgos abiertos.
+4. **Avance por entregable:** tabla con estado y porcentaje.
+5. **Hecho en el período:** lo que el cliente ya puede ver o usar. Con link a la demo o al ambiente de pruebas.
+6. **Próximo período:** qué viene en el siguiente sprint.
+7. **Riesgos y bloqueos:** cada uno con impacto, responsable y fecha.
+8. **Decisiones o acciones del cliente:** lo que necesitamos de su lado, con fecha límite.
+
+## Estructura del informe final
+
+1. **Resumen ejecutivo:** objetivo, qué se entregó, resultado principal en cifras.
+2. **Objetivos vs. resultados:** cada objetivo de la propuesta y cómo se cumplió.
+3. **Alcance entregado:** comprometido vs. entregado, incluidos los cambios acordados en el camino.
+4. **Métricas:** rendimiento, adopción, tiempos de proceso antes y después.
+5. **Documentación y accesos entregados:** repositorios, manuales, credenciales (estas últimas, por un canal seguro, nunca en el PDF).
+6. **Lecciones aprendidas:** qué funcionó, qué haríamos distinto.
+7. **Recomendaciones y próximos pasos:** mejoras sugeridas, mantención, siguientes etapas.
+8. **Anexos:** actas de aceptación, detalle de historias de usuario, pruebas.
+
+## Bloque de indicadores
+
+La primera página del informe de avance abre con este bloque. Resume el proyecto en una mirada.
+
+<Demo plain flush showCode={false} code={`
+<div class="mk-kpi">
+  <div class="mk-kpi__status mk-kpi__status--ok">
+    <span class="mk-kpi__pill"><i></i>En plazo</span>
+    <p>Cerramos el sprint 3 con el catálogo y el carro de cotización listos en pruebas. La integración con el ERP parte el lunes 4 de enero; necesitamos las credenciales antes del 20-12-2026.</p>
+  </div>
+  <div class="mk-kpi__grid">
+    <div class="mk-kpi__item">
+      <span class="mk-kpi__lbl">Avance general</span>
+      <span class="mk-kpi__val">68%</span>
+      <span class="mk-kpi__bar"><i style="width:68%"></i></span>
+      <span class="mk-kpi__hint">Planificado: 65%</span>
+    </div>
+    <div class="mk-kpi__item">
+      <span class="mk-kpi__lbl">Sprint</span>
+      <span class="mk-kpi__val">3 <small>de 5</small></span>
+      <span class="mk-kpi__dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+      <span class="mk-kpi__hint">Cierre: 18-12-2026</span>
+    </div>
+    <div class="mk-kpi__item">
+      <span class="mk-kpi__lbl">Presupuesto usado</span>
+      <span class="mk-kpi__val">60%</span>
+      <span class="mk-kpi__bar"><i style="width:60%"></i></span>
+      <span class="mk-kpi__hint">UF 198 de UF 330</span>
+    </div>
+    <div class="mk-kpi__item">
+      <span class="mk-kpi__lbl">Riesgos abiertos</span>
+      <span class="mk-kpi__val">2</span>
+      <span class="mk-kpi__tags"><b class="warn">1 medio</b><b>1 bajo</b></span>
+      <span class="mk-kpi__hint">Ver sección 7</span>
+    </div>
+  </div>
+</div>
+<style>
+  .mk-kpi { width: 100%; background: #fff; padding: 28px 32px; font-family: 'Inter Variable', 'Inter', Arial, sans-serif; color: #1E293B; display: grid; gap: 16px; }
+  .mk-kpi__status { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; padding: 14px 16px; border-radius: 8px; background: #F0FDF4; border: 1px solid #BBF7D0; }
+  .mk-kpi__status p { margin: 0; font-size: 13.5px; line-height: 1.45; }
+  .mk-kpi__pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #15803D; color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .mk-kpi__pill i { width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+  .mk-kpi__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+  .mk-kpi__item { display: grid; gap: 6px; align-content: start; padding: 14px; border: 1px solid #E2E8F0; border-top: 3px solid #F6AA3A; border-radius: 8px; }
+  .mk-kpi__lbl { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #64748B; }
+  .mk-kpi__val { font: 800 26px/1.1 'Montserrat', Arial, sans-serif; color: #0B0F19; font-variant-numeric: tabular-nums; }
+  .mk-kpi__val small { font: 600 13px/1 'Inter Variable', 'Inter', Arial, sans-serif; color: #64748B; }
+  .mk-kpi__bar { height: 6px; border-radius: 3px; background: #F1F5F9; overflow: hidden; }
+  .mk-kpi__bar i { display: block; height: 100%; background: #F6AA3A; border-radius: 3px; }
+  .mk-kpi__dots { display: flex; gap: 4px; } .mk-kpi__dots i { flex: 1; height: 6px; border-radius: 3px; background: #F1F5F9; } .mk-kpi__dots i.on { background: #0B0F19; }
+  .mk-kpi__tags { display: flex; gap: 4px; } .mk-kpi__tags b { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: #F1F5F9; color: #475569; } .mk-kpi__tags b.warn { background: #FEFCE8; color: #A16207; }
+  .mk-kpi__hint { font-size: 11.5px; color: #64748B; }
+</style>
+`} />
+
+- **Cuatro indicadores como máximo.** Si necesitas más, van en el cuerpo del informe.
+- Muestra siempre **contra qué se compara**: "68% (planificado: 65%)", "UF 198 de UF 330".
+- Las barras van en ámbar; el texto, en tinta. El color de estado se reserva para el estado general.
+
+## Colores de estado
+
+Usamos los colores semánticos del sistema. **El color nunca va solo**: siempre acompaña a una palabra, porque el informe se imprime en blanco y negro y no todas las personas distinguen bien el rojo del verde.
+
+<Demo code={`
+<div class="kn-btn-group">
+  <span class="kn-badge kn-badge--success"><span class="kn-badge__dot"></span>En plazo</span>
+  <span class="kn-badge kn-badge--warning"><span class="kn-badge__dot"></span>En riesgo</span>
+  <span class="kn-badge kn-badge--danger"><span class="kn-badge__dot"></span>Atrasado</span>
+  <span class="kn-badge kn-badge--info"><span class="kn-badge__dot"></span>En curso</span>
+  <span class="kn-badge"><span class="kn-badge__dot"></span>No iniciado</span>
+  <span class="kn-badge kn-badge--solid">Terminado</span>
+</div>
+`} />
+
+| Estado | Texto / ícono | Fondo | Criterio |
+| --- | --- | --- | --- |
+| **En plazo** | `green-700` `#15803D` | `green-50` `#F0FDF4` | Se cumplirá la fecha comprometida sin acciones extra. |
+| **En riesgo** | `yellow-700` `#A16207` | `yellow-50` `#FEFCE8` | Hay un problema que, si no se resuelve en los próximos días, mueve la fecha. Indica qué se necesita y de quién. |
+| **Atrasado** | `red-600` `#DC2626` | `red-50` `#FEF2F2` | La fecha comprometida ya no se cumple. Indica la nueva fecha y el plan para recuperarla. |
+| **En curso** | `blue-700` `#1D4ED8` | `blue-50` `#EFF6FF` | Para entregables individuales, no para el estado general. |
+| **No iniciado** | `neutral-600` `#475569` | `neutral-100` `#F1F5F9` | Aún no parte, según lo planificado. |
+
+<Aside type="caution" title="Honestidad ante todo">
+Un proyecto no pasa de "en plazo" a "atrasado" de un informe a otro. Si algo puede atrasarse, márcalo **en riesgo** apenas lo sepas. Es la forma más concreta de ser [honestos](/marca/voz-y-tono/#personalidad).
+</Aside>
+
+## Avance por entregable
+
+<Demo plain flush showCode={false} code={`
+<div class="mk-dl">
+  <p class="mk-dl__h2">4. Avance por entregable</p>
+  <table class="mk-dl__tb">
+    <thead><tr><th>Entregable</th><th>Sprint</th><th>Estado</th><th class="r">Avance</th></tr></thead>
+    <tbody>
+      <tr><td>Diseño UX/UI aprobado</td><td>0</td><td><span class="kn-badge kn-badge--solid">Terminado</span></td><td class="r">100%</td></tr>
+      <tr><td>Catálogo con filtros y búsqueda</td><td>1</td><td><span class="kn-badge kn-badge--solid">Terminado</span></td><td class="r">100%</td></tr>
+      <tr><td>Carro y cotización en PDF</td><td>2–3</td><td><span class="kn-badge kn-badge--success"><span class="kn-badge__dot"></span>En plazo</span></td><td class="r">85%</td></tr>
+      <tr><td>Panel de administración</td><td>3</td><td><span class="kn-badge kn-badge--warning"><span class="kn-badge__dot"></span>En riesgo</span></td><td class="r">40%</td></tr>
+      <tr><td>Integración con ERP</td><td>4</td><td><span class="kn-badge"><span class="kn-badge__dot"></span>No iniciado</span></td><td class="r">0%</td></tr>
+    </tbody>
+  </table>
+  <div class="mk-dl__risk"><b>Riesgo · Panel de administración</b> Falta definir los perfiles de usuario con el área comercial. Si no se define antes del 16-12-2026, el entregable pasa al sprint 4. <span>Responsable: contraparte Cliente Ejemplo.</span></div>
+</div>
+<style>
+  .mk-dl { width: 100%; background: #fff; padding: 28px 32px; font-family: 'Inter Variable', 'Inter', Arial, sans-serif; color: #1E293B; }
+  .mk-dl__h2 { margin: 0 0 12px; font: 700 21px/1.2 'Montserrat', Arial, sans-serif; color: #0B0F19; }
+  .mk-dl__tb { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .mk-dl__tb th { text-align: left; padding: 8px 10px; background: #F1F5F9; border-bottom: 1px solid #CBD5E1; color: #0B0F19; font-weight: 700; }
+  .mk-dl__tb td { padding: 8px 10px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+  .mk-dl__tb .r { text-align: right; font-variant-numeric: tabular-nums; }
+  .mk-dl__risk { margin-top: 16px; padding: 12px 14px; background: #FEFCE8; border-left: 3px solid #A16207; font-size: 13px; line-height: 1.45; }
+  .mk-dl__risk b { display: block; margin-bottom: 2px; color: #854D0E; }
+  .mk-dl__risk span { display: block; margin-top: 4px; color: #475569; font-size: 12px; }
+</style>
+`} />
+
+## Gráficos
+
+<DoDont doText="Un mensaje por gráfico, escrito como título. Barras en ámbar, la referencia en gris." dontText="Gráficos 3D, colores al azar y títulos que solo describen el eje.">
+  <div slot="do" style="width:100%;max-width:280px;font-family:Arial,sans-serif">
+    <p style="margin:0 0 10px;font:700 13px/1.3 Montserrat,Arial,sans-serif;color:#0B0F19">Las cotizaciones en línea triplicaron en noviembre</p>
+    <div style="display:flex;align-items:flex-end;gap:10px;height:90px;border-bottom:1px solid #CBD5E1">
+      <div style="flex:1;height:28%;background:#CBD5E1;border-radius:3px 3px 0 0"></div>
+      <div style="flex:1;height:35%;background:#CBD5E1;border-radius:3px 3px 0 0"></div>
+      <div style="flex:1;height:52%;background:#F6AA3A;border-radius:3px 3px 0 0"></div>
+      <div style="flex:1;height:96%;background:#F6AA3A;border-radius:3px 3px 0 0"></div>
+    </div>
+    <div style="display:flex;gap:10px;font-size:10.5px;color:#64748B;margin-top:4px"><span style="flex:1;text-align:center">Ago</span><span style="flex:1;text-align:center">Sep</span><span style="flex:1;text-align:center">Oct</span><span style="flex:1;text-align:center">Nov</span></div>
+  </div>
+  <div slot="dont" style="width:100%;max-width:280px;font-family:Arial,sans-serif">
+    <p style="margin:0 0 10px;font:700 13px/1.3 Arial,sans-serif;color:#0B0F19">COTIZACIONES POR MES</p>
+    <div style="display:flex;align-items:flex-end;gap:10px;height:90px;border-bottom:1px solid #CBD5E1">
+      <div style="flex:1;height:28%;background:linear-gradient(90deg,#2563EB,#93C5FD);box-shadow:5px -5px 0 #1E40AF"></div>
+      <div style="flex:1;height:35%;background:linear-gradient(90deg,#DC2626,#FCA5A5);box-shadow:5px -5px 0 #991B1B"></div>
+      <div style="flex:1;height:52%;background:linear-gradient(90deg,#16A34A,#86EFAC);box-shadow:5px -5px 0 #166534"></div>
+      <div style="flex:1;height:96%;background:linear-gradient(90deg,#A855F7,#D8B4FE);box-shadow:5px -5px 0 #6B21A8"></div>
+    </div>
+    <div style="display:flex;gap:10px;font-size:10.5px;color:#64748B;margin-top:4px"><span style="flex:1;text-align:center">Ago</span><span style="flex:1;text-align:center">Sep</span><span style="flex:1;text-align:center">Oct</span><span style="flex:1;text-align:center">Nov</span></div>
+  </div>
+</DoDont>
+
+- El **título del gráfico dice la conclusión**, no solo qué se mide.
+- Ámbar para el dato principal, `neutral-300` para comparaciones o períodos anteriores. Para más series, ver [Color en gráficos](/fundamentos/color/#color-en-gráficos).
+- Números con formato chileno y la fuente de los datos en una nota al pie del gráfico.
+
+## Consejos de redacción
+
+- **Empieza por el estado**, no por el contexto. "Vamos en plazo" en la primera línea.
+- **Malas noticias, temprano y con plan.** "El panel de administración está en riesgo porque…; proponemos…".
+- **Lo hecho, en lenguaje del cliente:** "Tus vendedores ya pueden generar cotizaciones en PDF", no "Se implementó el endpoint de cotizaciones".
+- **Cada riesgo con dueño y fecha.** Un riesgo sin responsable es una queja.
+- **Mismo formato en todos los informes** del proyecto, para que se puedan comparar uno con otro.
+- Nombre de archivo: `2027-01-10_ClienteEjemplo_InformeAvance_v1.pdf`. Ver [Nombres de archivo](/documentos/principios/#nombres-de-archivo).
