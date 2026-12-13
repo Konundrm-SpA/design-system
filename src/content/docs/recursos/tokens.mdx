@@ -1,0 +1,123 @@
+---
+title: Tokens
+description: Cómo usar los tokens de diseño en CSS, SCSS, JavaScript y Tailwind.
+sidebar:
+  order: 1
+---
+
+import Download from '../../../components/Download.astro';
+import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+
+Los **tokens** son las decisiones de diseño (colores, tipografía, espaciado, radios, sombras y tiempos) guardadas como variables con nombre. Son la única fuente de verdad: si mañana cambia el naranjo de acción, se cambia en un solo lugar y se actualiza todo.
+
+<div class="kn-downloads not-content">
+  <Download href="/downloads/konundrm-tokens.css" title="konundrm-tokens.css" detail="Variables CSS (--kn-*)" />
+  <Download href="/downloads/konundrm-ui.css" title="konundrm-ui.css" detail="Componentes (clases kn-*)" />
+  <Download href="/downloads/konundrm-tokens.scss" title="konundrm-tokens.scss" detail="Variables SCSS ($kn-*)" />
+  <Download href="/downloads/konundrm-tokens.json" title="konundrm-tokens.json" detail="Para JS, Figma Tokens, Style Dictionary" />
+  <Download href="/downloads/konundrm-tailwind.css" title="konundrm-tailwind.css" detail="Tema para Tailwind CSS v4" ext="TW" />
+</div>
+
+## Nomenclatura
+
+```
+--kn-{categoría}-{nombre}-{variante}
+
+--kn-amber-400            paleta: color crudo
+--kn-color-action         semántico: propósito (úsalo en componentes)
+--kn-text-h1-size         tipografía
+--kn-space-4              espaciado (4 × 4 px = 16 px)
+--kn-radius-md            radio
+--kn-shadow-lg            sombra
+--kn-duration-base        movimiento
+```
+
+<Aside type="tip">En los componentes, usa los **semánticos** (`--kn-color-*`). Así heredan automáticamente el modo oscuro. Usa los de paleta solo para ilustraciones o casos especiales.</Aside>
+
+## Uso
+
+<Tabs>
+<TabItem label="CSS">
+
+```html
+<link rel="stylesheet" href="/css/konundrm-tokens.css" />
+<link rel="stylesheet" href="/css/konundrm-ui.css" />
+```
+
+```css
+.hero {
+  background: var(--kn-neutral-950);
+  color: var(--kn-color-text-inverse);
+  padding: var(--kn-space-16) var(--kn-space-6);
+  font-family: var(--kn-font-display);
+}
+```
+
+</TabItem>
+<TabItem label="SCSS">
+
+```scss
+@use 'konundrm-tokens' as *;
+
+.hero {
+  background: $kn-neutral-950;
+  padding: $kn-space-16 $kn-space-6;
+
+  @media (min-width: $kn-breakpoint-md) {
+    padding-inline: $kn-space-12;
+  }
+}
+```
+
+</TabItem>
+<TabItem label="JavaScript">
+
+```js
+import tokens from './konundrm-tokens.json';
+
+tokens.color.amber['400'];        // '#F6AA3A'
+tokens.semantic.action.light;     // '#C2410C'
+tokens.space['4'];                // '1rem'
+
+// Por ejemplo, para colores de gráficos con Chart.js / Recharts
+const series = [tokens.color.neutral['950'], tokens.color.amber['400'], tokens.color.blue['600']];
+```
+
+</TabItem>
+<TabItem label="Tailwind CSS v4">
+
+```css
+/* app.css */
+@import 'tailwindcss';
+@import './konundrm-tailwind.css';
+```
+
+```html
+<button class="bg-kn-orange-700 hover:bg-kn-orange-800 text-white font-sans rounded-kn-md px-4 h-10">
+  Guardar
+</button>
+<h1 class="font-display text-kn-neutral-950">Konundrm</h1>
+```
+
+</TabItem>
+</Tabs>
+
+## Modo oscuro
+
+```html
+<body class="kn-root">                       <!-- claro -->
+<body class="kn-root" data-kn-theme="dark">  <!-- oscuro -->
+```
+
+Para seguir la preferencia del sistema operativo:
+
+```js
+const dark = window.matchMedia('(prefers-color-scheme: dark)');
+const apply = () => (document.body.dataset.knTheme = dark.matches ? 'dark' : 'light');
+dark.addEventListener('change', apply);
+apply();
+```
+
+## Origen de los tokens
+
+Los tokens se definen en un único archivo, `src/tokens/tokens.mjs`, del [repositorio del Design System](https://github.com/Konundrm-SpA/design-system). El script `npm run tokens` genera a partir de él todos los formatos de esta página, así que **nunca edites los archivos generados a mano**.

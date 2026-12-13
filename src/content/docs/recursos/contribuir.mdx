@@ -1,0 +1,77 @@
+---
+title: Cómo contribuir
+description: Cómo proponer cambios al Design System y cómo funciona el repositorio.
+sidebar:
+  order: 3
+---
+
+import { Steps, FileTree, Aside } from '@astrojs/starlight/components';
+
+El Design System es de todo el equipo. Si algo falta, está mal o no funciona en tu caso, **propónlo**.
+
+## Para cambios pequeños (textos, ejemplos)
+
+<Steps>
+
+1. Al final de cualquier página, haz clic en **"Editar página"**.
+2. GitHub abre el archivo `.mdx`. Edítalo directamente en el navegador.
+3. Crea un pull request con un título claro, por ejemplo `docs(color): add chart palette example`.
+4. Cuando lo aprueben y se haga merge, el sitio se publica solo en 1–2 minutos.
+
+</Steps>
+
+## Para cambios de diseño (tokens, componentes, logo)
+
+Abre primero un issue o conversa con el equipo: un cambio en un token o en una clase afecta a todos los proyectos que lo usan. Los cambios que rompen compatibilidad (renombrar o eliminar) suben la versión **mayor** y se anuncian en [Novedades](/empezar/novedades/).
+
+## Estructura del repositorio
+
+<FileTree>
+- public/
+  - brand/logos/ logos generados (svg/ y png/)
+  - downloads/ archivos descargables (tokens, css, zip)
+- scripts/
+  - build-logos.mjs genera el logo desde código
+  - build-tokens.mjs genera los tokens en todos los formatos
+- src/
+  - tokens/tokens.mjs **fuente de verdad de los tokens**
+  - styles/
+    - kn-ui.css librería de componentes
+    - site.css tema de este sitio
+  - components/ componentes de la documentación (Demo, DoDont, Palette…)
+  - content/docs/ páginas del sitio (.mdx)
+</FileTree>
+
+## Desarrollo local
+
+```bash
+git clone https://github.com/Konundrm-SpA/design-system.git
+cd design-system
+npm install
+npm run dev          # http://localhost:4321
+```
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor local con recarga automática. |
+| `npm run tokens` | Regenera los tokens y `konundrm-ui.css` en `public/downloads/`. |
+| `npm run logos` | Regenera todos los logos SVG/PNG, el favicon y el ZIP. |
+| `npm run build` | Ejecuta `tokens` y luego genera el sitio estático en `dist/`. |
+
+<Aside type="caution">El logo se genera desde código (`scripts/build-logos.mjs`): el engranaje es geometría paramétrica y las letras se convierten a trazos desde Open Sans ExtraBold. No edites los SVG a mano: cambia el script y regenera.</Aside>
+
+## Componentes de documentación
+
+Para escribir páginas nuevas, usa los componentes que ya existen:
+
+```mdx
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+
+<Demo code={`<button class="kn-btn kn-btn--primary">Guardar</button>`} />
+
+<DoDont doText="Lo correcto" dontText="Lo incorrecto">
+  <div slot="do">…</div>
+  <div slot="dont">…</div>
+</DoDont>
+```
