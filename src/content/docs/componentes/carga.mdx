@@ -1,0 +1,174 @@
+---
+title: Carga
+description: Spinners, botones en espera, skeletons y barras de progreso. Cuándo usar cada uno según el tiempo de espera.
+sidebar:
+  order: 10
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Los indicadores de carga le dicen al usuario que el sistema está trabajando y que no tiene que volver a hacer clic. El indicador correcto depende de **cuánto dura la espera** y de **si ya sabes qué forma tendrá el contenido**.
+
+## ¿Cuál uso?
+
+| Espera | Indicador | Ejemplo |
+| --- | --- | --- |
+| Menos de 1 segundo | **Nada.** Un indicador que parpadea distrae más de lo que ayuda. | Cambiar de pestaña, filtrar una tabla ya cargada. |
+| 1 a 3 segundos | **Spinner** o botón en espera. | Guardar un formulario, enviar una cotización. |
+| Cargando contenido de una vista | **Skeleton** con la forma del contenido. | Abrir el detalle de un proyecto, cargar una lista. |
+| Más de 3 segundos | **Barra de progreso** determinada, con porcentaje o pasos. | Subir archivos, generar un informe, importar datos. |
+
+<Aside type="tip">
+Si una carga puede durar menos o más de 1 segundo, espera unos 300 ms antes de mostrar el spinner. Así no aparece y desaparece de golpe en las cargas rápidas.
+</Aside>
+
+## Spinner
+
+<Demo code={`
+<div class="kn-spinner kn-spinner--sm" role="status"><span class="kn-visually-hidden">Cargando…</span></div>
+<div class="kn-spinner" role="status"><span class="kn-visually-hidden">Cargando…</span></div>
+<div class="kn-spinner kn-spinner--lg" role="status"><span class="kn-visually-hidden">Cargando…</span></div>
+`} />
+
+| Tamaño | Clase | Cuándo usarlo |
+| --- | --- | --- |
+| **Pequeño** · 16 px | `kn-spinner--sm` | Dentro de un campo o junto a un texto. |
+| **Mediano** · 24 px | `kn-spinner` | Dentro de una tarjeta o un panel. |
+| **Grande** · 40 px | `kn-spinner--lg` | Al centro de una sección completa. |
+
+Acompaña el spinner con texto cuando la espera pasa de 2 segundos:
+
+<Demo code={`
+<div class="kn-cluster" role="status">
+  <div class="kn-spinner kn-spinner--sm" aria-hidden="true"></div>
+  <span class="kn-small">Buscando cotizaciones de Constructora Pehuén…</span>
+</div>
+`} />
+
+## Botón en espera
+
+Cuando la acción la inicia un botón, el indicador va **en el mismo botón**: agrega `aria-busy="true"` y cambia el texto a gerundio. El botón conserva su ancho y muestra un spinner.
+
+<Demo code={`
+<div class="kn-btn-group">
+  <button class="kn-btn kn-btn--primary">Enviar cotización</button>
+  <button class="kn-btn kn-btn--primary" aria-busy="true">Enviando…</button>
+  <button class="kn-btn kn-btn--secondary" aria-busy="true">Exportando…</button>
+</div>
+`} />
+
+Mientras esté en espera, ignora los clics nuevos en tu código para evitar envíos duplicados. No uses `disabled`, porque el botón pierde el foco y el lector de pantalla deja de anunciarlo.
+
+## Skeleton
+
+El skeleton dibuja la forma del contenido que viene. La página se siente más rápida y el contenido no salta al aparecer. Arma cada bloque con `kn-skeleton` y dale el tamaño del elemento real.
+
+<Demo code={`
+<div class="kn-card" style="width:300px" aria-busy="true" aria-label="Cargando proyecto">
+  <span class="kn-skeleton" style="aspect-ratio:16/9;border-radius:0"></span>
+  <div class="kn-card__body">
+    <span class="kn-skeleton" style="height:12px;width:35%"></span>
+    <span class="kn-skeleton" style="height:20px;width:75%"></span>
+    <span class="kn-skeleton" style="height:12px"></span>
+    <span class="kn-skeleton" style="height:12px;width:85%"></span>
+  </div>
+  <div class="kn-card__footer">
+    <span class="kn-skeleton" style="height:32px;width:96px"></span>
+  </div>
+</div>
+<div class="kn-card" style="width:300px">
+  <div class="kn-card__media" style="color:var(--kn-amber-700)">
+    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+  </div>
+  <div class="kn-card__body">
+    <span class="kn-overline">Aplicación web</span>
+    <h3 class="kn-card__title">Tablero de ventas</h3>
+    <p class="kn-card__text">Indicadores diarios de venta por sucursal para Agrícola Los Boldos.</p>
+  </div>
+  <div class="kn-card__footer">
+    <button class="kn-btn kn-btn--secondary kn-btn--sm">Ver detalle</button>
+  </div>
+</div>
+`} caption="Izquierda: skeleton mientras carga. Derecha: la tarjeta real. Las formas coinciden." />
+
+Para listas, repite la misma fila de skeleton 3 a 5 veces:
+
+<Demo center={false} code={`
+<div class="kn-stack" style="max-width:420px" aria-busy="true" aria-label="Cargando comentarios">
+  <div class="kn-cluster" style="flex-wrap:nowrap">
+    <span class="kn-skeleton" style="width:40px;height:40px;border-radius:50%;flex:none"></span>
+    <div class="kn-stack" style="gap:var(--kn-space-2);flex:1">
+      <span class="kn-skeleton" style="height:12px;width:40%"></span>
+      <span class="kn-skeleton" style="height:12px;width:90%"></span>
+    </div>
+  </div>
+  <div class="kn-cluster" style="flex-wrap:nowrap">
+    <span class="kn-skeleton" style="width:40px;height:40px;border-radius:50%;flex:none"></span>
+    <div class="kn-stack" style="gap:var(--kn-space-2);flex:1">
+      <span class="kn-skeleton" style="height:12px;width:30%"></span>
+      <span class="kn-skeleton" style="height:12px;width:75%"></span>
+    </div>
+  </div>
+</div>
+`} />
+
+## Barra de progreso
+
+Úsala cuando la espera es larga y **puedes medir el avance**. El ancho de `kn-progress__bar` se controla con `style="width: …"`.
+
+<Demo center={false} code={`
+<div class="kn-stack" style="max-width:420px">
+  <div class="kn-field">
+    <div class="kn-cluster" style="justify-content:space-between">
+      <span class="kn-label" id="pg-subida">Subiendo planos-etapa-2.pdf</span>
+      <span class="kn-help">62%</span>
+    </div>
+    <div class="kn-progress" role="progressbar" aria-labelledby="pg-subida" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100">
+      <div class="kn-progress__bar" style="width:62%"></div>
+    </div>
+    <div class="kn-help">Quedan unos 20 segundos.</div>
+  </div>
+  <div class="kn-field">
+    <div class="kn-cluster" style="justify-content:space-between">
+      <span class="kn-label" id="pg-proyecto">Avance del proyecto</span>
+      <span class="kn-help">3 de 5 etapas</span>
+    </div>
+    <div class="kn-progress kn-progress--brand" role="progressbar" aria-labelledby="pg-proyecto" aria-valuenow="3" aria-valuemin="0" aria-valuemax="5" aria-valuetext="3 de 5 etapas">
+      <div class="kn-progress__bar" style="width:60%"></div>
+    </div>
+  </div>
+</div>
+`} />
+
+- **Acción** (`kn-progress`): procesos que el usuario está esperando, como una subida o una exportación.
+- **Marca** (`kn-progress--brand`): avance de algo que no se espera en pantalla, como las etapas de un proyecto.
+- Si el proceso dura más de 10 segundos, permite que el usuario siga trabajando y avísale con un toast cuando termine.
+
+## Buenas prácticas
+
+<DoDont doText="Skeleton con la forma del contenido: la página no salta al cargar." dontText="Un spinner grande en medio de la vista mientras se carga una lista.">
+  <div slot="do" class="kn-stack" style="width:100%;gap:var(--kn-space-2)"><span class="kn-skeleton" style="height:16px;width:60%"></span><span class="kn-skeleton" style="height:12px"></span><span class="kn-skeleton" style="height:12px;width:80%"></span></div>
+  <div slot="dont" class="kn-spinner kn-spinner--lg"></div>
+</DoDont>
+
+<DoDont doText="El botón muestra que está trabajando y dice qué hace." dontText="El botón no cambia: el usuario vuelve a hacer clic y envía dos veces.">
+  <button slot="do" class="kn-btn kn-btn--primary" aria-busy="true">Enviando…</button>
+  <button slot="dont" class="kn-btn kn-btn--primary">Enviar cotización</button>
+</DoDont>
+
+## Contenido
+
+- Usa gerundio y di qué está pasando: "Enviando cotización…", "Generando informe…". Evita "Cargando…" si puedes ser más específico.
+- Termina con puntos suspensivos (…), un solo carácter.
+- En esperas largas, di cuánto falta en términos humanos: "Quedan unos 20 segundos", no "ETA 00:00:20".
+- Cuando termina, confirma el resultado: "Informe listo" con un link para descargarlo.
+
+## Accesibilidad
+
+- **Spinner:** `role="status"` y un texto con `kn-visually-hidden` ("Cargando…"). Si ya hay un texto visible al lado, pon el `role="status"` en el contenedor y `aria-hidden="true"` en el spinner.
+- **Botón:** `aria-busy="true"` mientras dura la acción. Cambia el texto para que el lector anuncie el nuevo estado.
+- **Skeleton:** pon `aria-busy="true"` y un `aria-label` en el contenedor; los bloques grises no tienen contenido que leer.
+- **Barra de progreso:** `role="progressbar"` con `aria-valuenow`, `aria-valuemin` y `aria-valuemax`, y un nombre con `aria-labelledby`. Usa `aria-valuetext` cuando el valor no es un porcentaje ("3 de 5 etapas").
+- Todas las animaciones se detienen con `prefers-reduced-motion`.

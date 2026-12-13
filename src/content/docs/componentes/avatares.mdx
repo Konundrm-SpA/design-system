@@ -1,0 +1,122 @@
+---
+title: Avatares
+description: Representación visual de personas con iniciales o foto. Tamaños, grupos y uso junto al nombre.
+sidebar:
+  order: 9
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Un avatar identifica a una persona de un vistazo: quién es responsable de una tarea, quién comentó o quién está en el equipo de un proyecto. Siempre representa a **una persona**; para empresas o clientes usa su logo, y para conceptos usa un ícono.
+
+## Iniciales
+
+Es la opción por defecto. Usa la primera letra del nombre y del primer apellido.
+
+<Demo code={`
+<div class="kn-cluster">
+  <span class="kn-avatar" role="img" aria-label="Francisca Soto">FS</span>
+  <span class="kn-avatar" role="img" aria-label="Tomás Herrera">TH</span>
+  <span class="kn-avatar" role="img" aria-label="Valentina Rojas">VR</span>
+  <span class="kn-avatar kn-avatar--neutral" role="img" aria-label="Usuario sin nombre">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+  </span>
+</div>
+`} />
+
+Si la persona no tiene nombre registrado (por ejemplo, una invitación pendiente), usa `kn-avatar--neutral` con un ícono genérico.
+
+## Con foto
+
+Pon un `<img>` dentro del avatar; se recorta en círculo automáticamente. Mantén las iniciales como respaldo si la imagen no carga.
+
+```html
+<span class="kn-avatar">
+  <img src="/equipo/isidora-calderon.jpg" alt="Francisca Soto">
+</span>
+```
+
+Usa fotos solo cuando todas las personas de la vista tienen una. Mezclar fotos con iniciales en una misma lista se ve desordenado.
+
+## Tamaños
+
+<Demo code={`
+<div class="kn-cluster" style="align-items:flex-end">
+  <span class="kn-avatar kn-avatar--sm" role="img" aria-label="Tomás Herrera">TH</span>
+  <span class="kn-avatar" role="img" aria-label="Tomás Herrera">TH</span>
+  <span class="kn-avatar kn-avatar--lg" role="img" aria-label="Tomás Herrera">TH</span>
+  <span class="kn-avatar kn-avatar--xl" role="img" aria-label="Tomás Herrera">TH</span>
+</div>
+`} />
+
+| Tamaño | Clase | Cuándo usarlo |
+| --- | --- | --- |
+| **Pequeño** · 28 px | `kn-avatar--sm` | Tablas, listas densas y grupos. |
+| **Mediano** · 40 px | `kn-avatar` | Por defecto: comentarios, navbar, listas. |
+| **Grande** · 56 px | `kn-avatar--lg` | Encabezado de una tarjeta de persona. |
+| **Extra grande** · 80 px | `kn-avatar--xl` | Página de perfil. |
+
+## Con nombre
+
+Lo más común es mostrar el avatar junto al nombre. Como el nombre ya está escrito, el avatar es decorativo.
+
+<Demo code={`
+<div class="kn-cluster" style="gap:var(--kn-space-3)">
+  <span class="kn-avatar" aria-hidden="true">FS</span>
+  <div>
+    <div class="kn-small" style="font-weight:600">Francisca Soto</div>
+    <div class="kn-caption">Líder de proyecto · francisca@konundrm.cl</div>
+  </div>
+</div>
+`} />
+
+## Grupo de avatares
+
+Muestra quiénes participan en algo sin ocupar mucho espacio. Muestra hasta 4 avatares y resume el resto con un contador.
+
+<Demo code={`
+<div class="kn-avatar-group" role="group" aria-label="Equipo del proyecto: Francisca Soto, Tomás Herrera, Valentina Rojas, Matías Fuentes y 3 personas más">
+  <span class="kn-avatar kn-avatar--sm" aria-hidden="true">FS</span>
+  <span class="kn-avatar kn-avatar--sm" aria-hidden="true">TH</span>
+  <span class="kn-avatar kn-avatar--sm" aria-hidden="true">VR</span>
+  <span class="kn-avatar kn-avatar--sm" aria-hidden="true">MF</span>
+  <span class="kn-avatar kn-avatar--sm kn-avatar--neutral" aria-hidden="true">+3</span>
+</div>
+<div class="kn-avatar-group" role="group" aria-label="Revisores: Tomás Herrera y Valentina Rojas">
+  <span class="kn-avatar" aria-hidden="true">TH</span>
+  <span class="kn-avatar" aria-hidden="true">VR</span>
+</div>
+`} />
+
+El borde blanco de cada avatar los separa cuando se superponen. El grupo tiene un `aria-label` con todos los nombres, así el lector de pantalla no lee "FS, TH, VR…".
+
+## Buenas prácticas
+
+<DoDont doText="Dos iniciales en mayúscula: nombre y primer apellido." dontText="Una letra, tres letras o minúsculas: se pierde la consistencia.">
+  <div slot="do" class="kn-cluster"><span class="kn-avatar" aria-hidden="true">TH</span><span class="kn-avatar" aria-hidden="true">FS</span></div>
+  <div slot="dont" class="kn-cluster"><span class="kn-avatar" aria-hidden="true">G</span><span class="kn-avatar" aria-hidden="true">icr</span></div>
+</DoDont>
+
+<DoDont doText="Grupos cortos con contador para el resto." dontText="Grupos largos que obligan a contar círculos.">
+  <div slot="do" class="kn-avatar-group"><span class="kn-avatar kn-avatar--sm" aria-hidden="true">FS</span><span class="kn-avatar kn-avatar--sm" aria-hidden="true">TH</span><span class="kn-avatar kn-avatar--sm" aria-hidden="true">VR</span><span class="kn-avatar kn-avatar--sm kn-avatar--neutral" aria-hidden="true">+6</span></div>
+  <div slot="dont" class="kn-avatar-group"><span class="kn-avatar kn-avatar--sm" aria-hidden="true">FS</span><span class="kn-avatar kn-avatar--sm" aria-hidden="true">TH</span><span class="kn-avatar kn-avatar--sm" aria-hidden="true">VR</span><span class="kn-avatar kn-avatar--sm" aria-hidden="true">MF</span><span class="kn-avatar kn-avatar--sm" aria-hidden="true">CS</span><span class="kn-avatar kn-avatar--sm" aria-hidden="true">JP</span><span class="kn-avatar kn-avatar--sm" aria-hidden="true">AM</span><span class="kn-avatar kn-avatar--sm" aria-hidden="true">FV</span><span class="kn-avatar kn-avatar--sm" aria-hidden="true">DL</span></div>
+</DoDont>
+
+## Contenido
+
+- **Iniciales:** dos letras en mayúscula, nombre y primer apellido: Francisca Soto → **FS**. Si la persona tiene un solo nombre registrado, usa sus dos primeras letras.
+- **Contador:** "+3", no "3 más" ni "...". Muestra el total exacto.
+- **Fotos:** del rostro, con fondo neutro y recortadas al centro. Nunca uses fotos de personas que no autorizaron su uso.
+
+## Accesibilidad
+
+<Aside>
+Si el nombre aparece escrito al lado, el avatar lleva `aria-hidden="true"`: así el lector de pantalla no repite "FS, Francisca Soto".
+</Aside>
+
+- **Avatar solo:** con iniciales, usa `role="img"` y `aria-label` con el nombre completo. Con foto, el `alt` de la imagen es el nombre.
+- **Grupo:** `role="group"` con un `aria-label` que nombra a todas las personas (o las primeras y "y 3 personas más"); los avatares de adentro van con `aria-hidden="true"`.
+- **Contraste:** las iniciales en `amber-800` sobre `amber-50` cumplen AA.
+- Si el avatar es un link (por ejemplo, al perfil), el `aria-label` va en el `<a>`: "Ver perfil de Francisca Soto".

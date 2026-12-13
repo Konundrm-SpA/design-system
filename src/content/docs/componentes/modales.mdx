@@ -1,0 +1,138 @@
+---
+title: Modales
+description: Diálogos que interrumpen el flujo para confirmar una acción o pedir un dato puntual.
+sidebar:
+  order: 8
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Un modal interrumpe lo que el usuario está haciendo y bloquea el resto de la página hasta que responda. Úsalo **solo** cuando necesitas una decisión antes de seguir: confirmar algo irreversible o pedir un dato corto sin perder el contexto. Para informar, usa una [alerta o un toast](/componentes/alertas-y-toasts/); para formularios largos o contenido extenso, usa una página propia.
+
+## Anatomía
+
+El modal se construye sobre el elemento nativo `<dialog>`, que ya maneja el foco, la tecla Escape y el fondo oscuro.
+
+<Demo code={`
+<dialog class="kn-modal kn-modal--static" open aria-labelledby="m-preview-title">
+  <div class="kn-modal__header">
+    <h2 class="kn-modal__title" id="m-preview-title">¿Enviar cotización a Constructora Pehuén?</h2>
+    <button type="button" class="kn-btn kn-btn--ghost kn-btn--icon kn-btn--sm" aria-label="Cerrar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="kn-modal__body">
+    <p style="margin:0">Francisca Soto recibirá la cotización KON-0142 por $4.850.000 en su correo. Podrás editarla mientras no la apruebe.</p>
+  </div>
+  <div class="kn-modal__footer">
+    <button type="button" class="kn-btn kn-btn--secondary">Cancelar</button>
+    <button type="button" class="kn-btn kn-btn--primary">Enviar cotización</button>
+  </div>
+</dialog>
+`} caption="Vista estática con kn-modal--static, solo para documentar. No la uses en tu aplicación." />
+
+| Parte | Clase | Notas |
+| --- | --- | --- |
+| **Diálogo** | `kn-modal` | Ancho máximo de 520 px. Fondo con desenfoque. |
+| **Encabezado** | `kn-modal__header` | Título y botón de cerrar. |
+| **Título** | `kn-modal__title` | Un `<h2>` conectado al diálogo con `aria-labelledby`. |
+| **Cuerpo** | `kn-modal__body` | Contexto y consecuencias. Máximo 2 o 3 frases. |
+| **Pie** | `kn-modal__footer` | Acciones a la derecha: la secundaria primero, la principal al final. |
+
+## Modal en vivo
+
+Abre el modal con `showModal()`. Si pones los botones dentro de un `<form method="dialog">`, se cierra solo al hacer clic en cualquiera de ellos y el `value` del botón queda en `dialog.returnValue`.
+
+<Demo code={`
+<button type="button" class="kn-btn kn-btn--danger" data-modal-open="m-eliminar">Eliminar proyecto</button>
+
+<dialog class="kn-modal" id="m-eliminar" aria-labelledby="m-eliminar-title" aria-describedby="m-eliminar-desc">
+  <form method="dialog">
+    <div class="kn-modal__header">
+      <h2 class="kn-modal__title" id="m-eliminar-title">¿Eliminar el proyecto “App de despacho”?</h2>
+      <button value="cancelar" class="kn-btn kn-btn--ghost kn-btn--icon kn-btn--sm" aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="kn-modal__body">
+      <p style="margin:0" id="m-eliminar-desc">Se eliminarán también sus 24 tareas y 3 cotizaciones. Esta acción no se puede deshacer.</p>
+    </div>
+    <div class="kn-modal__footer">
+      <button value="cancelar" class="kn-btn kn-btn--secondary" autofocus>Cancelar</button>
+      <button value="eliminar" class="kn-btn kn-btn--danger">Eliminar proyecto</button>
+    </div>
+  </form>
+</dialog>
+`} caption="Haz clic para abrirlo. Se cierra con los botones, con Escape o haciendo clic fuera." />
+
+<script set:html={`
+document.querySelectorAll('[data-modal-open]').forEach(function (button) {
+  var dialog = document.getElementById(button.getAttribute('data-modal-open'));
+  if (!dialog) return;
+  button.addEventListener('click', function () { dialog.showModal(); });
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) dialog.close('cancelar');
+  });
+});
+`} />
+
+Este es todo el JavaScript que necesitas:
+
+```js
+document.querySelectorAll('[data-modal-open]').forEach((button) => {
+  const dialog = document.getElementById(button.dataset.modalOpen);
+  button.addEventListener('click', () => dialog.showModal());
+  // Cerrar al hacer clic en el fondo
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close('cancelar');
+  });
+  dialog.addEventListener('close', () => {
+    if (dialog.returnValue === 'eliminar') {
+      // Ejecuta la acción y muestra un toast de confirmación
+    }
+  });
+});
+```
+
+## Confirmaciones destructivas
+
+Antes de eliminar o hacer algo que no se puede revertir, pide confirmación con un modal:
+
+- **Título como pregunta** con el nombre de lo que se va a eliminar: "¿Eliminar el proyecto “App de despacho”?".
+- **Cuerpo con las consecuencias** concretas: qué más se borra y que no se puede deshacer.
+- **Botón de peligro** (`kn-btn--danger`) que repite el verbo del título: "Eliminar proyecto".
+- **El foco inicial va en "Cancelar"** (`autofocus`), la opción segura. Así un Enter apurado no borra nada.
+- Si el impacto es muy alto (eliminar un cliente con todo su historial), pide escribir el nombre para habilitar el botón.
+
+<Aside type="tip">
+Si la acción se puede deshacer, no pidas confirmación: hazla de inmediato y ofrece "Deshacer" en un [toast](/componentes/alertas-y-toasts/#toasts). Es más rápido y molesta menos.
+</Aside>
+
+## Buenas prácticas
+
+<DoDont doText="El botón dice exactamente qué va a pasar." dontText="Sí / No obliga a releer la pregunta y se presta para errores.">
+  <div slot="do" class="kn-btn-group"><button class="kn-btn kn-btn--secondary">Cancelar</button><button class="kn-btn kn-btn--danger">Eliminar proyecto</button></div>
+  <div slot="dont" class="kn-btn-group"><button class="kn-btn kn-btn--secondary">No</button><button class="kn-btn kn-btn--primary">Sí</button></div>
+</DoDont>
+
+<DoDont doText="Título específico y cuerpo con las consecuencias." dontText="Preguntas genéricas que no dicen qué se pierde.">
+  <div slot="do" class="kn-stack" style="gap:var(--kn-space-1)"><strong>¿Eliminar el proyecto “App de despacho”?</strong><span class="kn-small">Se eliminarán sus 24 tareas. No se puede deshacer.</span></div>
+  <div slot="dont" class="kn-stack" style="gap:var(--kn-space-1)"><strong>¿Estás seguro?</strong><span class="kn-small">Esta acción es permanente.</span></div>
+</DoDont>
+
+## Contenido
+
+- **Título:** una pregunta con el verbo y el objeto: "¿Enviar cotización a Constructora Pehuén?". Nunca "¿Estás seguro?" ni "Confirmar".
+- **Cuerpo:** las consecuencias, en 1 a 3 frases. No repitas el título.
+- **Botones:** el principal repite el verbo del título ("Enviar cotización"); el secundario es siempre "Cancelar".
+- Evita los modales encadenados: un modal nunca abre otro modal.
+
+## Accesibilidad
+
+- Usa `<dialog>` con `showModal()`: el navegador mueve el foco adentro, lo mantiene ahí, cierra con Escape y hace inerte el resto de la página.
+- Conecta el título con `aria-labelledby` y el texto principal con `aria-describedby`.
+- El botón de cerrar con ícono necesita `aria-label="Cerrar"`.
+- Al cerrar, el foco vuelve al botón que abrió el modal (`<dialog>` lo hace solo).
+- No abras modales sin que el usuario lo pida (al cargar la página o por tiempo).

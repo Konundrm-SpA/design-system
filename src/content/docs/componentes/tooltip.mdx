@@ -1,0 +1,96 @@
+---
+title: Tooltip
+description: Textos cortos que aparecen al pasar el mouse o enfocar un elemento.
+sidebar:
+  order: 11
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+El tooltip muestra un texto breve al pasar el mouse o al enfocar un elemento con el teclado. Sirve para **nombrar botones de solo ícono** o para aclarar un término. No sirve para información que el usuario necesita sí o sí: en celulares no hay hover, así que muchas personas nunca lo verán.
+
+## Nombre de un botón de ícono
+
+El caso más común. El texto del tooltip es el nombre del botón, así que el botón lo usa como etiqueta con `aria-labelledby`.
+
+<Demo code={`
+<div class="kn-btn-group">
+  <span class="kn-tooltip">
+    <button class="kn-btn kn-btn--secondary kn-btn--icon" aria-labelledby="tt-copiar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+    </button>
+    <span class="kn-tooltip__content" role="tooltip" id="tt-copiar">Copiar enlace</span>
+  </span>
+  <span class="kn-tooltip">
+    <button class="kn-btn kn-btn--secondary kn-btn--icon" aria-labelledby="tt-descargar">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg>
+    </button>
+    <span class="kn-tooltip__content" role="tooltip" id="tt-descargar">Descargar PDF</span>
+  </span>
+  <span class="kn-tooltip">
+    <button class="kn-btn kn-btn--secondary kn-btn--icon" aria-labelledby="tt-archivar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>
+    </button>
+    <span class="kn-tooltip__content" role="tooltip" id="tt-archivar">Archivar proyecto</span>
+  </span>
+</div>
+`} caption="Pasa el mouse o navega con Tab." />
+
+## Aclarar un término
+
+Cuando el tooltip **complementa** algo que ya tiene nombre, conéctalo con `aria-describedby`.
+
+<Demo code={`
+<div class="kn-cluster" style="gap:var(--kn-space-1)">
+  <span class="kn-small">Valor hora: 1,2 UF</span>
+  <span class="kn-tooltip">
+    <button class="kn-btn kn-btn--ghost kn-btn--icon kn-btn--sm" aria-label="Qué es la UF" aria-describedby="tt-uf">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
+    </button>
+    <span class="kn-tooltip__content" role="tooltip" id="tt-uf">Unidad de Fomento, reajustada por IPC</span>
+  </span>
+</div>
+`} />
+
+El tooltip es de CSS puro (`kn-tooltip` + `kn-tooltip__content`): aparece con `:hover` y `:focus-within`, siempre arriba del elemento y en una sola línea.
+
+## Cuándo no usarlo
+
+| En vez de un tooltip… | Usa… |
+| --- | --- |
+| Explicar cómo llenar un campo | Texto de ayuda (`kn-help`) visible bajo el campo. |
+| Mostrar un error | El mensaje de error del [formulario](/componentes/formularios/) o una [alerta](/componentes/alertas-y-toasts/). |
+| Textos de más de una línea, links o botones | Un popover o un panel que se abre con clic. |
+| Repetir el texto visible de un botón | Nada. Si el botón ya dice "Guardar", el tooltip sobra. |
+
+## Buenas prácticas
+
+<DoDont doText="Tooltip para nombrar un ícono que no se explica solo." dontText="Tooltip que repite lo que el botón ya dice.">
+  <span slot="do" class="kn-tooltip"><button class="kn-btn kn-btn--secondary kn-btn--icon" aria-labelledby="dd-tt-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg></button><span class="kn-tooltip__content" role="tooltip" id="dd-tt-1">Archivar proyecto</span></span>
+  <span slot="dont" class="kn-tooltip"><button class="kn-btn kn-btn--primary" aria-describedby="dd-tt-2">Guardar cambios</button><span class="kn-tooltip__content" role="tooltip" id="dd-tt-2">Guardar cambios</span></span>
+</DoDont>
+
+<DoDont doText="Información necesaria siempre visible." dontText="Requisitos escondidos en un tooltip que en móvil no se ve.">
+  <div slot="do" class="kn-field" style="width:100%"><label class="kn-label" for="dd-tt-pass">Contraseña</label><input class="kn-input" id="dd-tt-pass" type="password" aria-describedby="dd-tt-pass-help" /><div class="kn-help" id="dd-tt-pass-help">Mínimo 12 caracteres.</div></div>
+  <div slot="dont" class="kn-field" style="width:100%"><div class="kn-cluster" style="gap:var(--kn-space-1)"><label class="kn-label" for="dd-tt-pass2">Contraseña</label><span class="kn-tooltip"><button class="kn-btn kn-btn--ghost kn-btn--icon kn-btn--sm" aria-describedby="dd-tt-3" aria-label="Requisitos"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button><span class="kn-tooltip__content" role="tooltip" id="dd-tt-3">Mínimo 12 caracteres</span></span></div><input class="kn-input" id="dd-tt-pass2" type="password" /></div>
+</DoDont>
+
+## Contenido
+
+- Máximo **5 palabras** y una sola línea: "Copiar enlace", "Descargar PDF".
+- Para íconos, el texto es la acción en infinitivo, igual que un [botón](/componentes/botones/).
+- Sin punto final, salvo que sea una frase completa.
+- Nunca pongas links, botones ni información crítica dentro.
+
+## Accesibilidad
+
+<Aside type="caution">
+Un tooltip solo puede vivir en un elemento **que recibe foco** (un botón o un link). En un `<span>` o un ícono suelto, quienes usan teclado nunca lo verán.
+</Aside>
+
+- `role="tooltip"` y un `id` en `kn-tooltip__content`.
+- Si el tooltip es el nombre del elemento, usa `aria-labelledby`; si es información extra, `aria-describedby`.
+- Aparece con el foco del teclado (`:focus-within`), no solo con el mouse.
+- Esta versión de CSS puro no se cierra con Escape. Para textos que tapan contenido importante, implementa un tooltip con JavaScript que se cierre con Escape (WCAG 1.4.13).

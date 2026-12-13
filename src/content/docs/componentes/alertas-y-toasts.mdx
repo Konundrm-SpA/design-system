@@ -1,0 +1,204 @@
+---
+title: Alertas y toasts
+description: Mensajes para informar al usuario. Alertas en la página y toasts temporales, cuándo usar cada uno y cómo escribirlos.
+sidebar:
+  order: 5
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Las **alertas** son mensajes que viven dentro de la página, junto al contenido al que se refieren, y se quedan ahí hasta que el problema se resuelve o el usuario las cierra. Los **toasts** confirman algo que acaba de pasar y desaparecen solos después de unos segundos. Si necesitas que el usuario **decida algo** antes de seguir, no uses ninguno de los dos: usa un [modal](/componentes/modales/).
+
+## Alertas
+
+<Demo center={false} code={`
+<div class="kn-stack">
+  <div class="kn-alert" role="status">
+    <svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <div>
+      <p class="kn-alert__title">Mantención programada</p>
+      <p class="kn-alert__text">El portal no estará disponible el sábado 20 de diciembre entre las 02:00 y las 04:00.</p>
+    </div>
+  </div>
+  <div class="kn-alert kn-alert--success" role="status">
+    <svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+    <div>
+      <p class="kn-alert__title">Cotización aprobada</p>
+      <p class="kn-alert__text">Constructora Pehuén aprobó la cotización KON-0142 por $4.850.000.</p>
+    </div>
+  </div>
+  <div class="kn-alert kn-alert--warning" role="status">
+    <svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+    <div>
+      <p class="kn-alert__title">La factura vence en 3 días</p>
+      <p class="kn-alert__text">Si no se paga antes del 16 de diciembre, el proyecto pasará a "Pendiente de pago".</p>
+    </div>
+  </div>
+  <div class="kn-alert kn-alert--danger" role="alert">
+    <svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+    <div>
+      <p class="kn-alert__title">No pudimos guardar los cambios</p>
+      <p class="kn-alert__text">Se perdió la conexión con el servidor. Revisa tu conexión a internet y vuelve a intentarlo.</p>
+    </div>
+  </div>
+  <div class="kn-alert kn-alert--brand" role="status">
+    <svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg>
+    <div>
+      <p class="kn-alert__title">Nuevo: informes en PDF</p>
+      <p class="kn-alert__text">Ahora puedes descargar el avance de cada proyecto para compartirlo con tu equipo.</p>
+    </div>
+    <button type="button" class="kn-alert__close" aria-label="Cerrar aviso">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+</div>
+`} />
+
+| Variante | Clase | Cuándo usarla |
+| --- | --- | --- |
+| **Info** | `kn-alert` | Contexto útil que no requiere acción: mantenciones, cambios de proceso. |
+| **Éxito** | `kn-alert--success` | Resultado positivo que conviene dejar visible (no solo un toast). |
+| **Advertencia** | `kn-alert--warning` | Algo que va a causar un problema si no se atiende pronto. |
+| **Peligro** | `kn-alert--danger` | Un error que impide continuar o datos que no se guardaron. |
+| **Marca** | `kn-alert--brand` | Novedades del producto y anuncios. Nunca para errores. |
+
+### Anatomía
+
+Ícono (`kn-alert__icon`) + título (`kn-alert__title`) + texto (`kn-alert__text`) + botón de cerrar opcional (`kn-alert__close`). El título es opcional cuando el mensaje cabe en una frase.
+
+<Demo center={false} code={`
+<div class="kn-alert kn-alert--warning" role="status">
+  <svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+  <p class="kn-alert__text">Faltan los datos de facturación. <a class="kn-link" href="#alertas">Completar datos</a></p>
+</div>
+`} />
+
+Solo las alertas informativas, de éxito y de marca se pueden cerrar. Las de advertencia y peligro se quedan **hasta que el problema se resuelve**.
+
+### Sobre fondo oscuro
+
+<Demo theme="dark" center={false} code={`
+<div class="kn-stack">
+  <div class="kn-alert kn-alert--success" role="status">
+    <svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+    <div>
+      <p class="kn-alert__title">Despliegue completado</p>
+      <p class="kn-alert__text">La versión 2.4.0 ya está en producción.</p>
+    </div>
+  </div>
+  <div class="kn-alert kn-alert--danger" role="alert">
+    <svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+    <div>
+      <p class="kn-alert__title">Falló la sincronización con el ERP</p>
+      <p class="kn-alert__text">Hay 18 pedidos sin enviar. Reintentaremos en 5 minutos.</p>
+    </div>
+  </div>
+</div>
+`} />
+
+## Toasts
+
+Un toast confirma una acción que el usuario acaba de hacer. Aparece abajo a la derecha, no interrumpe y desaparece solo.
+
+<Demo code={`
+<div class="kn-stack" style="justify-items:center">
+  <div class="kn-toast kn-toast--success" role="status">
+    <svg class="kn-toast__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+    Cotización enviada a Francisca Soto
+  </div>
+  <div class="kn-toast" role="status">
+    <svg class="kn-toast__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+    Tarea archivada
+    <button type="button" class="kn-toast__action">Deshacer</button>
+    <button type="button" class="kn-toast__close" aria-label="Cerrar notificación">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="kn-toast" role="status">
+    Enlace copiado
+    <button type="button" class="kn-toast__close" aria-label="Cerrar notificación">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+</div>
+`} caption="Vista estática. En tu aplicación, los toasts van dentro de una región fija (ver abajo)." />
+
+| Parte | Clase | Notas |
+| --- | --- | --- |
+| **Toast** | `kn-toast` | Fondo oscuro en ambos temas. Entre 280 y 420 px de ancho. |
+| **Ícono** | `kn-toast__icon` | Opcional. Usa `kn-toast--success` o `kn-toast--danger` para colorearlo. |
+| **Acción** | `kn-toast__action` | Opcional y solo una: "Deshacer", "Ver". |
+| **Cerrar** | `kn-toast__close` | Recomendado cuando el toast tiene acción. |
+
+### Región de toasts
+
+En tu aplicación, crea **una sola** región vacía al cargar la página y agrega los toasts dentro. La región ya está en la página antes del primer mensaje, así el lector de pantalla anuncia cada toast nuevo.
+
+```html
+<!-- Al final del <body>, una vez por página -->
+<div class="kn-toast-region" aria-live="polite"></div>
+```
+
+```js
+function mostrarToast(texto, ms = 5000) {
+  const region = document.querySelector('.kn-toast-region');
+  const toast = document.createElement('div');
+  toast.className = 'kn-toast';
+  toast.textContent = texto;
+  region.append(toast);
+  setTimeout(() => toast.remove(), ms);
+}
+```
+
+### Duración
+
+- **Entre 4 y 6 segundos.** Usa 4 s para textos de 3 o 4 palabras ("Enlace copiado") y 6 s si el texto es más largo o tiene una acción.
+- Si el usuario pasa el mouse o enfoca el toast, **pausa** el tiempo. Si tiene "Deshacer", la acción debe quedar disponible en otra parte (por ejemplo, en la papelera).
+- Muestra un máximo de 3 toasts a la vez; el más nuevo va abajo.
+
+<Aside type="caution">
+**Nunca uses un toast para un error que requiere acción.** Desaparece antes de que la persona lo lea y se pierde. Los errores van en una alerta junto al contenido afectado, o en el campo del [formulario](/componentes/formularios/).
+</Aside>
+
+## ¿Qué componente uso?
+
+| Situación | Componente |
+| --- | --- |
+| Confirmar que algo salió bien ("Guardado", "Enviado") | Toast |
+| Error que el usuario tiene que corregir | Alerta de peligro o error en el campo |
+| Aviso que afecta a toda la página (mantención, plan por vencer) | Alerta arriba del contenido |
+| Acción destructiva o irreversible | [Modal](/componentes/modales/) de confirmación |
+| Estado de un elemento (pagado, bloqueado) | [Badge](/componentes/badges-y-etiquetas/) |
+
+Elige la severidad según el impacto, no según lo que quieres destacar: **info** si no pasa nada al ignorarlo, **advertencia** si va a causar un problema más adelante y **peligro** si ya hay un problema.
+
+## Buenas prácticas
+
+<DoDont doText="El error queda visible junto al contenido, con el paso siguiente." dontText="Un toast de error que desaparece en 5 segundos.">
+  <div slot="do" class="kn-alert kn-alert--danger" style="width:100%"><svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg><p class="kn-alert__text">No pudimos enviar la cotización. Revisa el correo del cliente.</p></div>
+  <div slot="dont" class="kn-toast">Error al enviar</div>
+</DoDont>
+
+<DoDont doText="Un mensaje a la vez, con la severidad que corresponde." dontText="Alertas apiladas: el usuario deja de leerlas.">
+  <div slot="do" class="kn-alert kn-alert--warning" style="width:100%"><svg class="kn-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><p class="kn-alert__text">La factura vence en 3 días.</p></div>
+  <div slot="dont" class="kn-stack" style="width:100%;gap:var(--kn-space-2)"><div class="kn-alert kn-alert--brand"><span></span><p class="kn-alert__text">¡Nuevo diseño!</p></div><div class="kn-alert kn-alert--warning"><span></span><p class="kn-alert__text">La factura vence en 3 días.</p></div><div class="kn-alert"><span></span><p class="kn-alert__text">Tienes 4 tareas.</p></div></div>
+</DoDont>
+
+## Contenido
+
+- **Título:** qué pasó, en pocas palabras: "Cotización aprobada", "No pudimos guardar los cambios".
+- **Texto:** por qué pasó y qué puede hacer el usuario: "Revisa tu conexión y vuelve a intentarlo".
+- Habla en primera persona plural cuando el problema es nuestro ("No pudimos…") y nunca culpes al usuario.
+- Nada de "¡Error!", "¡Ups!" ni signos de exclamación en mensajes de error. En los de éxito, con moderación.
+- **Toasts:** una sola frase corta, sin punto final: "Cambios guardados", "Tarea archivada".
+- Sin códigos técnicos visibles. Si soporte los necesita, ponlos al final y en letra chica: "Código: SYNC-504".
+
+## Accesibilidad
+
+- Las alertas que **aparecen** después de cargar la página necesitan una región viva: `role="alert"` para errores (se anuncia de inmediato) y `role="status"` para el resto (espera a que el lector termine). Las alertas que ya vienen en el HTML al cargar no la necesitan.
+- El ícono es decorativo (`aria-hidden="true"`): el título y el texto entregan el mensaje, nunca solo el color.
+- El botón de cerrar lleva `aria-label="Cerrar aviso"`.
+- Un toast con acción debe poder alcanzarse con el teclado y no debe desaparecer mientras tiene el foco.
+- No muevas el foco a un toast: interrumpe lo que la persona está haciendo.

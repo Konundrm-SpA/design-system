@@ -1,0 +1,277 @@
+---
+title: Formularios
+description: Campos de texto, selects, checkboxes, radios y switches. Estados, validación y cómo escribir los mensajes.
+sidebar:
+  order: 2
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Los formularios son la forma en que el usuario nos entrega información: una cotización, sus datos de contacto o la configuración de un proyecto. Cada campo es una pregunta, así que **pide solo lo que de verdad vas a usar**. Si necesitas filtrar o buscar sobre datos que ya existen, no armes un formulario: usa un buscador o filtros en la misma vista.
+
+## Anatomía de un campo
+
+Todo campo se arma con `kn-field`, que agrupa la etiqueta, el control y el texto de ayuda con el espaciado correcto.
+
+<Demo center={false} code={`
+<div class="kn-field" style="max-width:380px">
+  <label class="kn-label" for="f-nombre">Nombre del proyecto</label>
+  <input class="kn-input" id="f-nombre" type="text" placeholder="Ej.: Portal de clientes" aria-describedby="f-nombre-help">
+  <div class="kn-help" id="f-nombre-help">Así lo verá el cliente en sus informes.</div>
+</div>
+`} />
+
+| Parte | Clase | Notas |
+| --- | --- | --- |
+| **Contenedor** | `kn-field` | Agrupa todo y aplica los estados (`kn-field--error`, `kn-field--success`). |
+| **Etiqueta** | `kn-label` | Siempre visible. Conéctala al control con `for` / `id`. |
+| **Control** | `kn-input`, `kn-select`, `kn-textarea` | Altura mínima de 40 px. |
+| **Ayuda** | `kn-help` | Opcional. Explica formato o uso. En error, aquí va el mensaje. |
+
+## Campos obligatorios
+
+Marca los obligatorios con un asterisco (`kn-required`) y avisa al inicio del formulario qué significa. Además del asterisco, el control lleva el atributo `required`.
+
+<Demo center={false} code={`
+<div class="kn-stack" style="max-width:380px">
+  <div class="kn-help">Los campos marcados con <span style="color:var(--kn-color-danger)">*</span> son obligatorios.</div>
+  <div class="kn-field">
+    <label class="kn-label" for="f-correo">Correo <span class="kn-required" aria-hidden="true">*</span></label>
+    <input class="kn-input" id="f-correo" type="email" required autocomplete="email" placeholder="nombre@empresa.cl">
+  </div>
+  <div class="kn-field">
+    <label class="kn-label" for="f-cargo">Cargo</label>
+    <input class="kn-input" id="f-cargo" type="text" autocomplete="organization-title">
+  </div>
+</div>
+`} />
+
+Si en tu formulario casi todos los campos son obligatorios, invierte la regla: no pongas asteriscos y marca los pocos opcionales con "(opcional)" en la etiqueta.
+
+## Estados
+
+<Demo center={false} code={`
+<div class="kn-grid">
+  <div class="kn-field">
+    <label class="kn-label" for="f-st-normal">Normal</label>
+    <input class="kn-input" id="f-st-normal" type="text" placeholder="Francisca Soto">
+  </div>
+  <div class="kn-field">
+    <label class="kn-label" for="f-st-disabled">Deshabilitado</label>
+    <input class="kn-input" id="f-st-disabled" type="text" value="KON-2025-014" disabled>
+    <div class="kn-help">El código se asigna automáticamente.</div>
+  </div>
+  <div class="kn-field kn-field--error">
+    <label class="kn-label" for="f-st-error">RUT de la empresa</label>
+    <input class="kn-input" id="f-st-error" type="text" value="76.123.456-K" aria-invalid="true" aria-describedby="f-st-error-msg">
+    <div class="kn-help" id="f-st-error-msg">El RUT no es válido. Revisa el dígito verificador.</div>
+  </div>
+  <div class="kn-field kn-field--success">
+    <label class="kn-label" for="f-st-ok">Subdominio</label>
+    <input class="kn-input" id="f-st-ok" type="text" value="pehuen" aria-describedby="f-st-ok-msg">
+    <div class="kn-help" id="f-st-ok-msg">Disponible: pehuen.konundrm.cl</div>
+  </div>
+</div>
+`} caption="Haz clic en un campo para ver el estado de foco." />
+
+- **Foco:** borde y halo naranjos. Viene incluido; no lo quites.
+- **Deshabilitado:** usa el atributo `disabled`. Si el usuario no puede editar algo pero necesita leerlo o copiarlo, prefiere `readonly`.
+- **Error:** agrega `kn-field--error` al contenedor, `aria-invalid="true"` al control y reemplaza la ayuda por el mensaje de error.
+- **Éxito:** `kn-field--success`, solo cuando confirmar sirve de algo (un subdominio disponible, un código válido). No lo pongas en cada campo bien llenado.
+
+## Select y textarea
+
+<Demo center={false} code={`
+<div class="kn-grid">
+  <div class="kn-field">
+    <label class="kn-label" for="f-tipo">Tipo de proyecto</label>
+    <select class="kn-select" id="f-tipo">
+      <option value="">Elige una opción</option>
+      <option>Aplicación web</option>
+      <option>Aplicación móvil</option>
+      <option>Integración de sistemas</option>
+      <option>Consultoría técnica</option>
+    </select>
+  </div>
+  <div class="kn-field">
+    <label class="kn-label" for="f-desc">Descripción</label>
+    <textarea class="kn-textarea" id="f-desc" maxlength="500" aria-describedby="f-desc-help" placeholder="Cuéntanos qué problema quieres resolver"></textarea>
+    <div class="kn-help" id="f-desc-help">Máximo 500 caracteres.</div>
+  </div>
+</div>
+`} />
+
+Usa un **select** cuando hay entre 5 y 15 opciones. Con menos de 5, los radios se leen más rápido porque muestran todo de una vez; con más de 15, usa un campo con búsqueda.
+
+## Grupo de input
+
+Los prefijos y sufijos (`kn-input-group__addon`) muestran la unidad o el formato esperado sin que el usuario tenga que escribirlo.
+
+<Demo center={false} code={`
+<div class="kn-grid">
+  <div class="kn-field">
+    <label class="kn-label" for="f-monto">Presupuesto estimado</label>
+    <div class="kn-input-group">
+      <span class="kn-input-group__addon" aria-hidden="true">$</span>
+      <input class="kn-input" id="f-monto" type="text" inputmode="numeric" placeholder="2.500.000" aria-describedby="f-monto-help">
+      <span class="kn-input-group__addon">CLP</span>
+    </div>
+    <div class="kn-help" id="f-monto-help">Monto total con IVA incluido.</div>
+  </div>
+  <div class="kn-field">
+    <label class="kn-label" for="f-usuario">Correo corporativo</label>
+    <div class="kn-input-group">
+      <input class="kn-input" id="f-usuario" type="text" placeholder="tomas.herrera" autocomplete="username">
+      <span class="kn-input-group__addon">@konundrm.cl</span>
+    </div>
+  </div>
+</div>
+`} />
+
+## Checkbox, radio y switch
+
+<Demo center={false} code={`
+<div class="kn-grid">
+  <fieldset class="kn-fieldset">
+    <legend>Servicios que necesitas</legend>
+    <label class="kn-check"><input type="checkbox" checked><span class="kn-check__box" aria-hidden="true"></span>Desarrollo</label>
+    <label class="kn-check"><input type="checkbox"><span class="kn-check__box" aria-hidden="true"></span>Diseño UX/UI</label>
+    <label class="kn-check"><input type="checkbox" disabled><span class="kn-check__box" aria-hidden="true"></span>Soporte 24/7 (no disponible)</label>
+  </fieldset>
+  <fieldset class="kn-fieldset">
+    <legend>Plazo esperado</legend>
+    <label class="kn-check kn-check--radio"><input type="radio" name="f-plazo" checked><span class="kn-check__box" aria-hidden="true"></span>Menos de 1 mes</label>
+    <label class="kn-check kn-check--radio"><input type="radio" name="f-plazo"><span class="kn-check__box" aria-hidden="true"></span>1 a 3 meses</label>
+    <label class="kn-check kn-check--radio"><input type="radio" name="f-plazo"><span class="kn-check__box" aria-hidden="true"></span>Más de 3 meses</label>
+  </fieldset>
+  <fieldset class="kn-fieldset">
+    <legend>Notificaciones</legend>
+    <label class="kn-switch"><input type="checkbox" role="switch" checked><span class="kn-switch__track" aria-hidden="true"></span>Avisarme cuando cambie el estado</label>
+    <label class="kn-switch"><input type="checkbox" role="switch"><span class="kn-switch__track" aria-hidden="true"></span>Resumen semanal por correo</label>
+  </fieldset>
+</div>
+`} />
+
+| Control | Cuándo usarlo |
+| --- | --- |
+| **Checkbox** | Elegir varias opciones de una lista, o aceptar algo ("Acepto los términos"). El cambio se aplica al enviar el formulario. |
+| **Radio** | Elegir **una sola** opción entre 2 y 5. Deja siempre una marcada por defecto si hay una opción razonable. |
+| **Switch** | Prender o apagar algo que **se aplica de inmediato**, como una preferencia. No lo uses dentro de un formulario con botón "Guardar". |
+
+Agrupa los checkboxes y radios relacionados en un `<fieldset>` con `kn-fieldset` y ponle un `<legend>`: es la pregunta que responden las opciones.
+
+## Ejemplo completo
+
+<Demo center={false} code={`
+<form class="kn-stack" style="max-width:560px" data-demo-form>
+  <div>
+    <h3 class="kn-h4">Solicitar cotización</h3>
+    <div class="kn-help">Te respondemos en un máximo de 2 días hábiles. Los campos con * son obligatorios.</div>
+  </div>
+  <div class="kn-grid" style="gap:var(--kn-space-4)">
+    <div class="kn-field">
+      <label class="kn-label" for="q-nombre">Nombre <span class="kn-required" aria-hidden="true">*</span></label>
+      <input class="kn-input" id="q-nombre" type="text" required autocomplete="name">
+    </div>
+    <div class="kn-field">
+      <label class="kn-label" for="q-empresa">Empresa <span class="kn-required" aria-hidden="true">*</span></label>
+      <input class="kn-input" id="q-empresa" type="text" required autocomplete="organization">
+    </div>
+  </div>
+  <div class="kn-field kn-field--error">
+    <label class="kn-label" for="q-correo">Correo <span class="kn-required" aria-hidden="true">*</span></label>
+    <input class="kn-input" id="q-correo" type="email" required autocomplete="email" value="francisca.soto@" aria-invalid="true" aria-describedby="q-correo-msg">
+    <div class="kn-help" id="q-correo-msg">Falta el dominio del correo, por ejemplo: francisca@empresa.cl</div>
+  </div>
+  <div class="kn-field">
+    <label class="kn-label" for="q-tipo">Tipo de proyecto <span class="kn-required" aria-hidden="true">*</span></label>
+    <select class="kn-select" id="q-tipo" required>
+      <option value="">Elige una opción</option>
+      <option>Aplicación web</option>
+      <option>Aplicación móvil</option>
+      <option>Integración de sistemas</option>
+    </select>
+  </div>
+  <div class="kn-field">
+    <label class="kn-label" for="q-monto">Presupuesto estimado</label>
+    <div class="kn-input-group">
+      <span class="kn-input-group__addon" aria-hidden="true">$</span>
+      <input class="kn-input" id="q-monto" type="text" inputmode="numeric" placeholder="5.000.000" aria-describedby="q-monto-help">
+      <span class="kn-input-group__addon">CLP</span>
+    </div>
+    <div class="kn-help" id="q-monto-help">Si aún no lo tienes claro, déjalo en blanco.</div>
+  </div>
+  <div class="kn-field">
+    <label class="kn-label" for="q-desc">¿Qué necesitas?</label>
+    <textarea class="kn-textarea" id="q-desc" placeholder="Ej.: digitalizar el registro de pedidos de nuestras sucursales"></textarea>
+  </div>
+  <label class="kn-check"><input type="checkbox" required><span class="kn-check__box" aria-hidden="true"></span>Acepto que Konundrm me contacte por esta solicitud.</label>
+  <div class="kn-btn-group" style="justify-content:flex-end">
+    <button type="button" class="kn-btn kn-btn--secondary">Cancelar</button>
+    <button type="submit" class="kn-btn kn-btn--primary">Enviar solicitud</button>
+  </div>
+</form>
+`} />
+
+<script set:html={`
+document.querySelectorAll('form[data-demo-form]').forEach(function (form) {
+  form.addEventListener('submit', function (event) { event.preventDefault(); });
+});
+`} />
+
+## Buenas prácticas
+
+<DoDont doText="Etiqueta siempre visible sobre el campo; el placeholder solo da un ejemplo." dontText="El placeholder como etiqueta: desaparece al escribir y el usuario olvida qué se le pidió.">
+  <div slot="do" class="kn-field" style="width:100%"><label class="kn-label" for="dd-f-1">Teléfono</label><input class="kn-input" id="dd-f-1" type="tel" placeholder="+56 9 1234 5678" /></div>
+  <div slot="dont" class="kn-field" style="width:100%"><input class="kn-input" type="tel" placeholder="Teléfono" aria-label="Teléfono" /></div>
+</DoDont>
+
+<DoDont doText="El error dice qué pasó y cómo arreglarlo." dontText="Mensajes genéricos que no ayudan a corregir.">
+  <div slot="do" class="kn-field kn-field--error" style="width:100%"><label class="kn-label" for="dd-f-2">Fecha de entrega</label><input class="kn-input" id="dd-f-2" type="text" value="31/02/2026" aria-invalid="true" /><div class="kn-help">Febrero no tiene 31 días. Elige otra fecha.</div></div>
+  <div slot="dont" class="kn-field kn-field--error" style="width:100%"><label class="kn-label" for="dd-f-3">Fecha de entrega</label><input class="kn-input" id="dd-f-3" type="text" value="31/02/2026" aria-invalid="true" /><div class="kn-help">Campo inválido.</div></div>
+</DoDont>
+
+<DoDont doText="Una columna: se lee de arriba hacia abajo sin saltos." dontText="Campos que no tienen relación puestos lado a lado: el ojo zigzaguea y se salta campos.">
+  <div slot="do" class="kn-stack" style="width:100%;gap:var(--kn-space-2)"><input class="kn-input" aria-label="Nombre" placeholder="Nombre" /><input class="kn-input" aria-label="Correo" placeholder="Correo" /><input class="kn-input" aria-label="Empresa" placeholder="Empresa" /></div>
+  <div slot="dont" class="kn-cluster" style="width:100%;gap:var(--kn-space-2)"><input class="kn-input" style="width:30%" aria-label="Nombre" placeholder="Nombre" /><input class="kn-input" style="width:30%" aria-label="Correo" placeholder="Correo" /><input class="kn-input" style="width:30%" aria-label="Empresa" placeholder="Empresa" /></div>
+</DoDont>
+
+<Aside>
+Excepción a la regla de una columna: los pares que se leen juntos, como nombre y apellido o ciudad y comuna, pueden ir en la misma fila.
+</Aside>
+
+## Contenido
+
+**Etiquetas**
+
+- Sustantivos cortos en sentence case: "Correo", "Fecha de entrega", "RUT de la empresa". Sin dos puntos al final.
+- Si es una pregunta, escríbela completa con signos de apertura y cierre: "¿Qué necesitas?".
+
+**Texto de ayuda y placeholder**
+
+- La ayuda explica el formato o para qué usamos el dato: "Lo usamos solo para enviarte la cotización".
+- El placeholder es un ejemplo, no una instrucción: "Ej.: Portal de clientes". Nunca pongas ahí información que el usuario necesite mientras escribe.
+
+**Mensajes de validación**
+
+- Di **qué pasó y cómo arreglarlo**, en una frase: "Falta el dominio del correo, por ejemplo: francisca@empresa.cl".
+- No culpes al usuario: "El RUT no es válido", no "Ingresaste un RUT incorrecto".
+- Sin jerga técnica ni códigos: nada de "Error 422" o "Formato inválido".
+- Valida al salir del campo (`blur`) o al enviar, **no mientras la persona escribe**. Al enviar, mueve el foco al primer campo con error.
+- Si hay varios errores, muestra un resumen arriba del formulario con links a cada campo, además del mensaje en cada uno.
+
+## Accesibilidad
+
+<Aside type="caution">
+Cada control necesita un nombre accesible. Lo normal es un `<label for="id">` visible; usa `aria-label` solo cuando el contexto lo hace evidente (por ejemplo, un buscador con ícono de lupa).
+</Aside>
+
+- **`for` / `id`:** el `for` de la etiqueta debe coincidir con el `id` del control. Así, al hacer clic en la etiqueta se enfoca el campo y el lector de pantalla la anuncia.
+- **`aria-describedby`:** apunta al `id` del texto de ayuda o del mensaje de error, para que se lea junto con la etiqueta.
+- **`aria-invalid="true"`:** márcalo en el control con error y quítalo cuando se corrija. El color rojo por sí solo no basta: el mensaje de texto es obligatorio.
+- **`required`:** el asterisco es visual (va con `aria-hidden="true"`); el atributo `required` es lo que anuncia el lector de pantalla.
+- **`autocomplete`:** úsalo en datos personales (`name`, `email`, `tel`, `organization`) para que el navegador los complete.
+- **Switch:** agrega `role="switch"` al checkbox para que se anuncie como "activado / desactivado".
+- **Grupos:** los radios y checkboxes relacionados van dentro de `<fieldset>` con `<legend>`.

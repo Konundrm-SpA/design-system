@@ -1,0 +1,122 @@
+---
+title: Botones
+description: Acciones que el usuario puede ejecutar. Variantes, tamaños, estados y buenas prácticas.
+sidebar:
+  order: 1
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Los botones disparan una acción: guardar, enviar o abrir algo. Si lo que necesitas es **llevar a otra página**, usa un link; si se tiene que ver como botón, aplica la clase `kn-btn` a un `<a>`.
+
+## Variantes
+
+<Demo code={`
+<div class="kn-btn-group">
+  <button class="kn-btn kn-btn--primary">Primario</button>
+  <button class="kn-btn kn-btn--secondary">Secundario</button>
+  <button class="kn-btn kn-btn--ghost">Fantasma</button>
+  <button class="kn-btn kn-btn--brand">Marca</button>
+  <button class="kn-btn kn-btn--danger">Eliminar</button>
+</div>
+`} />
+
+| Variante | Clase | Cuándo usarla |
+| --- | --- | --- |
+| **Primario** | `kn-btn--primary` | La acción principal de la vista. **Solo uno por pantalla o sección.** |
+| **Secundario** | `kn-btn--secondary` | Acciones alternativas: "Cancelar", "Volver", "Exportar". |
+| **Fantasma** | `kn-btn--ghost` | Acciones terciarias o dentro de tarjetas y tablas. |
+| **Marca** | `kn-btn--brand` | Llamados a la acción de marketing sobre fondos oscuros (landing, hero). No lo uses en aplicaciones. |
+| **Peligro** | `kn-btn--danger` | Acciones destructivas e irreversibles. Pide confirmación antes. |
+
+## Tamaños
+
+<Demo code={`
+<div class="kn-btn-group">
+  <button class="kn-btn kn-btn--primary kn-btn--sm">Pequeño · 32px</button>
+  <button class="kn-btn kn-btn--primary">Mediano · 40px</button>
+  <button class="kn-btn kn-btn--primary kn-btn--lg">Grande · 48px</button>
+</div>
+`} />
+
+El tamaño mediano es el predeterminado. Usa **grande** en landings y móviles (el área táctil mínima es de 44×44 px) y **pequeño** solo en interfaces densas como tablas y toolbars.
+
+## Con ícono
+
+<Demo code={`
+<div class="kn-btn-group">
+  <button class="kn-btn kn-btn--primary">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+    Nuevo proyecto
+  </button>
+  <button class="kn-btn kn-btn--secondary">
+    Descargar
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg>
+  </button>
+  <button class="kn-btn kn-btn--secondary kn-btn--icon" aria-label="Configuración">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+</div>
+`} />
+
+El ícono va **antes** del texto cuando refuerza la acción ("+ Nuevo") y **después** cuando indica dirección o resultado ("Descargar ↓", "Siguiente →"). Un botón que solo tiene ícono **siempre** necesita `aria-label`.
+
+## Estados
+
+<Demo code={`
+<div class="kn-btn-group">
+  <button class="kn-btn kn-btn--primary">Normal</button>
+  <button class="kn-btn kn-btn--primary" aria-busy="true">Guardando…</button>
+  <button class="kn-btn kn-btn--primary" disabled>Deshabilitado</button>
+  <button class="kn-btn kn-btn--secondary" disabled>Deshabilitado</button>
+</div>
+`} caption="Pasa el mouse y navega con Tab para ver los estados hover y foco." />
+
+- **Cargando:** agrega `aria-busy="true"`. Se muestra un spinner y el botón conserva su ancho. Cambia el texto a gerundio ("Guardando…").
+- **Deshabilitado:** usa el atributo `disabled`. Si el usuario puede no entender por qué está deshabilitado, explícalo con un texto de ayuda al lado.
+- **Foco:** todos los botones muestran un anillo naranjo al navegar con teclado. **Nunca lo elimines.**
+
+## Sobre fondo oscuro
+
+<Demo theme="dark" code={`
+<div class="kn-btn-group">
+  <button class="kn-btn kn-btn--brand kn-btn--lg">Agenda una reunión</button>
+  <button class="kn-btn kn-btn--primary kn-btn--lg">Primario</button>
+  <button class="kn-btn kn-btn--ghost kn-btn--lg">Ver casos</button>
+</div>
+`} />
+
+## Buenas prácticas
+
+<DoDont doText="Un solo botón primario por sección; el resto, secundarios." dontText="Varios primarios compitiendo por atención.">
+  <div slot="do" class="kn-btn-group"><button class="kn-btn kn-btn--secondary">Cancelar</button><button class="kn-btn kn-btn--primary">Enviar propuesta</button></div>
+  <div slot="dont" class="kn-btn-group"><button class="kn-btn kn-btn--primary">Cancelar</button><button class="kn-btn kn-btn--primary">Enviar propuesta</button></div>
+</DoDont>
+
+<DoDont doText="Verbo + objeto: dice exactamente qué pasa al hacer clic." dontText="Textos genéricos que obligan a leer el contexto.">
+  <div slot="do" class="kn-btn-group"><button class="kn-btn kn-btn--primary">Crear cotización</button></div>
+  <div slot="dont" class="kn-btn-group"><button class="kn-btn kn-btn--primary">OK</button><button class="kn-btn kn-btn--primary">Haz clic aquí</button></div>
+</DoDont>
+
+<DoDont doText="Botón de marca sobre fondos oscuros, como llamado a la acción." dontText="Botón de marca con texto blanco: el ámbar no tiene contraste suficiente." dark>
+  <button slot="do" class="kn-btn kn-btn--brand kn-btn--lg">Conversemos</button>
+  <button slot="dont" class="kn-btn kn-btn--lg" style="background:#F6AA3A;color:#fff;border:0">Conversemos</button>
+</DoDont>
+
+## Contenido
+
+- Escríbelo en **sentence case**: "Guardar cambios", no "Guardar Cambios" ni "GUARDAR CAMBIOS".
+- Usa como máximo 3 palabras y empieza con un verbo en infinitivo: *Guardar*, *Enviar*, *Descargar informe*.
+- En los diálogos de confirmación, el botón repite la acción del título: título "¿Eliminar proyecto?" → botón "Eliminar proyecto".
+
+## Accesibilidad
+
+<Aside type="caution">
+Usa `<button>` para acciones y `<a href>` para navegación. Un `<div>` con `onclick` no es accesible por teclado ni por lectores de pantalla.
+</Aside>
+
+- El contraste del primario (blanco sobre `orange-700`) es **5,2:1**, así que pasa AA.
+- El área táctil mínima es de 40 px de alto (44 px en móvil: usa `kn-btn--lg`).
+- `type="button"` en botones dentro de formularios que no envían el formulario.

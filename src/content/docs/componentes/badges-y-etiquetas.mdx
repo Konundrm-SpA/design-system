@@ -1,0 +1,135 @@
+---
+title: Badges y etiquetas
+description: Indicadores de estado (badges) y etiquetas de clasificación (tags). Variantes y tabla de estados.
+sidebar:
+  order: 4
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Los **badges** muestran el estado o una propiedad corta de algo: "Entregado", "Nuevo", "Bloqueado". Las **etiquetas** (tags) clasifican contenido y casi siempre las agrega o quita el usuario: tecnologías de un proyecto, filtros activos. Ninguno de los dos es un botón: si al hacer clic pasa algo, usa un [botón](/componentes/botones/).
+
+## Badges
+
+<Demo code={`
+<div class="kn-cluster">
+  <span class="kn-badge">Borrador</span>
+  <span class="kn-badge kn-badge--info">Cotización enviada</span>
+  <span class="kn-badge kn-badge--action">En curso</span>
+  <span class="kn-badge kn-badge--brand">Nuevo</span>
+  <span class="kn-badge kn-badge--success">Entregado</span>
+  <span class="kn-badge kn-badge--warning">Pendiente de pago</span>
+  <span class="kn-badge kn-badge--danger">Bloqueado</span>
+  <span class="kn-badge kn-badge--solid">Interno</span>
+</div>
+`} />
+
+| Variante | Clase | Significado |
+| --- | --- | --- |
+| **Neutro** | `kn-badge` | Estados sin carga: borrador, archivado, cancelado. |
+| **Info** | `kn-badge--info` | Algo informativo o en espera de un tercero. |
+| **Acción** | `kn-badge--action` | Algo activo, en movimiento. |
+| **Marca** | `kn-badge--brand` | Novedades y destacados de marketing: "Nuevo", "Beta". |
+| **Éxito** | `kn-badge--success` | Terminado, aprobado, pagado. |
+| **Advertencia** | `kn-badge--warning` | Requiere atención pronto, pero no bloquea. |
+| **Peligro** | `kn-badge--danger` | Error, bloqueo o vencido. |
+| **Sólido** | `kn-badge--solid` | Máximo contraste, para marcas internas o contadores. Úsalo poco. |
+
+## Con punto
+
+El punto (`kn-badge__dot`) refuerza que es un **estado que cambia**, no una categoría fija. Úsalo en listas y tablas de seguimiento.
+
+<Demo code={`
+<div class="kn-cluster">
+  <span class="kn-badge kn-badge--action"><span class="kn-badge__dot" aria-hidden="true"></span>En curso</span>
+  <span class="kn-badge kn-badge--success"><span class="kn-badge__dot" aria-hidden="true"></span>Entregado</span>
+  <span class="kn-badge kn-badge--warning"><span class="kn-badge__dot" aria-hidden="true"></span>Pendiente de pago</span>
+  <span class="kn-badge kn-badge--danger"><span class="kn-badge__dot" aria-hidden="true"></span>Bloqueado</span>
+</div>
+`} />
+
+## Sobre fondo oscuro
+
+Los badges se adaptan solos al tema oscuro.
+
+<Demo theme="dark" code={`
+<div class="kn-cluster">
+  <span class="kn-badge kn-badge--info"><span class="kn-badge__dot" aria-hidden="true"></span>Cotización enviada</span>
+  <span class="kn-badge kn-badge--success"><span class="kn-badge__dot" aria-hidden="true"></span>Entregado</span>
+  <span class="kn-badge kn-badge--warning"><span class="kn-badge__dot" aria-hidden="true"></span>Pendiente de pago</span>
+  <span class="kn-badge kn-badge--brand">Nuevo</span>
+</div>
+`} />
+
+## Etiquetas
+
+<Demo code={`
+<ul class="kn-cluster" style="list-style:none;margin:0;padding:0;gap:var(--kn-space-2)" aria-label="Tecnologías del proyecto">
+  <li class="kn-tag">React<button type="button" aria-label="Quitar React"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6"/></svg></button></li>
+  <li class="kn-tag">Node.js<button type="button" aria-label="Quitar Node.js"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6"/></svg></button></li>
+  <li class="kn-tag">PostgreSQL<button type="button" aria-label="Quitar PostgreSQL"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6"/></svg></button></li>
+  <li class="kn-tag">AWS</li>
+</ul>
+`} />
+
+La etiqueta con botón de quitar (✕) se usa en filtros activos y en campos donde el usuario agrega valores. Sin botón, sirve para mostrar categorías que no se editan en esa vista.
+
+## ¿Badge o etiqueta?
+
+| | Badge | Etiqueta |
+| --- | --- | --- |
+| **Responde a** | ¿En qué estado está? | ¿De qué se trata? |
+| **Lo define** | El sistema (cambia solo) | El usuario o el contenido |
+| **Cantidad** | Uno por elemento | Varias por elemento |
+| **Color** | Con significado (éxito, peligro…) | Siempre neutro |
+| **Ejemplo** | "Pendiente de pago" | "React", "Retail", "Región de Valparaíso" |
+
+## Estados de proyectos y cotizaciones
+
+Usa siempre el mismo color para el mismo estado en todos los productos de Konundrm. Si necesitas un estado nuevo, agrégalo a esta tabla antes de usarlo.
+
+| Estado | Badge | Variante |
+| --- | --- | --- |
+| Borrador | <span class="kn-badge">Borrador</span> | `kn-badge` |
+| Cotización enviada | <span class="kn-badge kn-badge--info">Cotización enviada</span> | `kn-badge--info` |
+| En curso | <span class="kn-badge kn-badge--action">En curso</span> | `kn-badge--action` |
+| En revisión | <span class="kn-badge kn-badge--info">En revisión</span> | `kn-badge--info` |
+| Entregado | <span class="kn-badge kn-badge--success">Entregado</span> | `kn-badge--success` |
+| Pagado | <span class="kn-badge kn-badge--success">Pagado</span> | `kn-badge--success` |
+| Pendiente de pago | <span class="kn-badge kn-badge--warning">Pendiente de pago</span> | `kn-badge--warning` |
+| Bloqueado | <span class="kn-badge kn-badge--danger">Bloqueado</span> | `kn-badge--danger` |
+| Vencido | <span class="kn-badge kn-badge--danger">Vencido</span> | `kn-badge--danger` |
+| Cancelado | <span class="kn-badge">Cancelado</span> | `kn-badge` |
+
+## Buenas prácticas
+
+<DoDont doText="El color sigue el significado del estado." dontText="Colores elegidos por gusto: el verde dice 'todo bien' cuando hay un problema.">
+  <div slot="do" class="kn-cluster"><span class="kn-badge kn-badge--success">Entregado</span><span class="kn-badge kn-badge--danger">Bloqueado</span></div>
+  <div slot="dont" class="kn-cluster"><span class="kn-badge kn-badge--danger">Entregado</span><span class="kn-badge kn-badge--success">Bloqueado</span></div>
+</DoDont>
+
+<DoDont doText="Un badge por elemento, con el estado más importante." dontText="Varios badges compitiendo: el usuario no sabe cuál mirar.">
+  <div slot="do" class="kn-cluster"><strong class="kn-small">Portal de clientes</strong><span class="kn-badge kn-badge--warning"><span class="kn-badge__dot" aria-hidden="true"></span>Pendiente de pago</span></div>
+  <div slot="dont" class="kn-cluster"><strong class="kn-small">Portal de clientes</strong><span class="kn-badge kn-badge--brand">Nuevo</span><span class="kn-badge kn-badge--action">En curso</span><span class="kn-badge kn-badge--warning">Pendiente de pago</span><span class="kn-badge kn-badge--solid">Web</span></div>
+</DoDont>
+
+## Contenido
+
+- Una o dos palabras, en sentence case: "En curso", no "EN CURSO" ni "En Curso".
+- Usa participios o estados, no acciones: "Entregado", no "Entregar".
+- Escribe los estados igual en toda la plataforma. Si es "Pendiente de pago" en la tabla, no puede ser "Por pagar" en el detalle.
+- En etiquetas, respeta cómo se escribe cada nombre propio: "Node.js", "PostgreSQL", "AWS".
+
+## Accesibilidad
+
+<Aside>
+El color nunca va solo: el texto del badge es lo que entrega el significado. Por eso un badge sin texto (solo un punto de color) no es válido.
+</Aside>
+
+- Los colores de los badges cumplen contraste AA (4,5:1) en tema claro y oscuro.
+- El punto es decorativo: lleva `aria-hidden="true"`.
+- El botón para quitar una etiqueta necesita un `aria-label` que incluya el nombre: "Quitar React", no solo "Quitar".
+- Agrupa varias etiquetas en una lista (`<ul>` con `aria-label`) para que el lector de pantalla anuncie cuántas hay.
+- Si un estado cambia mientras el usuario está en la página, anúncialo con una región `aria-live` o un [toast](/componentes/alertas-y-toasts/).

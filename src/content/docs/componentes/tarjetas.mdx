@@ -1,0 +1,190 @@
+---
+title: Tarjetas
+description: Contenedores para agrupar información relacionada. Variantes, tarjetas de indicadores y grillas.
+sidebar:
+  order: 3
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Una tarjeta agrupa información sobre **una sola cosa**: un proyecto, un caso de éxito o un indicador. Sirve para mostrar colecciones que se pueden recorrer de un vistazo. Si lo que tienes son muchos registros con los mismos campos que se comparan entre sí, usa una [tabla](/componentes/tablas/); si es un bloque de texto largo, no necesitas tarjeta.
+
+## Básica
+
+<Demo code={`
+<article class="kn-card" style="width:320px">
+  <div class="kn-card__body">
+    <span class="kn-overline">Aplicación web</span>
+    <h3 class="kn-card__title">Portal de clientes</h3>
+    <p class="kn-card__text">Seguimiento de pedidos y facturas para Constructora Pehuén. Entrega estimada en marzo.</p>
+  </div>
+</article>
+`} />
+
+| Parte | Clase | Notas |
+| --- | --- | --- |
+| **Contenedor** | `kn-card` | Fondo `surface`, borde suave y radio `lg`. |
+| **Imagen** | `kn-card__media` | Proporción 16:9. Acepta `<img>` o una ilustración. |
+| **Cuerpo** | `kn-card__body` | Padding de 20 px y espaciado vertical entre elementos. |
+| **Título** | `kn-card__title` | Usa el nivel de encabezado que corresponda en la página (`h2`, `h3`…). |
+| **Texto** | `kn-card__text` | Máximo 2 o 3 líneas. |
+| **Pie** | `kn-card__footer` | Acciones alineadas a la derecha, separadas por un borde. |
+
+## Con imagen y acciones
+
+<Demo code={`
+<article class="kn-card" style="width:320px">
+  <div class="kn-card__media" style="color:var(--kn-amber-700)">
+    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+  </div>
+  <div class="kn-card__body">
+    <h3 class="kn-card__title">Tablero de ventas</h3>
+    <p class="kn-card__text">Indicadores diarios de venta por sucursal para Agrícola Los Boldos.</p>
+  </div>
+  <div class="kn-card__footer">
+    <button class="kn-btn kn-btn--ghost kn-btn--sm">Ver detalle</button>
+    <button class="kn-btn kn-btn--secondary kn-btn--sm">Descargar informe</button>
+  </div>
+</article>
+`} />
+
+Si usas una foto, ponla dentro de `kn-card__media` como `<img>` con su `alt`; se recorta sola para llenar el espacio. Si la imagen es decorativa, usa `alt=""`.
+
+## Variantes
+
+<Demo code={`
+<article class="kn-card kn-card--elevated" style="width:240px">
+  <div class="kn-card__body">
+    <h3 class="kn-card__title">Elevada</h3>
+    <p class="kn-card__text">Sin borde y con sombra. Para destacarla sobre un fondo gris.</p>
+  </div>
+</article>
+<article class="kn-card kn-card--accent" style="width:240px">
+  <div class="kn-card__body">
+    <h3 class="kn-card__title">Con acento</h3>
+    <p class="kn-card__text">Línea ámbar arriba. Para la opción recomendada o un aviso de marca.</p>
+  </div>
+</article>
+`} />
+
+| Variante | Clase | Cuándo usarla |
+| --- | --- | --- |
+| **Básica** | `kn-card` | La opción por defecto. |
+| **Elevada** | `kn-card--elevated` | Sobre fondos `bg-subtle` o en landings. No mezcles tarjetas elevadas y con borde en la misma grilla. |
+| **Con acento** | `kn-card--accent` | Para destacar **una** tarjeta del grupo, por ejemplo el plan recomendado. |
+| **Interactiva** | `kn-card--interactive` | Cuando toda la tarjeta lleva a otra página. |
+
+## Interactiva
+
+Cuando toda la tarjeta es un link, aplica `kn-card--interactive` a un `<a>`. Al pasar el mouse se eleva y al navegar con teclado muestra el anillo de foco.
+
+<Demo code={`
+<a class="kn-card kn-card--interactive" href="/proyectos/portal-clientes" style="width:320px">
+  <div class="kn-card__body">
+    <span class="kn-badge kn-badge--action"><span class="kn-badge__dot" aria-hidden="true"></span>En curso</span>
+    <h3 class="kn-card__title">Portal de clientes</h3>
+    <p class="kn-card__text">Constructora Pehuén · Líder: Tomás Herrera</p>
+  </div>
+</a>
+`} caption="Pasa el mouse o navega con Tab para ver los estados." />
+
+<script set:html={`
+document.querySelectorAll('.kn-demo__canvas a[href^="/"]').forEach(function (link) {
+  link.addEventListener('click', function (event) { event.preventDefault(); });
+});
+`} />
+
+<Aside type="caution">
+Una tarjeta interactiva **no puede tener botones ni links dentro**: no se puede poner un elemento interactivo dentro de otro. Si necesitas varias acciones, usa una tarjeta normal con acciones en el pie.
+</Aside>
+
+## Indicadores (KPI)
+
+Para cifras clave, combina la tarjeta con `kn-stat`. Los números usan dígitos tabulares para que se alineen entre tarjetas.
+
+<Demo center={false} code={`
+<div class="kn-grid">
+  <div class="kn-card">
+    <div class="kn-card__body kn-stat">
+      <span class="kn-stat__label">Facturado en noviembre</span>
+      <span class="kn-stat__value">$48.750.000</span>
+      <span class="kn-stat__delta kn-stat__delta--up">+12% vs. octubre</span>
+    </div>
+  </div>
+  <div class="kn-card">
+    <div class="kn-card__body kn-stat">
+      <span class="kn-stat__label">Proyectos activos</span>
+      <span class="kn-stat__value">12</span>
+      <span class="kn-stat__delta kn-stat__delta--up">+2 este mes</span>
+    </div>
+  </div>
+  <div class="kn-card">
+    <div class="kn-card__body kn-stat">
+      <span class="kn-stat__label">Cotizaciones por cobrar</span>
+      <span class="kn-stat__value">$6.300.000</span>
+      <span class="kn-stat__delta kn-stat__delta--down">3 con más de 30 días</span>
+    </div>
+  </div>
+</div>
+`} />
+
+- La **etiqueta** dice qué se mide y en qué período: "Facturado en noviembre", no "Total".
+- El **delta** compara contra algo explícito: "vs. octubre", "este mes". Verde es bueno y rojo es malo para el negocio, no "sube" y "baja": si los reclamos suben, el delta va en rojo.
+
+## Grilla de tarjetas
+
+`kn-grid` arma columnas automáticas de 240 px como mínimo: se reacomoda sola en móvil sin media queries.
+
+<Demo center={false} code={`
+<div class="kn-grid">
+  <article class="kn-card">
+    <div class="kn-card__body">
+      <span class="kn-overline">Integración</span>
+      <h3 class="kn-card__title">ERP + e-commerce</h3>
+      <p class="kn-card__text">Stock sincronizado cada 5 minutos entre la tienda y bodega.</p>
+    </div>
+  </article>
+  <article class="kn-card kn-card--accent">
+    <div class="kn-card__body">
+      <span class="kn-overline">Aplicación móvil</span>
+      <h3 class="kn-card__title">App de despacho</h3>
+      <p class="kn-card__text">Ruteo y firma digital de guías para 40 conductores.</p>
+    </div>
+  </article>
+  <article class="kn-card">
+    <div class="kn-card__body">
+      <span class="kn-overline">Consultoría</span>
+      <h3 class="kn-card__title">Auditoría de AWS</h3>
+      <p class="kn-card__text">Bajamos la cuenta mensual de infraestructura en un 35%.</p>
+    </div>
+  </article>
+</div>
+`} />
+
+## Buenas prácticas
+
+<DoDont doText="Toda la tarjeta es clickeable y lleva a un solo lugar." dontText="Tarjeta clickeable con botones dentro: no se sabe qué hace cada clic.">
+  <a slot="do" class="kn-card kn-card--interactive" href="#interactiva" style="width:100%"><div class="kn-card__body"><h3 class="kn-card__title">App de despacho</h3><p class="kn-card__text">Ver detalle del proyecto</p></div></a>
+  <div slot="dont" class="kn-card kn-card--interactive" style="width:100%"><div class="kn-card__body"><h3 class="kn-card__title">App de despacho</h3><div class="kn-btn-group"><button class="kn-btn kn-btn--primary kn-btn--sm">Editar</button><button class="kn-btn kn-btn--danger kn-btn--sm">Eliminar</button></div></div></div>
+</DoDont>
+
+<DoDont doText="Un acento para destacar la opción recomendada." dontText="Todas con acento o sombra: si todo destaca, nada destaca.">
+  <div slot="do" class="kn-cluster" style="width:100%;flex-wrap:nowrap"><div class="kn-card" style="flex:1"><div class="kn-card__body"><h3 class="kn-card__title">Básico</h3></div></div><div class="kn-card kn-card--accent" style="flex:1"><div class="kn-card__body"><h3 class="kn-card__title">Pro</h3></div></div></div>
+  <div slot="dont" class="kn-cluster" style="width:100%;flex-wrap:nowrap"><div class="kn-card kn-card--accent kn-card--elevated" style="flex:1"><div class="kn-card__body"><h3 class="kn-card__title">Básico</h3></div></div><div class="kn-card kn-card--accent kn-card--elevated" style="flex:1"><div class="kn-card__body"><h3 class="kn-card__title">Pro</h3></div></div></div>
+</DoDont>
+
+## Contenido
+
+- **Título:** el nombre de la cosa, sin artículos ni adornos: "Portal de clientes", no "El nuevo portal de clientes".
+- **Texto:** una o dos frases que respondan "¿qué es?" o "¿cuál es su estado?". Si necesitas más, la tarjeta debe llevar a una página de detalle.
+- **Acciones del pie:** verbo + objeto, como en los [botones](/componentes/botones/). Máximo dos.
+- En una grilla, mantén la misma estructura en todas las tarjetas: si una tiene imagen, todas la tienen.
+
+## Accesibilidad
+
+- Usa `<article>` cuando la tarjeta tiene sentido por sí sola (un proyecto, un caso) y el nivel de encabezado correcto para el título.
+- En tarjetas interactivas, el texto del link es todo el contenido de la tarjeta. Mantenlo corto, porque el lector de pantalla lo lee completo.
+- No transmitas información solo con el acento de color: si una tarjeta es "Recomendada", dilo también con texto o un badge.
+- El efecto de elevación respeta `prefers-reduced-motion`.

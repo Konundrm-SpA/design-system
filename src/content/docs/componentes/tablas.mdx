@@ -1,0 +1,215 @@
+---
+title: Tablas
+description: Datos tabulares para comparar registros. Variantes, columnas numéricas, acciones y estado vacío.
+sidebar:
+  order: 6
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Las tablas muestran muchos registros con los mismos campos para **compararlos**: cotizaciones, facturas, horas por proyecto. Si cada elemento tiene información distinta o una imagen protagonista, usa [tarjetas](/componentes/tarjetas/). Si son solo dos o tres pares de "nombre: valor", una lista es suficiente.
+
+## Básica
+
+Envuelve siempre la tabla en `kn-table-wrap`: le da el borde redondeado y el scroll horizontal en pantallas angostas.
+
+<Demo center={false} code={`
+<div class="kn-table-wrap">
+  <table class="kn-table">
+    <caption class="kn-visually-hidden">Proyectos activos</caption>
+    <thead>
+      <tr><th scope="col">Proyecto</th><th scope="col">Cliente</th><th scope="col">Líder</th><th scope="col">Entrega</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Portal de clientes</td><td>Constructora Pehuén</td><td>Tomás Herrera</td><td>14-03-2026</td></tr>
+      <tr><td>App de despacho</td><td>Transportes Cordillera</td><td>Francisca Soto</td><td>30-01-2026</td></tr>
+      <tr><td>Tablero de ventas</td><td>Agrícola Los Boldos</td><td>Matías Fuentes</td><td>20-12-2025</td></tr>
+    </tbody>
+  </table>
+</div>
+`} />
+
+## Variantes
+
+<Demo center={false} code={`
+<div class="kn-stack">
+  <div class="kn-table-wrap">
+    <table class="kn-table kn-table--striped">
+      <caption class="kn-visually-hidden">Horas registradas (filas alternadas)</caption>
+      <thead><tr><th scope="col">Semana</th><th scope="col">Persona</th><th scope="col" class="kn-num">Horas</th></tr></thead>
+      <tbody>
+        <tr><td>1 al 5 de dic.</td><td>Francisca Soto</td><td class="kn-num">38,5</td></tr>
+        <tr><td>1 al 5 de dic.</td><td>Tomás Herrera</td><td class="kn-num">40,0</td></tr>
+        <tr><td>1 al 5 de dic.</td><td>Matías Fuentes</td><td class="kn-num">32,0</td></tr>
+        <tr><td>1 al 5 de dic.</td><td>Valentina Rojas</td><td class="kn-num">36,5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="kn-table-wrap">
+    <table class="kn-table kn-table--hover kn-table--compact">
+      <caption class="kn-visually-hidden">Tareas (compacta, con hover)</caption>
+      <thead><tr><th scope="col">Tarea</th><th scope="col">Responsable</th><th scope="col">Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Integrar pasarela de pago</td><td>Tomás Herrera</td><td>En curso</td></tr>
+        <tr><td>Diseñar flujo de registro</td><td>Valentina Rojas</td><td>Entregado</td></tr>
+        <tr><td>Migrar base de datos</td><td>Matías Fuentes</td><td>Bloqueado</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+`} caption="Arriba: kn-table--striped. Abajo: kn-table--hover + kn-table--compact (pasa el mouse por las filas)." />
+
+| Variante | Clase | Cuándo usarla |
+| --- | --- | --- |
+| **Filas alternadas** | `kn-table--striped` | Tablas anchas con muchas columnas, donde el ojo se pierde al recorrer la fila. |
+| **Hover** | `kn-table--hover` | Solo cuando la fila completa es clickeable o seleccionable. |
+| **Compacta** | `kn-table--compact` | Paneles internos con mucha información. No la uses en móvil. |
+
+Las variantes se combinan: `kn-table kn-table--hover kn-table--compact`.
+
+## Columnas numéricas
+
+Agrega `kn-num` al `<th>` y a los `<td>` de columnas con montos o cantidades: se alinean a la derecha con dígitos tabulares, así las unidades, miles y millones quedan unos sobre otros.
+
+<Demo center={false} code={`
+<div class="kn-table-wrap">
+  <table class="kn-table">
+    <caption class="kn-visually-hidden">Detalle de la cotización KON-0142</caption>
+    <thead>
+      <tr><th scope="col">Ítem</th><th scope="col" class="kn-num">Horas</th><th scope="col" class="kn-num">Valor hora</th><th scope="col" class="kn-num">Subtotal</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Diseño UX/UI</td><td class="kn-num">40</td><td class="kn-num">$31.250</td><td class="kn-num">$1.250.000</td></tr>
+      <tr><td>Desarrollo frontend</td><td class="kn-num">96</td><td class="kn-num">$28.000</td><td class="kn-num">$2.688.000</td></tr>
+      <tr><td>Integración con ERP</td><td class="kn-num">24</td><td class="kn-num">$38.000</td><td class="kn-num">$912.000</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td style="font-weight:700">Total neto</td><td class="kn-num" style="font-weight:700">160</td><td></td><td class="kn-num" style="font-weight:700">$4.850.000</td></tr>
+    </tfoot>
+  </table>
+</div>
+`} />
+
+**Formato de montos en pesos chilenos:** signo `$` pegado al número, punto como separador de miles y sin decimales: **$1.250.000**. En JavaScript: `new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP' }).format(1250000)`. Si en la misma tabla hay otras monedas, indica la moneda en el encabezado: "Monto (CLP)", "Monto (UF)".
+
+## Con badges y acciones
+
+<Demo center={false} code={`
+<div class="kn-table-wrap">
+  <table class="kn-table kn-table--hover">
+    <caption class="kn-visually-hidden">Cotizaciones</caption>
+    <thead>
+      <tr><th scope="col">N.º</th><th scope="col">Cliente</th><th scope="col">Estado</th><th scope="col" class="kn-num">Monto</th><th scope="col" class="kn-table__actions"><span class="kn-visually-hidden">Acciones</span></th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>KON-0142</td><td>Constructora Pehuén</td>
+        <td><span class="kn-badge kn-badge--success"><span class="kn-badge__dot" aria-hidden="true"></span>Pagado</span></td>
+        <td class="kn-num">$4.850.000</td>
+        <td class="kn-table__actions">
+          <button class="kn-btn kn-btn--ghost kn-btn--sm kn-btn--icon" aria-label="Descargar cotización KON-0142"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></button>
+        </td>
+      </tr>
+      <tr>
+        <td>KON-0147</td><td>Agrícola Los Boldos</td>
+        <td><span class="kn-badge kn-badge--warning"><span class="kn-badge__dot" aria-hidden="true"></span>Pendiente de pago</span></td>
+        <td class="kn-num">$2.300.000</td>
+        <td class="kn-table__actions">
+          <button class="kn-btn kn-btn--ghost kn-btn--sm kn-btn--icon" aria-label="Descargar cotización KON-0147"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></button>
+        </td>
+      </tr>
+      <tr>
+        <td>KON-0151</td><td>Transportes Cordillera</td>
+        <td><span class="kn-badge kn-badge--info"><span class="kn-badge__dot" aria-hidden="true"></span>Cotización enviada</span></td>
+        <td class="kn-num">$12.600.000</td>
+        <td class="kn-table__actions">
+          <button class="kn-btn kn-btn--ghost kn-btn--sm kn-btn--icon" aria-label="Descargar cotización KON-0151"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+`} />
+
+- La columna de acciones usa `kn-table__actions`: va a la derecha y no se corta en dos líneas.
+- Usa botones fantasma pequeños (`kn-btn--ghost kn-btn--sm`). Si hay más de dos acciones por fila, agrúpalas en un menú "Más acciones".
+- Los estados siguen la [tabla de estados](/componentes/badges-y-etiquetas/#estados-de-proyectos-y-cotizaciones).
+
+## Responsiva
+
+En pantallas angostas, `kn-table-wrap` permite desplazar la tabla de lado sin romper la página. Dale un ancho mínimo a la tabla para que las columnas no se aplasten.
+
+<Demo center={false} code={`
+<div class="kn-table-wrap" role="region" aria-label="Facturas de 2025" tabindex="0">
+  <table class="kn-table" style="min-width:720px">
+    <thead>
+      <tr><th scope="col">Factura</th><th scope="col">Cliente</th><th scope="col">Proyecto</th><th scope="col">Emisión</th><th scope="col">Vencimiento</th><th scope="col" class="kn-num">Neto</th><th scope="col" class="kn-num">IVA</th><th scope="col" class="kn-num">Total</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>N.º 1084</td><td>Constructora Pehuén</td><td>Portal de clientes</td><td>01-12-2025</td><td>31-12-2025</td><td class="kn-num">$2.000.000</td><td class="kn-num">$380.000</td><td class="kn-num">$2.380.000</td></tr>
+      <tr><td>N.º 1085</td><td>Agrícola Los Boldos</td><td>Tablero de ventas</td><td>05-12-2025</td><td>04-01-2026</td><td class="kn-num">$1.500.000</td><td class="kn-num">$285.000</td><td class="kn-num">$1.785.000</td></tr>
+    </tbody>
+  </table>
+</div>
+`} caption="Achica la ventana para ver el scroll horizontal." />
+
+Agrega `role="region"`, un `aria-label` y `tabindex="0"` al contenedor para que quienes usan teclado puedan enfocarlo y desplazarlo con las flechas.
+
+## Estado vacío
+
+Cuando no hay registros, no escondas la tabla: deja los encabezados y explica en una fila qué pasa y qué hacer.
+
+<Demo center={false} code={`
+<div class="kn-table-wrap">
+  <table class="kn-table">
+    <caption class="kn-visually-hidden">Cotizaciones</caption>
+    <thead>
+      <tr><th scope="col">N.º</th><th scope="col">Cliente</th><th scope="col">Estado</th><th scope="col" class="kn-num">Monto</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td colspan="4" class="kn-table__empty">
+          Aún no hay cotizaciones para este cliente.<br>
+          <button class="kn-btn kn-btn--secondary kn-btn--sm" style="margin-top:var(--kn-space-3)">Crear cotización</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+`} />
+
+Si la tabla está vacía por un filtro, dilo: "Ninguna cotización coincide con 'Pehuén'. Prueba con otro término o quita los filtros."
+
+## Buenas prácticas
+
+<DoDont doText="Montos alineados a la derecha, con el mismo formato." dontText="Montos alineados a la izquierda y con formatos mezclados: no se pueden comparar.">
+  <div slot="do" class="kn-table-wrap" style="width:100%"><table class="kn-table kn-table--compact"><thead><tr><th scope="col">Cliente</th><th scope="col" class="kn-num">Monto</th></tr></thead><tbody><tr><td>Pehuén</td><td class="kn-num">$4.850.000</td></tr><tr><td>Los Boldos</td><td class="kn-num">$912.000</td></tr><tr><td>Cordillera</td><td class="kn-num">$12.600.000</td></tr></tbody></table></div>
+  <div slot="dont" class="kn-table-wrap" style="width:100%"><table class="kn-table kn-table--compact"><thead><tr><th scope="col">Cliente</th><th scope="col">Monto</th></tr></thead><tbody><tr><td>Pehuén</td><td>4850000</td></tr><tr><td>Los Boldos</td><td>$ 912.000 CLP</td></tr><tr><td>Cordillera</td><td>12,6 M</td></tr></tbody></table></div>
+</DoDont>
+
+<DoDont doText="Estados con badge: se escanean de un vistazo." dontText="Estados como texto plano: hay que leer fila por fila.">
+  <div slot="do" class="kn-table-wrap" style="width:100%"><table class="kn-table kn-table--compact"><tbody><tr><td>KON-0142</td><td><span class="kn-badge kn-badge--success">Pagado</span></td></tr><tr><td>KON-0147</td><td><span class="kn-badge kn-badge--warning">Pendiente de pago</span></td></tr></tbody></table></div>
+  <div slot="dont" class="kn-table-wrap" style="width:100%"><table class="kn-table kn-table--compact"><tbody><tr><td>KON-0142</td><td>pagado</td></tr><tr><td>KON-0147</td><td>PENDIENTE PAGO</td></tr></tbody></table></div>
+</DoDont>
+
+## Contenido
+
+- **Encabezados:** sustantivos cortos ("Cliente", "Monto", "Entrega"). Se muestran en mayúsculas por CSS; escríbelos en sentence case en el HTML.
+- **Fechas:** formato `dd-mm-aaaa` (14-03-2026) o texto corto ("14 mar. 2026"). Usa el mismo en toda la tabla.
+- **Montos:** $1.250.000, sin decimales en CLP. Las horas y cantidades con decimales usan coma: 38,5.
+- **Celdas sin dato:** usa un guion largo (—) en lugar de dejarlas vacías o escribir "N/A".
+- Ordena las filas por defecto según lo que más se consulta: lo más reciente o lo más urgente primero.
+
+## Accesibilidad
+
+<Aside type="caution">
+Usa tablas solo para datos tabulares, nunca para maquetar. Y nunca armes una "tabla" con `<div>`: el lector de pantalla pierde la relación entre filas y columnas.
+</Aside>
+
+- Cada tabla necesita un nombre: un `<caption>` (visible o con `kn-visually-hidden`) o un `aria-label`.
+- Los encabezados de columna son `<th scope="col">`. Si la primera columna identifica la fila, usa `<th scope="row">`.
+- Las columnas de acciones tienen un encabezado aunque no se vea: `<span class="kn-visually-hidden">Acciones</span>`.
+- Los botones de ícono dicen sobre qué fila actúan: `aria-label="Descargar cotización KON-0142"`.
+- El hover no puede ser la única forma de descubrir que una fila es clickeable: pon un link real en la celda principal.

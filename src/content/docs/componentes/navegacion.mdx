@@ -1,0 +1,217 @@
+---
+title: Navegación
+description: Barra de navegación, pestañas, migas de pan y paginación.
+sidebar:
+  order: 7
+---
+
+import Demo from '../../../components/Demo.astro';
+import DoDont from '../../../components/DoDont.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Los componentes de navegación le dicen al usuario **dónde está** y **a dónde puede ir**. Todos son links (`<a href>`), salvo las pestañas, que cambian el contenido dentro de la misma página y por eso son botones.
+
+## Barra de navegación
+
+La navbar va arriba en todas las páginas, con el logo a la izquierda, los links principales al centro y una acción a la derecha.
+
+<Demo flush center={false} code={`
+<header class="kn-navbar">
+  <a class="kn-navbar__brand" href="/">
+    <img src="/brand/logos/svg/konundrm-logo-sin-bajada-color.svg" alt="Konundrm, ir al inicio">
+  </a>
+  <nav aria-label="Principal">
+    <ul class="kn-navbar__links">
+      <li><a href="/servicios" aria-current="page">Servicios</a></li>
+      <li><a href="/casos">Casos</a></li>
+      <li><a href="/equipo">Equipo</a></li>
+      <li><a href="/blog">Blog</a></li>
+    </ul>
+  </nav>
+  <div class="kn-navbar__actions">
+    <a class="kn-btn kn-btn--primary kn-btn--sm" href="/contacto">Contacto</a>
+  </div>
+</header>
+`} />
+
+### Oscura
+
+Para el sitio de marketing y landings sobre fondos oscuros, usa `kn-navbar--dark` con el logo en versión negativa y el botón de marca.
+
+<Demo flush center={false} theme="dark" code={`
+<header class="kn-navbar kn-navbar--dark">
+  <a class="kn-navbar__brand" href="/">
+    <img src="/brand/logos/svg/konundrm-logo-sin-bajada-negativo.svg" alt="Konundrm, ir al inicio">
+  </a>
+  <nav aria-label="Principal">
+    <ul class="kn-navbar__links">
+      <li><a href="/servicios">Servicios</a></li>
+      <li><a href="/casos" aria-current="page">Casos</a></li>
+      <li><a href="/equipo">Equipo</a></li>
+      <li><a href="/blog">Blog</a></li>
+    </ul>
+  </nav>
+  <div class="kn-navbar__actions">
+    <a class="kn-btn kn-btn--brand kn-btn--sm" href="/contacto">Agenda una reunión</a>
+  </div>
+</header>
+`} />
+
+- La página actual se marca con `aria-current="page"`, que además le da el color activo.
+- Máximo **5 links**. Si necesitas más, agrúpalos o muévelos al pie de página.
+- Una sola acción a la derecha. En pantallas angostas, reemplaza los links por un botón de menú (`aria-expanded`, `aria-controls`).
+
+## Pestañas
+
+Las pestañas cambian entre vistas relacionadas **dentro de la misma página**, sin recargarla. Si cada opción lleva a una URL distinta, usa links en la navbar o en un menú lateral.
+
+<Demo center={false} code={`
+<div data-demo-tabs>
+  <div class="kn-tabs" role="tablist" aria-label="Detalle del proyecto">
+    <button class="kn-tabs__tab" role="tab" id="tab-resumen" aria-controls="panel-resumen" aria-selected="true">Resumen</button>
+    <button class="kn-tabs__tab" role="tab" id="tab-tareas" aria-controls="panel-tareas" aria-selected="false" tabindex="-1">Tareas</button>
+    <button class="kn-tabs__tab" role="tab" id="tab-cotizaciones" aria-controls="panel-cotizaciones" aria-selected="false" tabindex="-1">Cotizaciones</button>
+  </div>
+  <div class="kn-small" role="tabpanel" id="panel-resumen" aria-labelledby="tab-resumen" style="padding-top:var(--kn-space-4)">Portal de clientes para Constructora Pehuén. Entrega estimada: 14 de marzo de 2026.</div>
+  <div class="kn-small" role="tabpanel" id="panel-tareas" aria-labelledby="tab-tareas" style="padding-top:var(--kn-space-4)" hidden>24 tareas: 15 completadas, 7 en curso y 2 bloqueadas.</div>
+  <div class="kn-small" role="tabpanel" id="panel-cotizaciones" aria-labelledby="tab-cotizaciones" style="padding-top:var(--kn-space-4)" hidden>3 cotizaciones por un total de $8.450.000.</div>
+</div>
+`} caption="Haz clic en las pestañas o usa las flechas del teclado." />
+
+### Pills
+
+`kn-tabs--pills` es la versión compacta, para alternar entre vistas de un mismo dato (por ejemplo, rangos de tiempo en un gráfico).
+
+<Demo code={`
+<div data-demo-tabs>
+  <div class="kn-tabs kn-tabs--pills" role="tablist" aria-label="Período">
+    <button class="kn-tabs__tab" role="tab" id="tab-semana" aria-selected="false" tabindex="-1">Semana</button>
+    <button class="kn-tabs__tab" role="tab" id="tab-mes" aria-selected="true">Mes</button>
+    <button class="kn-tabs__tab" role="tab" id="tab-anio" aria-selected="false" tabindex="-1">Año</button>
+  </div>
+</div>
+`} />
+
+Para que las pestañas funcionen necesitas un poco de JavaScript: al hacer clic, cambia `aria-selected` y muestra el panel correspondiente; con las flechas izquierda y derecha, mueve el foco entre pestañas. Este es el script que usa esta página:
+
+```js
+document.querySelectorAll('[role="tablist"]').forEach((list) => {
+  const tabs = [...list.querySelectorAll('[role="tab"]')];
+  const select = (tab) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel && panel.getAttribute('aria-labelledby') === t.id) panel.hidden = !on;
+    });
+    tab.focus();
+  };
+  list.addEventListener('click', (e) => {
+    const tab = e.target.closest('[role="tab"]');
+    if (tab) select(tab);
+  });
+  list.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement);
+    if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length]);
+    if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length]);
+  });
+});
+```
+
+## Migas de pan
+
+Muestran dónde está la página dentro de la jerarquía y permiten subir de nivel. Úsalas en aplicaciones con tres o más niveles de profundidad.
+
+<Demo code={`
+<nav aria-label="Migas de pan">
+  <ol class="kn-breadcrumb">
+    <li><a href="/proyectos">Proyectos</a></li>
+    <li><a href="/proyectos/portal-clientes">Portal de clientes</a></li>
+    <li><a href="/proyectos/portal-clientes/cotizaciones">Cotizaciones</a></li>
+    <li><span aria-current="page">KON-0142</span></li>
+  </ol>
+</nav>
+`} />
+
+El último elemento es la página actual: no es link y lleva `aria-current="page"`. Los separadores (`/`) se agregan por CSS, así que el lector de pantalla no los lee.
+
+## Paginación
+
+Para listas y tablas largas. Muestra siempre la primera y la última página, y la actual con sus vecinas.
+
+<Demo code={`
+<nav aria-label="Paginación de cotizaciones">
+  <ul class="kn-pagination">
+    <li><span aria-disabled="true">‹ Anterior</span></li>
+    <li><a href="?pagina=1" aria-current="page" aria-label="Página 1">1</a></li>
+    <li><a href="?pagina=2" aria-label="Página 2">2</a></li>
+    <li><a href="?pagina=3" aria-label="Página 3">3</a></li>
+    <li><span aria-hidden="true">…</span></li>
+    <li><a href="?pagina=12" aria-label="Página 12">12</a></li>
+    <li><a href="?pagina=2" aria-label="Página siguiente">Siguiente ›</a></li>
+  </ul>
+</nav>
+`} />
+
+Acompáñala con el total de resultados ("Mostrando 1 a 20 de 236 cotizaciones"). Si la lista es un feed que se recorre de corrido, prefiere un botón "Cargar más".
+
+<script set:html={`
+document.querySelectorAll('.kn-demo__canvas a[href]').forEach(function (link) {
+  link.addEventListener('click', function (event) { event.preventDefault(); });
+});
+document.querySelectorAll('[data-demo-tabs] [role="tablist"]').forEach(function (list) {
+  var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel && panel.getAttribute('aria-labelledby') === t.id) panel.hidden = !on;
+    });
+    tab.focus();
+  }
+  list.addEventListener('click', function (e) {
+    var tab = e.target.closest('[role="tab"]');
+    if (tab) select(tab);
+  });
+  list.addEventListener('keydown', function (e) {
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); select(tabs[(i + 1) % tabs.length]); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); select(tabs[(i - 1 + tabs.length) % tabs.length]); }
+  });
+});
+`} />
+
+## Buenas prácticas
+
+<DoDont doText="Pocos links, con nombres claros y la página actual marcada." dontText="Demasiados links y sin indicar dónde está el usuario.">
+  <ul slot="do" class="kn-navbar__links"><li><a href="#barra-de-navegación" aria-current="page">Servicios</a></li><li><a href="#barra-de-navegación">Casos</a></li><li><a href="#barra-de-navegación">Equipo</a></li></ul>
+  <ul slot="dont" class="kn-navbar__links" style="flex-wrap:wrap"><li><a href="#barra-de-navegación">Inicio</a></li><li><a href="#barra-de-navegación">Nosotros</a></li><li><a href="#barra-de-navegación">Servicios</a></li><li><a href="#barra-de-navegación">Soluciones</a></li><li><a href="#barra-de-navegación">Casos</a></li><li><a href="#barra-de-navegación">Equipo</a></li><li><a href="#barra-de-navegación">Blog</a></li><li><a href="#barra-de-navegación">Recursos</a></li></ul>
+</DoDont>
+
+<DoDont doText="Pestañas para vistas del mismo elemento." dontText="Pestañas para pasos de un proceso: el usuario puede saltarse pasos y no sabe cuál viene.">
+  <div slot="do" class="kn-tabs" role="tablist" aria-label="Ejemplo correcto" style="width:100%"><button class="kn-tabs__tab" role="tab" aria-selected="true">Resumen</button><button class="kn-tabs__tab" role="tab" aria-selected="false" tabindex="-1">Tareas</button><button class="kn-tabs__tab" role="tab" aria-selected="false" tabindex="-1">Archivos</button></div>
+  <div slot="dont" class="kn-tabs" role="tablist" aria-label="Ejemplo incorrecto" style="width:100%"><button class="kn-tabs__tab" role="tab" aria-selected="true">1. Datos</button><button class="kn-tabs__tab" role="tab" aria-selected="false" tabindex="-1">2. Pago</button><button class="kn-tabs__tab" role="tab" aria-selected="false" tabindex="-1">3. Confirmar</button></div>
+</DoDont>
+
+## Contenido
+
+- **Links de la navbar:** sustantivos de una palabra, en sentence case: "Servicios", "Casos". Nada de "Haz clic aquí" ni "Conoce más".
+- **Pestañas:** una o dos palabras. Si muestran un conteo, ponlo al final: "Tareas (24)".
+- **Migas de pan:** el mismo nombre que el título de cada página. Si un nombre es muy largo, acórtalo con "…" y pon el nombre completo en `title`.
+- **Paginación:** "Anterior" y "Siguiente", no flechas solas.
+
+## Accesibilidad
+
+<Aside type="caution">
+Si tienes más de un `<nav>` en la página, cada uno necesita su propio `aria-label` ("Principal", "Migas de pan", "Paginación de cotizaciones") para que el lector de pantalla los distinga.
+</Aside>
+
+- **Navbar:** el logo es un link al inicio con `alt` descriptivo ("Konundrm, ir al inicio"). La página actual va con `aria-current="page"`.
+- **Pestañas:** `role="tablist"` en el contenedor, `role="tab"` con `aria-selected` y `aria-controls` en cada pestaña, y `role="tabpanel"` con `aria-labelledby` en cada panel. Solo la pestaña activa está en el orden de Tab (`tabindex="-1"` en las demás); las flechas mueven entre pestañas.
+- **Migas de pan:** `<nav aria-label="Migas de pan">` con una lista ordenada `<ol>`.
+- **Paginación:** los números llevan `aria-label="Página 2"`; la página actual, `aria-current="page"`; el link deshabilitado, `aria-disabled="true"` y sin `href`. Los puntos suspensivos van con `aria-hidden="true"`.
+- El área clickeable de los números de página es de 36 px; en móvil, considera mostrar solo "Anterior", la página actual y "Siguiente".
